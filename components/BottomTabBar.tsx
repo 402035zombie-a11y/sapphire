@@ -7,7 +7,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import Icon from './Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
-import { metal, neuPrimary, neuShadowPad, screenBg, metalText } from '../theme/neu';
+import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
 import { FONTS } from '../theme/constants';
 
 type RouteName = 'Library' | 'Dictionary' | 'Training';
@@ -53,7 +53,9 @@ export default function BottomTabBar({ state, descriptors, navigation }: any) {
           paddingVertical: a.tiny ? 6 : 8,
           paddingHorizontal: a.tiny ? 6 : 10,
           borderRadius: Math.round(a.radius * 1.6),
-          ...metal(theme, 'raised', { radius: Math.round(a.radius * 1.6) }),
+          // N1 ревізія: док = контейнер сцени → СЛАБКИЙ raised (depth 0.55).
+          // Елементи всередині завжди глибші за контейнер, інакше об'єм не читається.
+          ...surface(theme, 'raised', { radius: Math.round(a.radius * 1.6), strength: 0.55 }),
         }}
       >
       {state.routes.map((route: any, index: number) => {
@@ -78,15 +80,17 @@ export default function BottomTabBar({ state, descriptors, navigation }: any) {
               paddingVertical: a.tiny ? 6 : 9,
               paddingHorizontal: showLabel ? (a.tiny ? 10 : 14) : a.tiny ? 8 : 11,
               borderRadius: a.radius,
+              // N1 v3 (юзер): активний = ВИПУКЛИЙ + заливка primary + виразний внутрішній рельєф
+              // Неактивні = ВДАВЛЕНІ лунки. Контраст станів = протилежні тіні.
               ...(focused
-                ? neuPrimary(theme, a.radius)
-                : metal(theme, 'inset', { radius: a.radius })),
+                ? surface(theme, 'primary', { radius: a.radius })
+                : surface(theme, 'inset', { radius: a.radius, strength: 1.0 })),
             }}
           >
             <Icon
               name={iconName}
               size={a.icon(24)}
-              color={focused ? '#fff' : theme.secondaryText}
+              color={focused ? theme.onPrimary : theme.secondaryText}
             />
             {showLabel && (
               <Text
@@ -94,7 +98,7 @@ export default function BottomTabBar({ state, descriptors, navigation }: any) {
                 numberOfLines={1}
                 ellipsizeMode="tail"
                 style={{
-                  color: focused ? '#fff' : theme.secondaryText,
+                  color: focused ? theme.onPrimary : theme.secondaryText,
                   fontSize: a.tabFs,
                   fontFamily: FONTS.bold,
                   fontWeight: '700',

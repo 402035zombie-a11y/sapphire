@@ -1,10 +1,10 @@
 // components/ui/Button.tsx
 // Металлическая кнопка. variant: 'primary' (выпуклая залитая) | 'inset' (вдавленная).
-// Заменяет style={[styles.x, metal(theme,'primary'|'inset',{...})]} + TouchableOpacity.
+// Заменяет style={[styles.x, surface(theme,'primary'|'inset',{...})]} + TouchableOpacity.
 import React from 'react';
 import { TouchableOpacity, Text, ViewStyle, TextStyle } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
-import { metal } from '../../theme/neu';
+import { surface } from '../../theme/neu';
 
 export default function Button({
   label,
@@ -32,12 +32,12 @@ export default function Button({
       onPress={onPress}
       disabled={disabled}
       style={[
-        metal(theme, role, { size, radius: radius ?? 12 }),
+        surface(theme, role, { size, radius: radius ?? 12 }),
         { alignItems: 'center', justifyContent: 'center' },
         style,
       ]}
     >
-      <Text style={[{ color: variant === 'primary' ? '#fff' : theme.primaryText, fontFamily: 'System', fontWeight: '700' }, textStyle]}>
+      <Text style={[{ color: variant === 'primary' ? theme.primaryText : theme.primaryText, fontFamily: 'System', fontWeight: '700' }, textStyle]}>
         {label}
       </Text>
     </TouchableOpacity>

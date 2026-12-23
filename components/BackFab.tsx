@@ -6,7 +6,7 @@ import { TouchableOpacity, View, Platform } from 'react-native';
 import Icon from './Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
-import { metal, neuShadowPad, screenBg, metalText } from '../theme/neu';
+import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
 
 export default function BackFab({
   onPress,
@@ -22,14 +22,14 @@ export default function BackFab({
   const theme = useTheme();
   const a = useAdaptive();
   const s = size ?? a.fab();
-  const pad = Math.max(10, a.pad); // пропорциональный отступ от стен (не менее 10)
+  const pad = Math.max(28, a.pad * 2.5); // збільшено: зовнішня тінь не обрізається (T7б) + кнопка трохи нижче/лівіше (T7а)
   const safeTop = Platform.OS === 'ios' ? 8 : 0;
   return (
     <TouchableOpacity
       onPress={onPress}
       hitSlop={10}
       style={[
-        metal(theme, 'circle', { size: s }),
+        surface(theme, 'circle', { size: s }),
         {
           position: 'absolute',
           top: (top ?? pad) + safeTop,

@@ -11,12 +11,15 @@ interface SettingsState {
   reader: {
     fontSize: number;
     lineHeight: number; // множитель межстрочного интервала
+    paragraphSpacing: number; // відступ між абзацами (px), 0 = за замовчуванням
     margin: number;
     justify: boolean;
     fontFamily: string; // гарнитура: 'default' | 'serif' | 'sans' | 'mono'
     fontWeight: number; // 300..800 — жирность
     textAlign: 'left' | 'justify' | 'hyphenation';
-    pageMargins: boolean; // вкл/выкл отступы по краям
+    letterSpacing: number; // відступ між літерами (px), 0 = за замовчуванням
+    pageMargins: boolean; // застарілий прапорець (залишено для міграції), замінений на pageMarginPx
+    pageMarginPx: number; // внутрішній паддінг рядків абзацу, -32..32 px
     highlightWords: boolean;
     dictionaryOnDoubleTap: boolean;
     showAllTranslations: boolean; // показывать перевод под каждым абзацем сразу
@@ -36,18 +39,21 @@ interface SettingsState {
 export const useSettingsStore = persist<SettingsState>(
   (set) => ({
     appLang: 'auto', // дефолт интерфейса — авто (по системе; ru→en), можно сменить в настройках
-    targetLang: 'en', // дефолт перевода — английский (русский удалён)
+    targetLang: 'uk', // дефолт перевода — украинский (по требованию юзера)
     // По умолчанию — тёмная тема (Ночь), как просил пользователь.
     theme: 'night',
     reader: {
-      fontSize: 18,
-      lineHeight: 1.4,
-      margin: 16,
+      fontSize: 14,
+      lineHeight: 1,
+      paragraphSpacing: 0,
+      margin: 0,
       justify: true,
       fontFamily: 'default',
       fontWeight: 400,
       textAlign: 'justify',
-      pageMargins: true,
+      letterSpacing: 0,
+      pageMargins: false,
+      pageMarginPx: 0,
       highlightWords: true,
       dictionaryOnDoubleTap: true,
       showAllTranslations: false,
@@ -64,7 +70,8 @@ export const useSettingsStore = persist<SettingsState>(
     setReader: (patch) => set((s) => ({ reader: { ...s.reader, ...patch } })),
   }),
   {
-    name: 'bookreader-settings',
+    name: 'sapphire-settings',
+    legacyName: 'bookreader-settings',
     partialize: (s) => ({
       targetLang: s.targetLang,
       theme: s.theme,

@@ -11,20 +11,19 @@ import { useSettingsStore } from '../store/settingsStore';
 import { ThemeMode } from '../theme/themes';
 import Icon from '../components/Icon';
 import { FONTS } from '../theme/constants';
-import { neuInset, neuRaised, neuCircle , metal } from '../theme/neu';
+import { neuInset, neuRaised, neuCircle , surface } from '../theme/neu';
 import { useT } from '../i18n';
-import { langName, translatableLangs } from '../utils/languages';
-import LanguagePicker from './LanguagePicker';
 
 interface Props {
   visible: boolean;
-  mode?: 'read' | 'dual';
+  mode?: 'read' | 'dual' | 'speed';
   onClose: () => void;
 }
 
 const THEMES: { id: ThemeMode; label: string }[] = [
   { id: 'day', label: "Day" },
   { id: 'night', label: "Night" },
+  { id: 'blackout', label: "Blackout" },
 ];
 
 function NumberStepper({
@@ -78,21 +77,24 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
   const styles = React.useMemo(() => makeStyles(a, theme), [a, theme]);
   const reader = useSettingsStore((s) => s.reader);
   const setReader = useSettingsStore((s) => s.setReader);
+  // Debounce оновлення reader: швидкі тапи +/- не спричиняють десятки re-render ReaderScreen
+  // (lineHeight/margin тригерять re-layout всього ScrollView → лаг 5-10с на великих книгах).
+  const debounceRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const setReaderDebounced = React.useCallback((patch: any) => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => setReader(patch), 500);
+  }, [setReader]);
   const appTheme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
-  const targetLang = useSettingsStore((s) => s.targetLang);
-  const setTargetLang = useSettingsStore((s) => s.setTargetLang);
-  const [langPicker, setLangPicker] = React.useState(false);
-
   if (!visible) return null;
 
   return (
-    <ModalSheet visible={visible} onClose={onClose} blurBackdrop={false} panelStyle={[styles.card, a.landscape && { paddingRight: 0 }]}>
+    <ModalSheet visible={visible} onClose={onClose} blurBackdrop={false} dimBackdrop={false} role="raised" panelStyle={[styles.card, a.landscape && { paddingRight: 0 }]}>
       <View style={{ width: '100%' }}>
         <TouchableOpacity
           onPress={onClose}
           hitSlop={10}
-          style={[metal(theme, 'stamp', { size: a.fab() }), { position: 'absolute', top: a.pad, right: a.pad, zIndex: 20, padding: 0 }]}
+          style={[surface(theme, 'circle', { size: a.fab() }), { position: 'absolute', top: a.pad, right: a.pad, zIndex: 20, padding: 0 }]}
         >
           <Icon name="close" size={a.icon(22)} color={theme.secondaryText} />
         </TouchableOpacity>
@@ -102,9 +104,10 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
             showsVerticalScrollIndicator={true}
           >
 
-          <NumberStepper label={t("Font size")} value={reader.fontSize} min={12} max={32} step={1} suffix=" px" onChange={(v) => setReader({ fontSize: v })} st={styles} a={a} />
-          <NumberStepper label={t("Line height")} value={reader.lineHeight} min={1} max={2.2} step={0.1} onChange={(v) => setReader({ lineHeight: v })} st={styles} a={a} />
-          <NumberStepper label={t("Window edge padding")} value={reader.margin} min={0} max={64} step={2} suffix=" px" onChange={(v) => setReader({ margin: v })} st={styles} a={a} />
+          <NumberStepper label={t("Font size")} value={reader.fontSize} min={12} max={32} step={1} suffix=" px" onChange={(v) => setReaderDebounced({ fontSize: v })} st={styles} a={a} />
+          <NumberStepper label={t("Line height")} value={reader.lineHeight} min={1} max={2.2} step={0.1} onChange={(v) => setReaderDebounced({ lineHeight: v })} st={styles} a={a} />
+          <NumberStepper label={t("Text side margins")} value={reader.margin} min={-64} max={64} step={2} suffix=" px" onChange={(v) => setReaderDebounced({ margin: v })} st={styles} a={a} />
+          <NumberStepper label={t("Paragraph spacing")} value={reader.paragraphSpacing} min={0} max={48} step={2} suffix=" px" onChange={(v) => setReaderDebounced({ paragraphSpacing: v })} st={styles} a={a} />
 
           {/* Font face — гарнитура */}
           <View style={styles.sectionLabelWrap}>
@@ -120,10 +123,15 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
                 return (
                   <TouchableOpacity
                     key={f.id}
-                    style={[styles.chip, active && { ...metal(theme, 'inset', { radius: 8 }), backgroundColor: theme.selected }]}
+                    style={[
+                      styles.chip,
+                      active
+                        ? surface(theme, 'primary', { radius: 8 })
+                        : surface(theme, 'convexConcave', { radius: 8, strength: 0.85 }),
+                    ]}
                     onPress={() => setReader({ fontFamily: f.id })}
                   >
-                    <Text style={[styles.chipText, { color: active ? '#fff' : theme.primaryText }]}>{t(f.label)}</Text>
+                    <Text style={[styles.chipText, { color: active ? theme.onPrimary : theme.primaryText }]}>{t(f.label)}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -131,7 +139,7 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
           </View>
 
           {/* Font thickness — жирность */}
-          <NumberStepper label={t("Font weight")} value={reader.fontWeight} min={300} max={800} step={100} onChange={(v) => setReader({ fontWeight: v })} st={styles} a={a} />
+          <NumberStepper label={t("Font weight")} value={reader.fontWeight} min={300} max={800} step={100} onChange={(v) => setReaderDebounced({ fontWeight: v })} st={styles} a={a} />
 
           {/* Text align — выравнивание: в режиме перевода (dual) не нужно (лейаут диктует выравнивание) */}
           {mode !== 'dual' && (
@@ -141,16 +149,21 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
               {[
                 { id: 'left', label: "Left" },
                 { id: 'justify', label: "Justified" },
-                { id: 'hyphenation', label: "Hyphenation" },
+                { id: 'hyphenation', label: "Justified + hyphens" },
               ].map((al) => {
                 const active = reader.textAlign === al.id;
                 return (
                   <TouchableOpacity
                     key={al.id}
-                    style={[styles.chip, active && { ...metal(theme, 'inset', { radius: 8 }), backgroundColor: theme.selected }]}
+                    style={[
+                      styles.chip,
+                      active
+                        ? surface(theme, 'primary', { radius: 8 })
+                        : surface(theme, 'convexConcave', { radius: 8, strength: 0.85 }),
+                    ]}
                     onPress={() => setReader({ textAlign: al.id as any })}
                   >
-                    <Text style={[styles.chipText, { color: active ? '#fff' : theme.primaryText }]}>{t(al.label)}</Text>
+                    <Text style={[styles.chipText, { color: active ? theme.onPrimary : theme.primaryText }]}>{t(al.label)}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -158,16 +171,10 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
           </View>
           )}
 
-          <View style={styles.toggleRow}>
-            <Text style={[styles.toggleLabel, { color: theme.primaryText }]}>{t("Page margins")}</Text>
-            <Switch
-              value={reader.pageMargins}
-              onValueChange={(v) => setReader({ pageMargins: v })}
-              trackColor={{ false: theme.border, true: theme.primary }}
-              thumbColor="#fff"
-            />
-          </View>
+          {/* Page margins тепер через stepper (внутрішній паддінг рядків), а не тумблер */}
+          <NumberStepper label={t("Paragraph side padding")} value={reader.pageMarginPx ?? 12} min={-32} max={32} step={2} suffix=" px" onChange={(v) => setReaderDebounced({ pageMarginPx: v })} st={styles} a={a} />
 
+          {mode !== 'read' && (
           <View style={styles.toggleRow}>
             <Text style={[styles.toggleLabel, { color: theme.primaryText }]}>{t("Speak button (▶) next to paragraph")}</Text>
             <Switch
@@ -177,19 +184,12 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
               thumbColor="#fff"
             />
           </View>
-
-          {mode === 'read' && (
-            <View style={styles.toggleRow}>
-              <Text style={[styles.toggleLabel, { color: theme.primaryText }]}>{t("Justify text")}</Text>
-              <Switch
-                value={reader.justify}
-                onValueChange={(v) => setReader({ justify: v })}
-                trackColor={{ false: theme.border, true: theme.primary }}
-                thumbColor="#fff"
-              />
-            </View>
           )}
 
+          {/* МЕРТВИЙ ДУБЛЬ ПРИБРАНО: тумблер "Justify text" (reader.justify) ніде не використовувався —
+              вирівнювання керується виключно чипами Text alignment (reader.textAlign). */}
+
+          {mode !== 'read' && (
           <View style={styles.toggleRow}>
             <Text style={[styles.toggleLabel, { color: theme.primaryText }]}>{t("“Translate” button (⇄) next to paragraph")}</Text>
             <Switch
@@ -199,6 +199,7 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
               thumbColor="#fff"
             />
           </View>
+          )}
 
           <View style={styles.sectionLabelWrap}>
             <Text style={[styles.sectionLabel, { color: theme.secondaryText }]}>{t("Color theme")}</Text>
@@ -208,38 +209,20 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
                 return (
                   <TouchableOpacity
                     key={th.id}
-                    style={[styles.chip, active && { ...metal(theme, 'inset', { radius: 8 }), backgroundColor: theme.selected }]}
+                    style={[
+                      styles.chip,
+                      active
+                        ? surface(theme, 'primary', { radius: 8 })
+                        : surface(theme, 'convexConcave', { radius: 8, strength: 0.85 }),
+                    ]}
                     onPress={() => setTheme(th.id)}
                   >
-                    <Text style={[styles.chipText, { color: active ? '#fff' : theme.primaryText }]}>{t(th.label)}</Text>
+                    <Text style={[styles.chipText, { color: active ? theme.onPrimary : theme.primaryText }]}>{t(th.label)}</Text>
                   </TouchableOpacity>
                 );
               })}
             </View>
           </View>
-
-          {mode === 'dual' && (
-            <View style={styles.sectionLabelWrap}>
-              <Text style={[styles.sectionLabel, { color: theme.secondaryText }]}>{t('Translation language')}</Text>
-              <TouchableOpacity
-                style={[{ borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: a.tiny ? 9 : 12, paddingHorizontal: 14, minHeight: a.hit, marginTop: 4, borderRadius: a.radius }]}
-                onPress={() => setLangPicker(true)}
-              >
-                <Text style={{ fontSize: a.body, color: theme.primaryText }}>
-                  {translatableLangs().find((l) => l.code === targetLang)?.name ?? langName(targetLang)}
-                </Text>
-                <Text style={{ color: theme.secondaryText }}>▾</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-          <LanguagePicker
-            visible={langPicker}
-            value={targetLang}
-            allowAuto={false}
-            exclude={['ru']}
-            onSelect={(code) => setTargetLang(code)}
-            onClose={() => setLangPicker(false)}
-          />
           </ScrollView>
       </View>
     </ModalSheet>
@@ -261,22 +244,20 @@ function makeStyles(a: Adaptive, theme: ReturnType<typeof useTheme>) {
       width: sheetWidth,
       maxWidth: Math.min(a.width - 16, 460),
       maxHeight: a.height * (a.landscape ? 0.94 : 0.88),
-      borderRadius: a.width < 480 ? a.radius : 0,
-      borderTopLeftRadius: a.radius + 2,
-      borderBottomLeftRadius: a.radius + 2,
+      borderRadius: a.radius + 4,
     },
-    scrollContent: { padding: a.pad, gap: Math.max(8, Math.round(a.gap * 0.8)), paddingBottom: a.pad },
+    scrollContent: { padding: a.pad, paddingTop: a.fab() + a.pad * 1.5, gap: Math.max(8, Math.round(a.gap * 0.8)), paddingBottom: a.pad },
     stepperBlock: { gap: 4 },
     stepperLabel: { fontSize: a.fs(14) },
     stepperRow: {
-      backgroundColor: theme.neu.base,
+      backgroundColor: 'transparent',
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: 4,
       minHeight: a.tiny ? 34 : 40,
     },
-    stepBtn: { ...metal(theme, 'circle', { size: a.tiny ? 30 : 36 }), paddingVertical: a.tiny ? 4 : 6, paddingHorizontal: a.tiny ? 10 : 14 },
+    stepBtn: { ...surface(theme, 'circle', { size: a.tiny ? 30 : 36 }), paddingVertical: a.tiny ? 4 : 6, paddingHorizontal: a.tiny ? 10 : 14 },
     stepSign: { fontSize: a.fs(20), fontFamily: FONTS.bold },
     stepperVal: { fontSize: a.body, fontFamily: FONTS.bold },
     toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 2, gap: 8 },
@@ -285,11 +266,9 @@ function makeStyles(a: Adaptive, theme: ReturnType<typeof useTheme>) {
     sectionLabel: { fontSize: a.fs(12), fontFamily: FONTS.bold },
     chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
     chip: {
-      ...metal(theme, 'raised', { radius: 8 }),
       paddingVertical: a.tiny ? 5 : 7,
       paddingHorizontal: a.tiny ? 9 : 12,
       borderRadius: 8,
-      borderWidth: 0,
     },
     chipText: { fontSize: a.fs(12), fontFamily: FONTS.bold },
   });

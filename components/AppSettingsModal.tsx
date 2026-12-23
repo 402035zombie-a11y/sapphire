@@ -13,7 +13,7 @@ import { useDictionaryStore } from '../store/dictionaryStore';
 import { useT } from '../i18n';
 import { THEME_ORDER, THEME_LABELS, ThemeMode } from '../theme/themes';
 import { LANGUAGES } from '../utils/languages';
-import { neuInset, neuPrimary, neuCircle, neuShadowPad , metal } from '../theme/neu';
+import { neuInset, neuPrimary, neuCircle, neuShadowPad , surface } from '../theme/neu';
 import Icon from './Icon';
 import LanguagePicker from './LanguagePicker';
 
@@ -33,9 +33,9 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
   const dictionary = useDictionaryStore((s) => s.entries);
   const [appLangPicker, setAppLangPicker] = useState(false);
 
-  const exportData = () => {
+  const exportData = async () => {
     const payload = {
-      app: 'BookReader',
+      app: 'Sapphire',
       exportedAt: new Date().toISOString(),
       library: books.map((b) => ({
         id: b.id, title: b.title, author: b.author,
@@ -49,24 +49,39 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const el = document.createElement('a');
-      el.href = url; el.download = 'bookreader-backup.json';
+      el.href = url; el.download = 'sapphire-backup.json';
       el.click();
       URL.revokeObjectURL(url);
     } else {
-      Alert.alert(t('Export'), t('On this platform export is available in the web version.'));
+      try {
+        // @ts-ignore — legacy API типи конфліктують з tsc node_modules
+        const FileSystem = require('expo-file-system/legacy');
+        const Sharing = require('expo-sharing');
+        const path = `${FileSystem.cacheDirectory}sapphire-backup.json`;
+        await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
+        const can = await Sharing.isAvailableAsync();
+        if (can) {
+          await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export backup (JSON)') });
+        } else {
+          Alert.alert(t('Export'), t('Sharing not available on this device.'));
+        }
+      } catch (err: any) {
+        Alert.alert(t('Export error'), err?.message ?? String(err));
+      }
     }
   };
 
   return (
-    <ModalSheet visible={visible} onClose={onClose}>
-      <View style={{ width: '100%' }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+    <>
+      <ModalSheet visible={visible} onClose={onClose}>
+        <View style={{ width: '100%' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <Text style={{ flex: 1, fontSize: a.h2, fontFamily: FONTS.bold, color: theme.primaryText }}>{t('App settings')}</Text>
           </View>
           <TouchableOpacity
             onPress={onClose}
             hitSlop={10}
-            style={[metal(theme, 'stamp', { size: a.fab() }), { position: 'absolute', top: m.padding, right: m.padding, zIndex: 20, padding: 0 }]}
+            style={[surface(theme, 'circle', { size: a.fab() }), { position: 'absolute', top: m.padding, right: m.padding, zIndex: 20, padding: 0 }]}
           >
             <Icon name="close" size={a.icon(20)} color={theme.secondaryText} />
           </TouchableOpacity>
@@ -80,12 +95,14 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
                   <TouchableOpacity
                     key={tm}
                     style={[
-                      { flex: 1, minWidth: 84, paddingVertical: a.tiny ? 9 : 12, borderRadius: a.radius, alignItems: 'center', borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface },
-                      active && { borderColor: theme.primary, backgroundColor: theme.selected },
+                      { flex: 1, minWidth: 84, paddingVertical: a.tiny ? 9 : 12, alignItems: 'center' },
+                      active
+                        ? surface(theme, 'primary', { radius: a.radius })
+                        : surface(theme, 'convexConcave', { radius: a.radius, strength: 0.85 }),
                     ]}
                     onPress={() => setTheme(tm)}
                   >
-                    <Text style={{ fontSize: a.body, fontFamily: FONTS.bold, color: active ? theme.primary : theme.primaryText }}>{t(THEME_LABELS[tm])}</Text>
+                    <Text style={{ fontSize: a.body, fontFamily: FONTS.bold, color: active ? theme.onPrimary : theme.primaryText }}>{t(THEME_LABELS[tm])}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -93,7 +110,7 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
 
             <Text style={{ fontSize: a.fs(14), color: theme.secondaryText, marginBottom: 8, marginTop: 4 }}>{t('App language')}</Text>
             <TouchableOpacity
-              style={[{ borderWidth: 1, borderColor: theme.border, backgroundColor: theme.surface, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: a.tiny ? 9 : 12, paddingHorizontal: 14, minHeight: a.hit, marginBottom: a.gap, borderRadius: a.radius }]}
+              style={[surface(theme, 'inset', { radius: a.radius }), { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: a.tiny ? 9 : 12, paddingHorizontal: 14, minHeight: a.hit, marginBottom: a.gap }]}
               onPress={() => setAppLangPicker(true)}
             >
               <Text style={{ fontSize: a.body, color: theme.primaryText }}>
@@ -104,13 +121,14 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
 
             <Text style={{ fontSize: a.fs(14), color: theme.secondaryText, marginBottom: 8 }}>{t('Data')}</Text>
             <TouchableOpacity
-              style={[{ backgroundColor: theme.primary, borderRadius: a.radius, paddingVertical: a.tiny ? 10 : 14, alignItems: 'center', width: '100%' }]}
+              style={[surface(theme, 'primary', { radius: a.radius }), { paddingVertical: a.tiny ? 10 : 14, alignItems: 'center', justifyContent: 'center', width: '100%' }]}
               onPress={exportData}
             >
-              <Text style={{ color: '#fff', fontSize: a.body, fontFamily: FONTS.bold }}>{t('Export backup (JSON)')}</Text>
+              <Text style={{ color: theme.onPrimary, fontSize: a.body, fontFamily: FONTS.bold }}>{t('Export backup (JSON)')}</Text>
             </TouchableOpacity>
           </ScrollView>
         </View>
+      </ModalSheet>
 
       <LanguagePicker
         visible={appLangPicker}
@@ -124,6 +142,6 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
         onSelect={(code) => setAppLang(code)}
         onClose={() => setAppLangPicker(false)}
       />
-    </ModalSheet>
+    </>
   );
 }

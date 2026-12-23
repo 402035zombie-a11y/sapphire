@@ -1,7 +1,7 @@
 // components/SupportAuthorModal.tsx
 // Окно поддержки: показывается при открытии книги (с задержкой, см. ReaderScreen).
-// Варианты: посмотреть рекламу, задонатить/купить подписку (окно больше не появляется),
-// или закрыть «не сейчас». Чтение не блокируется. Адаптивное окно.
+// Варианты: посмотреть рекламу, задонатить (убирает рекламу навсегда), или закрыть.
+// Чтение не блокируется. Адаптивное окно.
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
@@ -9,7 +9,7 @@ import { FONTS } from '../theme/constants';
 import { useAdaptive } from '../theme/useAdaptive';
 import Icon from './Icon';
 import { ViewStyle } from 'react-native';
-import { neuShadowPad, metal } from '../theme/neu';
+import { neuShadowPad, surface } from '../theme/neu';
 import { useT } from '../i18n';
 import ModalSheet from './ModalSheet';
 
@@ -35,15 +35,16 @@ export default function SupportAuthorModal({
     alignItems: 'center',
     justifyContent: 'center',
   };
-  const btnText = { color: theme.primaryText, fontFamily: FONTS.bold, fontSize: a.body };
+  const btnText = { color: theme.primaryText, fontFamily: FONTS.bold, fontSize: a.body, textAlign: 'center' as const };
+  const subText = { color: theme.secondaryText, fontSize: a.fs(10), marginTop: 2, textAlign: 'center' as const };
   return (
     <ModalSheet
       visible={visible}
       onClose={onDismiss}
+      blurBackdrop={true}
+      role="raised"
       panelStyle={{
-        backgroundColor: theme.popupBg ?? theme.neu.base,
-        // maxHeight ограничивает панель, чтобы она НЕ растягивалась на весь экран
-        // (иначе ScrollView выпирает и панель "прилипает" к верху).
+        backgroundColor: theme.surface ?? theme.neu.base,
         maxHeight: m.maxHeight,
         padding: m.padding,
         alignItems: 'center',
@@ -51,7 +52,7 @@ export default function SupportAuthorModal({
     >
       <ScrollView style={{ maxHeight: m.maxHeight - m.padding * 2, width: '100%' }} contentContainerStyle={{ alignItems: 'center', padding: neuShadowPad(12) }} showsVerticalScrollIndicator={false}>
         {/* На очень низком landscape иконку прячем — экономим вертикаль */}
-        {!(a.landscape && a.height < 420) && <Icon name="heart" size={a.fab()} color={theme.primary} />}
+        {!(a.landscape && a.height < 420) && <Icon name="heart" size={a.fab()} color={theme.primaryText} />}
         <Text style={{ fontSize: a.h2, fontFamily: FONTS.bold, color: theme.primaryText, marginTop: 10, textAlign: 'center' }}>
           {t("Support the author")}
         </Text>
@@ -64,19 +65,20 @@ export default function SupportAuthorModal({
             color: theme.secondaryText,
           }}
         >
-          {t("Reading is free and always will be — this is the price of a free app. Support the project in any way that suits you.")}
+          {t("Reading is free forever.")}
         </Text>
 
-        <TouchableOpacity style={[metal(theme, 'raised', { radius: a.radius }), btnStyle]} onPress={onSupport}>
-          <Text style={btnText}>{t("Watch an ad (30s)")}</Text>
+        <TouchableOpacity style={[surface(theme, 'raised', { radius: a.radius }), btnStyle]} onPress={onSupport}>
+          <Text style={btnText}>{t("Watch an ad")}</Text>
         </TouchableOpacity>
         {onDonate && (
-          <TouchableOpacity style={[metal(theme, 'raised', { radius: a.radius }), btnStyle]} onPress={onDonate}>
-            <Text style={btnText}>{t("Buy a subscription / Donate")}</Text>
+          <TouchableOpacity style={[surface(theme, 'raised', { radius: a.radius }), btnStyle]} onPress={onDonate}>
+            <Text style={btnText}>{t("Donate")}</Text>
+            <Text style={subText}>{t("Removes ads forever")}</Text>
           </TouchableOpacity>
         )}
-        <TouchableOpacity style={[metal(theme, 'raised', { radius: a.radius }), btnStyle]} onPress={onDismiss}>
-          <Text style={btnText}>{t("Thanks, not now")}</Text>
+        <TouchableOpacity style={[surface(theme, 'raised', { radius: a.radius }), btnStyle]} onPress={onDismiss}>
+          <Text style={btnText}>{t("Not now")}</Text>
         </TouchableOpacity>
       </ScrollView>
     </ModalSheet>

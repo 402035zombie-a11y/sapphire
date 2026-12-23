@@ -27,16 +27,25 @@ import LanguageDropdown from '../components/LanguageDropdown';
 import { useTheme } from '../theme/ThemeContext';
 import { useT } from '../i18n';
 import { useAdaptive } from '../theme/useAdaptive';
-import { metal } from '../theme/neu';
+import { surface } from '../theme/neu';
 import { SIZES, FONTS } from '../theme/constants';
 import { useLibraryStore } from '../store/libraryStore';
+import { BookParagraph } from '../store/libraryStore';
 import { useSettingsStore } from '../store/settingsStore';
 import { useSupportStore } from '../store/supportStore';
-import { translateCached } from '../services/translationService';
+import { getReaderSentences, clearReaderSentencesCache, ReaderSentences } from '../services/readerSentences';
+import { translateMany } from '../services/translationService';
+import { saveSentenceTranslations, getSentenceTranslations, clearSentenceTranslations } from '../services/sentenceTranslationsDb';
 import { showSupportAd } from '../services/monetization';
+import { openDonatePage } from '../services/donate';
+import { translationErrorMessage } from '../services/translationService';
 import SupportAuthorModal from '../components/SupportAuthorModal';
+import TranslationLimitsModal from '../components/TranslationLimitsModal';
+import ProviderToast from '../components/ProviderToast';
+import { useSupportAutoOpen } from '../hooks/useSupportAutoOpen';
 import SentenceRow from '../components/SentenceRow';
 import WordBottomSheet from '../components/WordBottomSheet';
+import { Clipboard } from 'react-native';
 import WordActionSheet from '../components/WordActionSheet';
 import { useDictionaryStore } from '../store/dictionaryStore';
 import { normalizeWord } from '../utils/wordTokenizer';
@@ -45,6 +54,11 @@ import Marquee from '../components/Marquee';
 import IconButton from '../components/ui/IconButton';
 import AppSettingsModal from '../components/AppSettingsModal';
 import FontSettingsSheet from '../components/FontSettingsSheet';
+import { getBookChapters, ensureBookChapters } from '../services/bookImport';
+import { translateBatch as translateBatchV2 } from '../services/translationServiceV2';
+import { buildChunks, nextChunkIndices, ChunkOptions } from '../services/readerChunker';
+import * as Speech from 'expo-speech';
+import { onTtsIndex, onTtsState } from '../services/bookTts';
 
 interface RouteParams {
   bookId: string;
@@ -53,9 +67,18 @@ interface RouteParams {
 
 const BATCH = 8;
 
+// empty result for missing bookId (no per-render object allocation)
+const EMPTY_READER: ReaderSentences = {
+  paragraphs: [],
+  sentences: [],
+  paraToFirstSentence: {},
+  segmentsByParagraph: {},
+  fromDb: false,
+};
+
 export default function ReaderScreen({ route }: { route: any }) {
   const { bookId } = route.params as RouteParams;
-  const mode: 'read' | 'dual' = (route.params as RouteParams)?.mode === 'read' ? 'read' : 'dual';
+  const mode: 'read' | 'dual' | 'speed' = ((route.params as RouteParams)?.mode as any) ?? 'read';
   const theme = useTheme();
   const t = useT();
   const navigation = useNavigation<any>();
@@ -63,7 +86,6 @@ export default function ReaderScreen({ route }: { route: any }) {
   const styles = React.useMemo(() => makeStyles(a, theme), [a, theme]);
 
   const book = useLibraryStore((s) => s.books.find((b) => b.id === bookId));
-  const updateParagraphsTranslations = useLibraryStore((s) => s.updateParagraphsTranslations);
   const setProgress = useLibraryStore((s) => s.setProgress);
   const toggleBookmark = useLibraryStore((s) => s.toggleBookmark);
   const settingsTarget = useSettingsStore((s) => s.targetLang);
@@ -72,8 +94,75 @@ export default function ReaderScreen({ route }: { route: any }) {
   const hasWord = useDictionaryStore((s) => s.hasWord);
   const [targetLang, setTargetLang] = useState(book?.targetLang ?? settingsTarget ?? 'en');
 
+  /**
+   * E4: parse-once — читає глави з books.db (getBookChapters) замість libraryStore.paragraphs.
+   * Конвертує contentHtml глави → BookParagraph[] (strip tags + split). Fallback на chapters якщо БД порожня.
+   * Працює і веб, і моб (expo-sqlite універсальний).
+   */
+  // Залежність [bookId], а не [book]: book змінюється при кожному updateSentenceTranslations
+  // (нова reference) → memo перераховувався і читав БД заново на кожен переклад (PERF-4).
+  // M1 self-heal: якщо в БД немає глав (книги імпортовані до фіксу txt→chapters),
+  // реімпортуємо з book.path у фоні; dbVersion тригає перечитання memo.
+  const [dbVersion, setDbVersion] = React.useState(0);
+  React.useEffect(() => {
+    if (!bookId) return;
+    if (getBookChapters(bookId).length === 0 && !healingRef.current.has(bookId)) {
+      healingRef.current.add(bookId);
+      ensureBookChapters(bookId).then((chs) => {
+        if (chs.length > 0) {
+          clearReaderSentencesCache(bookId); // книга реімпортована → кеш невалідний
+          setDbVersion((v) => v + 1);
+        }
+      });
+    }
+  }, [bookId]);
+  const healingRef = React.useRef<Set<string>>(new Set());
+
+  // PERF (виміряно scripts/bench-book-open.js): було ТРИ проходи splitIntoSegments()
+  // на всю книгу (chapters + sentences + paraToFirstSentence), з яких 2 — марні.
+  // 2MB книга / 15 433 речення: 296 ms → 105 ms. Плюс кеш на перевідкриття.
+  // sentences[].index = ключ skey у sentence_translations, формула збережена.
+  const readerData = React.useMemo(
+    () => (bookId ? getReaderSentences(bookId, dbVersion) : EMPTY_READER),
+    [bookId, dbVersion],
+  );
+  const chapters = readerData.paragraphs;
+  const sentences = readerData.sentences;
+  const paraToFirstSentence = readerData.paraToFirstSentence;
+
   const { width, height } = useWindowDimensions();
   const isWeb = Platform.OS === 'web';
+
+  // ---- R3: вертикальне чанкування + префетч перекладу ----
+  // Оцінка символів/рядок залежить від ширини контенту та шрифту.
+  const fs0 = reader.fontSize ?? 18;
+  const contentWidth = Math.max(120, Math.min(width, a.readerMaxW ?? width) - 24);
+  const charsPerLine = Math.max(10, Math.floor(contentWidth / Math.max(6, fs0 * 0.55)));
+  // Опції чанкера стабільні доки не зміниться шрифт/в'юпорт/режим.
+  // R5/T5: lineHeight винесено з chunkerOpts — buildChunks більше НЕ перераховує всю книгу
+  // при зміні міжрядкового інтервалу (було джерелом фрізу 5-10с). lineHeight застосовується
+  // тільки як візуальний стиль <Text> (ReaderScreen L156/521); chunker рахує maxLines за
+  // базовим 1.5 — чанки = одиниці префетчу, не екрани, тому неточність не ламає рендеринг.
+  const chunkerOpts: ChunkOptions = React.useMemo(
+    () => ({
+      viewportHeight: Math.max(120, height - 140),
+      fontSize: fs0,
+      lineHeight: 1.5, // базовий, не залежить від reader.lineHeight (T5 fix)
+      charsPerLine,
+      showTranslation: mode === 'dual',
+      translateExpansion: 1.3,
+      maxChunkLines: 80,
+    }),
+    [height, width, a.readerMaxW, fs0, mode],
+  );
+  // Чанки = одиниці планування префетчу перекладу. Перебудовуємось тільки при зміні
+  // структури книги (bookId/довжина) або опцій — НЕ на кожен переклад (оригінали
+  // не змінюються, тому межі чанків стабільні → уникаємо повторної арифметики).
+  const chunks = React.useMemo(
+    () => buildChunks(chapters, chunkerOpts),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [bookId, chapters.length, chunkerOpts],
+  );
 
   const [loadingSet, setLoadingSet] = useState<Set<number>>(new Set());
   const [langOpen, setLangOpen] = useState(false);
@@ -88,8 +177,9 @@ export default function ReaderScreen({ route }: { route: any }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [paused, setPaused] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const cancelledRef = useRef(false);
   const [action, setAction] = useState<{ word: string; sentence: string } | null>(null);
+  const [translateError, setTranslateError] = useState<string | null>(null);
+  const [limitsOpen, setLimitsOpen] = useState(false);
 
   const addToDictionary = useCallback(
     (word: string, sentence: string) => {
@@ -113,143 +203,221 @@ export default function ReaderScreen({ route }: { route: any }) {
     [mode],
   );
 
-  const speakFrom = useCallback(
-    (start: number) => {
-      if (!book || !isWeb || !('speechSynthesis' in window)) return;
-      const paras = book.paragraphs;
-      let i = start;
-      const lang = effectiveLang(book.language);
-      const step = () => {
-        if (cancelledRef.current) {
-          setIsSpeaking(false);
-          setPaused(true);
-          return;
-        }
-        if (i >= paras.length) {
-          setIsSpeaking(false);
-          setPaused(false);
-          setCurrentIndex(0);
-          return;
-        }
-        const u = new SpeechSynthesisUtterance(paras[i].original);
-        u.lang = lang;
-        u.onend = () => {
-          if (cancelledRef.current) {
-            setIsSpeaking(false);
-            setPaused(true);
-            return;
-          }
-          i += 1;
-          setCurrentIndex(i);
-          step();
-        };
-        setCurrentIndex(i);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
-      };
-      cancelledRef.current = false;
-      setIsSpeaking(true);
-      setPaused(false);
-      step();
-    },
-    [book, isWeb],
-  );
+  // Нативні TTS-події → React-стан
+  useEffect(() => {
+    onTtsIndex((i) => setCurrentIndex(i));
+    onTtsState((s) => {
+      if (s === 'playing') { setIsSpeaking(true); setPaused(false); }
+      else if (s === 'paused') { setIsSpeaking(false); setPaused(true); }
+      else if (s === 'stopped' || s === 'done') { setIsSpeaking(false); setPaused(false); }
+    });
+  }, []);
 
-  const playBook = useCallback(() => {
-    if (!book) return;
-    if (isSpeaking) return;
-    if (paused) {
-      speakFrom(currentIndex);
-    } else {
-      speakFrom(0);
-    }
-  }, [book, isSpeaking, paused, currentIndex, speakFrom]);
-
-  const pauseBook = useCallback(() => {
-    if (!isWeb || !('speechSynthesis' in window)) return;
-    cancelledRef.current = true;
-    window.speechSynthesis.cancel();
-    setIsSpeaking(false);
-    setPaused(true);
-  }, [isWeb]);
-
-  const stopBook = useCallback(() => {
-    if (!isWeb || !('speechSynthesis' in window)) return;
-    cancelledRef.current = true;
-    window.speechSynthesis.cancel();
-    setIsSpeaking(false);
-    setPaused(false);
-    setCurrentIndex(0);
-  }, [isWeb]);
+  // Стабільний колбек висоти рядка: інлайн-стрілка тут ламала memo(SentenceRow)
+  // → кожен переклад/скрол перерендерював усі видимі рядки (головне джерело лагів).
+  const onRowLayoutCb = useCallback((pIdx: number, h: number) => {
+    const prev = rowHeights.current.get(pIdx);
+    if (prev !== h) rowHeights.current.set(pIdx, h);
+  }, []);
 
   const viewableRef = useRef<Set<number>>(new Set());
-
+  // Під час зміни margin/pageMargins FlatList повністю релайаутиться → onViewableItemsChanged
+  // стріляє і запускає translateBatch-шторм поверх релайауту (каскад = багатосекундний лаг).
+  // Короткий cooldown після зміни налаштувань це прибирає.
+  const settingsChangedAt = useRef(0);
+  useEffect(() => {
+    settingsChangedAt.current = Date.now();
+  }, [reader.margin, reader.pageMarginPx]);
   const visibleRef = useRef<{ first: number; last: number }>({ first: 0, last: 20 });
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bookRef = useRef(book);
   const rowHeights = useRef<Map<number, number>>(new Map());
   bookRef.current = book;
 
+  // Refs на актуальні масиви, щоб translateBatch/prefetchAhead не перестворювались
+  // і не мали stale-даних (Fix: після 89df93b chapters/sentences — sentence-level з глоб. індексом,
+  // а механізм перекладу раніше брав b.paragraphs → ключі не збігалися → переклад не показувався).
+  const sentencesRef = useRef(sentences);
+  sentencesRef.current = sentences;
+  const chaptersRef = useRef(chapters);
+  chaptersRef.current = chapters;
+  const segmentsRef = useRef<Record<number, string[]>>(readerData.segmentsByParagraph);
+  segmentsRef.current = readerData.segmentsByParagraph;
+
+  // R3: відстеження префетчу перекладу по чанках (щоб не перекладати двічі).
+  const prefetchedChunks = useRef<Set<number>>(new Set());
+  const prefetchInFlight = useRef<Set<number>>(new Set());
+
+  // Переклади речень тепер у books.db (SQLite), НЕ в libraryStore JSON.
+  // Локальний кеш на сесію → renderItem читає з пам'яті, запис іде точково в БД.
+  // MULTILANG: при зміні цільової мови перечитуємо переклади саме цієї мови з БД
+  // (кожна мова має власний набір рядків у sentence_translations).
+  const translationsRef = useRef<Record<string, string>>({});
+  React.useEffect(() => {
+    // при зміні книги: підтягнути вже перекладені речення одним запитом
+    translationsRef.current = getSentenceTranslations(
+      bookId,
+      sentences.map((s) => String(s.index)),
+      targetLang,
+    );
+    setTranslationsVersion((v) => v + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookId, sentences.length, targetLang]);
+  const [translationsVersion, setTranslationsVersion] = useState(0);
+
+  const persistTranslations = useCallback(
+    (entries: { key: string; translation: string }[]) => {
+      for (const e of entries) translationsRef.current[e.key] = e.translation;
+      saveSentenceTranslations(bookId, entries, targetLang);
+      setTranslationsVersion((v) => v + 1); // тригер ререндеру рядків з новим перекладом
+    },
+    [bookId, targetLang],
+  );
+
   const translateBatch = useCallback(
     async (first: number, last: number) => {
+      // У read-режимі (оригінал) переклад НЕ грузимо взагалі — жодного мережевого запиту.
+      // Інакше onViewableItemsChanged/onMomentumScrollEnd стріляють перекладом і спалюють ліміт.
+      if (mode === 'read') return;
       const b = bookRef.current;
       if (!b) return;
       const from = b.language === 'auto' ? 'auto' : b.language;
-      const indices: number[] = [];
-      for (let i = first; i <= last && i < b.paragraphs.length; i++) {
-        const p = b.paragraphs[i];
-        if (p && !p.translation) indices.push(i);
+      const st = translationsRef.current;
+      const sents = sentencesRef.current;
+      const indices: { key: string; idx: number; text: string }[] = [];
+      for (let i = first; i <= last && i < sents.length; i++) {
+        const s = sents[i];
+        if (!s) continue;
+        const key = String(s.index);
+        if (!st[key]) indices.push({ key, idx: s.index, text: s.original });
       }
       if (indices.length === 0) return;
 
-      setLoadingSet((prev) => new Set([...prev, ...indices]));
+      setLoadingSet((prev) => new Set([...prev, ...indices.map((x) => x.idx)]));
       try {
-        // переводим чанком параллельно (до 8 за раз), без последовательного await на каждый
-        const results = await Promise.all(
-          indices.map(async (idx) => {
-            const p = bookRef.current?.paragraphs[idx];
-            if (!p) return null;
-            try {
-              const res = await translateCached(p.original, from, targetLang);
-              return { index: idx, translation: res.text } as { index: number; translation: string };
-            } catch {
-              return null;
-            }
-          }),
+        // БАТЧИНГ: перекладаємо групу речень одним запитом (translateMany),
+        // а не окремим HTTP-запитом на кожне (Google GTX банить по кількості запитів).
+        const translated = await translateMany(
+          indices.map((x) => x.text),
+          from,
+          targetLang,
         );
-        const ok = results.filter((r): r is { index: number; translation: string } => r !== null);
-        if (ok.length) updateParagraphsTranslations(b.id, ok);
-      } catch {
-        // игнорируем — перевод восстановится при следующем показе
+        const ok: { key: string; translation: string }[] = [];
+        for (let i = 0; i < indices.length; i++) {
+          if (translated[i]) ok.push({ key: indices[i].key, translation: translated[i] });
+        }
+        if (ok.length) persistTranslations(ok);
+      } catch (e) {
+        const kind = (e as any)?.kind;
+        if ((e as any)?.providers || kind === 'rate-limit') {
+          // Усі провайдери вичерпані → модалка з розкладом поновлення.
+          setLimitsOpen(true);
+        } else if (kind === 'forbidden' || kind === 'timeout') {
+          setTranslateError(translationErrorMessage(e));
+        }
       } finally {
         setLoadingSet((prev) => {
           const next = new Set(prev);
-          indices.forEach((i) => next.delete(i));
+          indices.forEach((x) => next.delete(x.idx));
           return next;
         });
       }
     },
-    [targetLang, updateParagraphsTranslations],
+    [targetLang, persistTranslations, mode],
   );
-  // Стабильный коллбек для SentenceRow.onTranslate(index) — иначе renderItem создаёт новую
-  // функцию на каждый рендер и ломает React.memo(SentenceRow), вызывая перерендер всех строк.
-  const translateCb = useCallback((index: number) => translateBatch(index, index), [translateBatch]);
+  // Стабильный коллбек для SentenceRow.onTranslate(index) — інакше renderItem створює нову
+  // функцію на кожен рендер і ламає React.memo(SentenceRow), викликаючи перерендер всіх рядків.
+  // index = item.index (унікальний id речення). Знаходимо його позицію у sentences і перекладаємо лише його.
+  const translateCb = useCallback((index: number) => {
+    const pos = sentencesRef.current.findIndex((s) => s.index === index);
+    if (pos >= 0) translateBatch(pos, pos);
+  }, [translateBatch]);
+
+  /**
+   * R3: префетч перекладу для наступних 5 чанків уперед відносно поточного абзацу.
+   * - чанки беруться з `chunks` (розраховані під в'юпорт);
+   * - переклад через translationServiceV2.translateBatch (пакетно, паралельно);
+   * - вже перекладені абзаци (book.paragraphs[i].translation) пропускаємо;
+   * - кожен чанк запускається в префетч максимум один раз (prefetchedChunks),
+   *   а паралельні запуски одного чанка блокуються prefetchInFlight.
+   * Результати зберігаємо через updateParagraphsTranslations (той самий шлях, що й E4).
+   */
+  const prefetchAhead = useCallback(
+    (currentParagraphIndex: number) => {
+      const b = bookRef.current;
+      if (!b || mode === 'read') return;
+      if (chunks.length === 0) return;
+      const from = b.language === 'auto' ? 'auto' : b.language;
+      const nextIdx = nextChunkIndices(chunks, currentParagraphIndex, 5);
+      for (const ci of nextIdx) {
+        if (prefetchedChunks.current.has(ci) || prefetchInFlight.current.has(ci)) continue;
+        const chunk = chunks[ci];
+        if (!chunk) continue;
+        // зібрати речення чанка без перекладу
+        const st = translationsRef.current;
+        const items: { id: string; text: string }[] = [];
+        for (const sIdx of chunk.paragraphIndices) {
+          const p = chaptersRef.current.find((c) => c.index === sIdx);
+          if (!p) continue;
+          // використовуємо вже розбиті сегменти з кеша — не ріжемо повторно (PERF).
+          const segs = segmentsRef.current[p.index] ?? [p.original];
+          for (let si = 0; si < segs.length; si++) {
+            const key = `${p.index * 1000 + si}`;
+            if (!st[key]) items.push({ id: key, text: segs[si] });
+          }
+        }
+        if (items.length === 0) {
+          prefetchedChunks.current.add(ci);
+          continue;
+        }
+        prefetchInFlight.current.add(ci);
+        translateBatchV2(items, from, targetLang)
+          .then((map) => {
+            const entries: { key: string; translation: string }[] = [];
+            map.forEach((res, id) => {
+              if (res && res.text) entries.push({ key: id as string, translation: res.text });
+            });
+            if (entries.length) persistTranslations(entries);
+          })
+          .catch(() => {
+            /* ігноруємо — переклад відновиться при наступному показі/скролі */
+          })
+          .finally(() => {
+            prefetchedChunks.current.add(ci);
+            prefetchInFlight.current.delete(ci);
+          });
+      }
+    },
+    [chunks, mode, targetLang, persistTranslations],
+  );
 
 
   const onViewableItemsChanged = useCallback(
     ({ viewableItems, changed }: any) => {
       const set = new Set<number>();
+      let minIdx = Infinity;
       for (const vi of viewableItems) {
         const idx = vi.index;
-        if (typeof idx === 'number') set.add(idx);
+        if (typeof idx === 'number') {
+          set.add(idx);
+          if (idx < minIdx) minIdx = idx;
+        }
       }
       viewableRef.current = set;
-      // абзац в окне → переводим СРАЗУ (без задержки), если ещё нет перевода
+      // cooldown після зміни margin/pageMargins: не перекладати під час релайауту
+      if (Date.now() - settingsChangedAt.current < 800) return;
+      // абзац в окне → переводим СРАЗУ (без задержки), якщо ще не всі речення перекладені
       set.forEach((idx) => {
-        if (!bookRef.current?.paragraphs[idx]?.translation) translateBatch(idx, idx);
+        const s = sentencesRef.current[idx];
+        if (!s) return;
+        const st = translationsRef.current;
+        if (!st[String(s.index)]) translateBatch(idx, idx);
       });
+
+      // R3: префетч перекладу для наступних 5 чанків уперед
+      if (minIdx !== Infinity) prefetchAhead(minIdx);
     },
-    [translateBatch],
+    [translateBatch, prefetchAhead],
   );
 
   const onScrollBeginDrag = useCallback(() => {
@@ -267,68 +435,95 @@ export default function ReaderScreen({ route }: { route: any }) {
         visible.forEach((idx) => range.push(idx));
       }
       for (const idx of range) {
-        if (bookRef.current?.paragraphs[idx]?.translation) continue;
-        translateBatch(idx, idx);
+        const s = sentencesRef.current[idx];
+        if (!s) continue;
+        const st = translationsRef.current;
+        if (!st[String(s.index)]) translateBatch(idx, idx);
       }
-      const total = bookRef.current?.paragraphs.length ?? 1;
+      const total = sentencesRef.current.length || 1;
       const first = visible.size ? Math.min(...visible) : visibleRef.current.first;
       const atEnd = first >= total - 2;
       const pct = atEnd ? 1 : Math.min(1, Math.max(0, first / total));
       setProgress(bookId, pct, Math.max(0, first));
+      // R3: префетч перекладу для наступних 5 чанків уперед
+      prefetchAhead(first);
     },
-    [translateBatch, bookId, setProgress],
+    [translateBatch, bookId, setProgress, prefetchAhead],
   );
 
-  // Окно «Поддержать автора» — плата за бесплатное приложение.
-  // Показываем при открытии книги с задержкой 20с, если пользователь ещё не задонатил
-  // (флаг dontShowSupport в supportStore). Чтение не блокируется.
+  // Окно «Поддержать автора» — після 90с занурення в читання (Reciprocity: юзер
+  // вже отримав цінність). Peak-момент (завершена глава) пришвидшує показ.
   const dontShowSupport = useSupportStore((s) => s.dontShowSupport);
-  useEffect(() => {
-    setSupportOpen(false);
-    if (dontShowSupport) return;
-    const t = setTimeout(() => setSupportOpen(true), 20000);
-    return () => clearTimeout(t);
-  }, [bookId, dontShowSupport]);
+  useSupportAutoOpen(() => setSupportOpen(true), { surface: 'reader' });
 
   const onSupportConfirm = async () => {
     setSupportOpen(false);
-    await showSupportAd();
+    const ok = await showSupportAd();
+    if (ok) useSupportStore.getState().markAdWatched();
   };
 
-  // Донат/подписка: ставим флаг «больше не показывать» и запускаем платёж (mock в вебе).
+  // Закриття без підтримки → лічильник для зростаючого бекофу показів
+  const onSupportDismiss = () => {
+    setSupportOpen(false);
+    useSupportStore.getState().incrementDismiss();
+  };
+
+  // Донат/підтримка: відкриваємо ЗОВНІШНЮ платіжну сторінку (без Play Billing).
   const onDonate = () => {
     setSupportOpen(false);
-    useSupportStore.getState().setDontShowSupport(true);
-    if (Platform.OS === 'web') {
-      window.alert(t("Thank you for your support! (donation/subscription is a stub in the web version)"));
-    }
-    // TODO (натив): здесь requestPurchase() из react-native-iap / открытие платёжной ссылки.
+    openDonatePage();
   };
 
   useEffect(() => {
     // В режиме 'read' перевод не грузим (пользователь хочет читать оригинал).
     if (mode === 'read') return;
     // Перевод срабатывает по скролл-стопу (onMomentumScrollEnd) и при удержании абзаца в окне >2с.
-    const paras = bookRef.current?.paragraphs ?? [];
-    for (let i = 0; i <= BATCH && i < paras.length; i++) {
-      if (!bookRef.current?.paragraphs[i]?.translation) translateBatch(i, i);
+    const sents = sentencesRef.current ?? [];
+    for (let i = 0; i <= BATCH && i < sents.length; i++) {
+      const s = sents[i];
+      if (!s) continue;
+      const st = translationsRef.current;
+      if (!st[String(s.index)]) translateBatch(i, i);
     }
+    // R3: префетч перекладу для наступних 5 чанків уперед від стартової позиції
+    const start = bookRef.current?.lastPosition ?? 0;
+    prefetchAhead(start);
     return () => {
       if (scrollTimer.current) clearTimeout(scrollTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bookId, mode, targetLang]);
+  }, [bookId, mode, targetLang, prefetchAhead]);
+
+  // R3: при зміні книги скидаємо відстеження префетчу (старі індекси чанків невалідні).
+  useEffect(() => {
+    prefetchedChunks.current = new Set();
+    prefetchInFlight.current = new Set();
+  }, [bookId]);
 
   // прыжок к разделу/закладке из оглавления или списка закладок
   useEffect(() => {
     const jumpTo = (route.params as any)?.jumpTo;
     if (jumpTo == null || !scrollRef.current) return;
-    const idx = Math.max(0, Math.min(jumpTo, bookRef.current?.paragraphs.length ?? 1));
+    const idx = Math.max(0, Math.min(jumpTo, sentencesRef.current.length || 1));
+    const sentenceIdx = paraToFirstSentence[idx] ?? 0;
     const t = setTimeout(() => {
-      scrollRef.current?.scrollToIndex({ index: idx, animated: true, viewPosition: 0.2 });
+      scrollRef.current?.scrollToOffset({ offset: sentenceIdx * 120, animated: true });
     }, 300);
     return () => clearTimeout(t);
   }, [route.params]);
+
+  // старт з останньої позиції (book.lastPosition) — замість прибраного initialScrollIndex
+  useEffect(() => {
+    const b = bookRef.current;
+    const pos = b?.lastPosition ?? 0;
+    if (pos <= 0 || !scrollRef.current) return;
+    const sentenceIdx = paraToFirstSentence[pos] ?? 0;
+    const t = setTimeout(() => {
+      scrollRef.current?.scrollToOffset({ offset: sentenceIdx * 120, animated: false });
+    }, 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookId]);
 
   const speak = useCallback(
     (text: string) => {
@@ -339,24 +534,18 @@ export default function ReaderScreen({ route }: { route: any }) {
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(u);
         setIsSpeaking(true);
+      } else {
+        // Нативне озвучування (Android/iOS) через expo-speech.
+        Speech.stop();
+        Speech.speak(text, {
+          language: book?.language && book.language !== 'auto' ? book.language : 'en',
+          rate: 0.95,
+          onDone: () => setIsSpeaking(false),
+        });
+        setIsSpeaking(true);
       }
     },
     [isWeb, book],
-  );
-
-  const copyParagraph = useCallback(
-    (text: string, translation?: string) => {
-      const payload = translation ? `${text}\n${translation}` : text;
-      if (isWeb && navigator.clipboard) {
-        navigator.clipboard.writeText(payload).then(
-          () => Alert.alert(t("Copied"), t("Paragraph (original + translation) copied to clipboard.")),
-          () => Alert.alert(t("Copy error"), t("Could not copy.")),
-        );
-      } else {
-        Alert.alert(t("Copied"), payload);
-      }
-    },
-    [isWeb],
   );
 
   const langForSheet = book?.language && book.language !== 'auto' ? book.language : 'en';
@@ -371,97 +560,92 @@ export default function ReaderScreen({ route }: { route: any }) {
 
 
 
-  const isPdf = book.format === 'pdf';
+  const renderItem = useCallback(
+    ({ item }: { item: any }) => (
+      <SentenceRow
+        index={item.index}
+        paragraphIndex={item.paragraphIndex}
+        original={item.original}
+        translation={translationsRef.current[item.index] ?? ''}
+        extraKey={translationsVersion}
+        loading={loadingSet.has(item.index)}
+        showTranslation={mode === 'dual'}
+        fontSize={reader.fontSize}
+        lineHeight={reader.lineHeight}
+        fontFamily={reader.fontFamily}
+        fontWeight={reader.fontWeight}
+        textAlign={reader.textAlign}
+        letterSpacing={reader.letterSpacing}
+        paragraphSpacing={reader.paragraphSpacing}
+        pageMarginPx={reader.pageMarginPx ?? 12}
+        bookmarked={book.bookmarks?.includes(item.paragraphIndex) ?? false}
+        onSpeak={speak}
+        onTranslate={translateCb}
+        showSpeak={reader.showSpeakButton ?? true}
+        showTranslate={reader.showTranslateButton ?? true}
+        onWordPress={onWordPress}
+        onRowLayout={onRowLayoutCb}
+        onCopy={() => {
+          Clipboard.setString(item.original);
+        }}
+        forceHideTranslation={mode === 'read'}
+        mode={mode}
+        query={query}
+      />
+    ),
+    [mode, reader, loadingSet, speak, translateCb, onWordPress, rowHeights, translationsVersion],
+  );
+
   const list = (
     <FlatList
       ref={scrollRef}
       style={{ flex: 1 }}
-      data={book.paragraphs}
-      keyExtractor={(p) => String(p.index)}
+      data={sentences}
+      keyExtractor={(p) => `${p.paragraphIndex}-${p.sentenceIndex}`}
       numColumns={1}
-      contentContainerStyle={[styles.list, { backgroundColor: theme.readerBg, paddingHorizontal: reader.pageMargins ? reader.margin : 0 }]}
+      contentContainerStyle={[styles.list, { backgroundColor: theme.readerBg, paddingHorizontal: reader.margin, overflow: 'visible' }]}
       onScrollBeginDrag={onScrollBeginDrag}
       onMomentumScrollEnd={onMomentumScrollEnd}
       initialNumToRender={BATCH}
-      initialScrollIndex={Math.min(book.lastPosition ?? 0, book.paragraphs.length - 1)}
-      getItemLayout={(_, index) => {
-        // Реальная высота измеряется на onLayout SentenceRow. Пока не измерена — 80px fallback.
-        // offset = сумма высот всех предыдущих строк (lazy cache; для 120 строк O(n) в getItemLayout
-        // всё равно быстрее, чем прыжки 80px при переменной высоте).
-        const getH = (i: number) => rowHeights.current.get(i) ?? 80;
-        let offset = 0;
-        for (let i = 0; i < index; i++) offset += getH(i);
-        return { length: getH(index), offset, index };
-      }}
+      windowSize={3}
+      maxToRenderPerBatch={8}
+      updateCellsBatchingPeriod={100}
       onViewableItemsChanged={onViewableItemsChanged}
       viewabilityConfig={{ itemVisiblePercentThreshold: 50, minimumViewTime: 50 }}
       ListFooterComponent={
         loadingSet.size > 0 ? <ActivityIndicator style={styles.footer} color={theme.secondaryText} /> : null
       }
-      renderItem={({ item }) => (
-        <SentenceRow
-          index={item.index}
-          original={item.original}
-          translation={item.translation}
-          loading={loadingSet.has(item.index)}
-          showTranslation={mode === 'dual'}
-          fontSize={reader.fontSize}
-          lineHeight={reader.lineHeight}
-          justify={reader.justify}
-          fontFamily={reader.fontFamily}
-          fontWeight={reader.fontWeight}
-          textAlign={reader.textAlign}
-          pageMargins={reader.pageMargins}
-          bookmarked={book.bookmarks?.includes(item.index) ?? false}
-          onSpeak={speak}
-          onTranslate={translateCb}
-          showSpeak={reader.showSpeakButton ?? true}
-          showTranslate={reader.showTranslateButton ?? true}
-          onWordPress={onWordPress}
-          onRowLayout={(_, h) => { const prev = rowHeights.current.get(_); if (prev !== h) rowHeights.current.set(_, h); }}
-          forceHideTranslation={mode === 'read'}
-          mode={mode}
-          query={query}
-        />
-      )}
+      renderItem={renderItem}
     />
   );
 
   const header = (
-    <View style={[styles.header, metal(theme, 'raised', { radius: a.radius })]}>
+    <View style={[styles.header, surface(theme, 'raised', { radius: a.radius, strength: 0.6 })]}>
       <View style={[styles.headerRow, { paddingLeft: a.pad, paddingRight: a.pad, paddingTop: a.small ? 4 : 6, paddingBottom: a.small ? 4 : 6, maxHeight: a.small ? 56 : 68 }]}>
         <IconButton icon="arrow-back" onPress={() => navigation.goBack()} variant="circle" size={a.fab()} hitSlop={8} style={{ flexShrink: 0 }} />
         <View style={styles.titleGroup}>
           <Marquee text={book.title} textStyle={[styles.title, { color: theme.primaryText }]} />
         </View>
-        {(mode === 'read') && (
-          <View style={styles.centerPlay}>
-            {isSpeaking ? (
-              <React.Fragment>
-                <IconButton icon="pause" onPress={pauseBook} variant="circle" size={a.fab()} color={theme.primary} hitSlop={10} />
-                <IconButton icon="close" onPress={stopBook} variant="circle" size={a.fab()} color={theme.primary} hitSlop={10} />
-              </React.Fragment>
-            ) : (
-              <IconButton icon="volume" onPress={playBook} variant="circle" size={a.fab()} color={theme.primary} hitSlop={10} />
-            )}
-          </View>
-        )}
         <View style={[styles.headerRight, { position: 'relative' }]}>
-          <IconButton icon="language" onPress={() => setLangOpen((v) => !v)} variant="circle" size={a.fab()} hitSlop={8} />
+          {mode === 'dual' && (
+            <IconButton icon="language" onPress={() => setLangOpen((v) => !v)} variant="circle" size={a.fab()} hitSlop={8} />
+          )}
           <IconButton icon="settings" onPress={() => setFontOpen(true)} variant="circle" size={a.fab()} hitSlop={8} />
+          <IconButton icon="refresh" onPress={() => setLimitsOpen(true)} variant="circle" size={a.fab()} hitSlop={8} />
           <IconButton icon="heart" onPress={() => setSupportOpen(true)} variant="circle" size={a.fab()} hitSlop={8} />
           {langOpen && (
             <LanguageDropdown
               value={targetLang}
+              excludeRu
               onSelect={(code) => {
                 setTargetLang(code);
                 if (book?.id) setBookTargetLang(book.id, code);
-                // сбросить перевод, чтобы перегрузить на новый язык
+                // сбросить перевод: чистим кеш сесии + таблицю БД для цієї книги
                 if (book?.id) {
-                  updateParagraphsTranslations(
-                    book.id,
-                    (book.paragraphs || []).map((p) => ({ index: p.index, translation: '' })),
-                  );
+                  translationsRef.current = {};
+                  clearSentenceTranslations(book.id);
+                  prefetchedChunks.current.clear();
+                  setTranslationsVersion((v) => v + 1);
                 }
               }}
               onClose={() => setLangOpen(false)}
@@ -476,7 +660,7 @@ export default function ReaderScreen({ route }: { route: any }) {
 
   // Модалка поиска по книге
   const searchModal = (
-    <ModalSheet visible={searchOpen} onClose={() => setSearchOpen(false)} panelStyle={{ backgroundColor: theme.readerBg }}>
+    <ModalSheet visible={searchOpen} onClose={() => setSearchOpen(false)} blurBackdrop={false} panelStyle={{ backgroundColor: theme.readerBg }}>
       <View style={[styles.menuCard, { width: '100%', maxWidth: Math.min(a.width - 24, 520) }]}>
           <Text style={[styles.menuTitle, { color: theme.primaryText }]}>{t("Search in book")}</Text>
           <TextField
@@ -489,7 +673,7 @@ export default function ReaderScreen({ route }: { route: any }) {
             autoFocus
           />
           <TouchableOpacity
-            style={[styles.searchClear, metal(theme, 'primary', { size: 10 })]}
+            style={[styles.searchClear, surface(theme, 'primary', { size: 10 })]}
             onPress={() => {
               setQuery('');
               setSearchOpen(false);
@@ -502,30 +686,31 @@ export default function ReaderScreen({ route }: { route: any }) {
   );
 
   // menuItems/menu (бургер) удалены — язык теперь в dropdown шестеренки.
-  const content = isPdf ? (
-    <View style={{ flex: 1, backgroundColor: theme.readerBg }}>
-      {Platform.OS === 'web' ? (
-        <iframe
-          src={book.pdfUri}
-          style={{ width: '100%', height: '100%', borderWidth: 0 }}
-          title={book.title}
-        />
-      ) : (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-          <Text style={{ color: theme.readerText }}>
-            {t("PDF viewing is available only in the web version. On a device, open the file with an external app.")}
-          </Text>
-        </View>
-      )}
-    </View>
-  ) : (
-    list
-  );
+  const content = list;
 
   return (
-    <Screen bg={false} contentStyle={{ backgroundColor: theme.readerBg, padding: a.pad, maxWidth: a.readerMaxW, alignSelf: 'center' }}>
+    <Screen bg={false} contentStyle={{ backgroundColor: theme.readerBg, paddingHorizontal: 0, paddingBottom: a.pad, maxWidth: a.readerMaxW, alignSelf: 'center' }}>
       {header}
+      {translateError && (
+        <TouchableOpacity
+          onPress={() => setTranslateError(null)}
+          style={{ backgroundColor: theme.danger ?? '#B91C1C', paddingVertical: 6, paddingHorizontal: a.pad }}
+        >
+          <Text style={{ color: '#FFFFFF', fontSize: a.small_fs, textAlign: 'center' }}>
+            {translateError}  ✕
+          </Text>
+        </TouchableOpacity>
+      )}
       {content}
+      <ProviderToast />
+      <TranslationLimitsModal
+        visible={limitsOpen}
+        onRetry={() => {
+          setLimitsOpen(false);
+          translateBatch(0, 20); // спроба знову — провайдери з cooldown пропустяться автоматично
+        }}
+        onClose={() => setLimitsOpen(false)}
+      />
       {searchModal}
       {selected && (
         <WordBottomSheet
@@ -542,8 +727,9 @@ export default function ReaderScreen({ route }: { route: any }) {
           visible={!!action}
           word={action.word}
           sentence={action.sentence}
-          onSpeakFromHere={(s) => speak(s)}
-          onAddToDictionary={(w, s) => addToDictionary(w, s)}
+          lang={langForSheet}
+          targetLang={book?.targetLang ?? settingsTarget}
+          bookId={book?.id ?? bookId}
           onClose={() => setAction(null)}
         />
       )}
@@ -553,9 +739,9 @@ export default function ReaderScreen({ route }: { route: any }) {
         visible={supportOpen}
         onSupport={onSupportConfirm}
         onDonate={onDonate}
-        onDismiss={() => setSupportOpen(false)}
+        onDismiss={onSupportDismiss}
       />
-      <TouchableOpacity style={[styles.upFab]} onPress={() => scrollRef.current?.scrollToIndex({ index: 0, animated: true })} hitSlop={8}>
+      <TouchableOpacity style={[styles.upFab]} onPress={() => scrollRef.current?.scrollToOffset({ offset: 0, animated: true })} hitSlop={8}>
         <Text style={[styles.upFabText, { color: theme.primaryText }]}>↑</Text>
       </TouchableOpacity>
     </Screen>
@@ -564,8 +750,8 @@ export default function ReaderScreen({ route }: { route: any }) {
 
 function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof useTheme>) {
   const playSz = a.fab();
-  const neuBtn = metal(theme, 'circle', { size: playSz });
-  const neuUp = metal(theme, 'circle', { size: a.fab() });
+  const neuBtn = surface(theme, 'circle', { size: playSz });
+  const neuUp = surface(theme, 'circle', { size: a.fab() });
   return StyleSheet.create({
     container: { flex: 1, position: 'relative', userSelect: 'none' },
     header: {
@@ -590,16 +776,15 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
     },
     headerRight: { flexDirection: 'row', alignItems: 'center', gap: a.tiny ? 6 : 12, flexShrink: 0 },
     langDropdown: { position: 'absolute', top: '100%', right: 0, zIndex: 100 },
-    centerPlay: { flexShrink: 0, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: a.tiny ? 2 : 6 },
     playBtn: { ...neuBtn, borderRadius: playSz / 2 },
     title: { fontSize: a.h2, fontFamily: FONTS.bold },
-    langChip: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 12, ...metal(theme, 'inset', { radius: 12 }) },
+    langChip: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 12, ...surface(theme, 'inset', { radius: 12 }) },
     langChipText: { fontSize: a.small_fs, fontFamily: FONTS.bold },
     // Колонка текста ограничена по ширине на больших мониторах — иначе строки нечитаемо длинные.
-    list: { paddingVertical: 12, paddingBottom: 40, width: '100%', maxWidth: a.readerMaxW, alignSelf: 'center' },
+    list: { paddingVertical: 12, paddingBottom: 40, width: '100%', maxWidth: a.readerMaxW, alignSelf: 'center', overflow: 'visible' },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     footer: { marginVertical: a.gap },
-    modalBackdrop: { flex: 1, backgroundColor: '#00000066', justifyContent: 'flex-start' },
+    modalBackdrop: { flex: 1, backgroundColor: theme.backdrop, justifyContent: 'flex-start' },
     menuCard: {
       maxHeight: a.height * (a.landscape ? 0.85 : 0.7),
       borderBottomLeftRadius: a.radius + 4,
@@ -618,8 +803,8 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
     progressFill: { height: 3 },
     upFab: {
       position: 'absolute',
-      right: 30,
-      bottom: 30,
+      right: a.pad,
+      bottom: a.tabBarH + a.pad,
       ...neuUp,
       width: 45,
       height: 45,

@@ -21,6 +21,41 @@ function hasListMarker(s: string): boolean {
   return /\n\s*(?:(?:\d+|[a-zA-Z]|[ivxlcdm]+|[IVXLCDM]+)[.)]|[-*•‣▪·◦▪])\s/.test(s);
 }
 
+// Перевірка, чи починається сегмент text[start..] з маркера списку (БЕЗ slice).
+function hasListMarkerAt(text: string, start: number): boolean {
+  let k = start;
+  while (k < text.length && /\s/.test(text[k])) k++;
+  return isListItemAt(text, k);
+}
+
+// Чи є маркер списку на позиції k (числовий/буквений/римський + [.)] або тире/крапка)
+function isListItemAt(text: string, k: number): boolean {
+  if (k >= text.length) return false;
+  const c = text[k];
+  if ('-*•‣▪·◦▪'.includes(c)) return true;
+  let m = k;
+  while (m < text.length && /[0-9a-zA-ZivxlcdmIVXLCDM]/.test(text[m])) m++;
+  if (m === k) return false;
+  if (m >= text.length) return false;
+  const sep = text[m];
+  if (sep !== '.' && sep !== ')') return false;
+  const after = text[m + 1] ?? '';
+  return m + 1 >= text.length || /\s/.test(after);
+}
+
+// Довжина маркера списку на позиції start (від пробілів до кінця маркера включно).
+function listMarkerLenAt(text: string, start: number): number {
+  let k = start;
+  while (k < text.length && /\s/.test(text[k])) k++;
+  const begin = k;
+  if ('-*•‣▪·◦▪'.includes(text[k])) return k - start + 1;
+  while (k < text.length && /[0-9a-zA-ZivxlcdmIVXLCDM]/.test(text[k])) k++;
+  if (k === begin) return 0;
+  if (text[k] === '.' || text[k] === ')') k++;
+  else return 0;
+  return k - start;
+}
+
 export function splitIntoSentences(text: string): string[] {
   if (!text || !text.trim()) return [];
 
@@ -32,19 +67,25 @@ export function splitIntoSentences(text: string): string[] {
     const c = text[i];
     if (!TERMINAL.includes(c)) return false;
     const before = text[i - 1] ?? '';
-    const afterRun = text.slice(i + 1).match(/\S*/)?.[0] ?? '';
-    if (c === '.' && /\d/.test(before) && /^\d/.test(afterRun)) return false;
+    // Пропускаємо пробіли після термінала БЕЗ slice (O(1) на символ, а не O(n) копіювання)
     let j = i + 1;
     while (j < n && /\s/.test(text[j])) j++;
     const next = text[j] ?? '';
     const nextIsBoundary = j >= n || /[A-ZА-ЯЄЇІҐЁ«"'(«0-9]/.test(next);
     if (!nextIsBoundary) return false;
-    // если текущий накопленный кусок содержит пункт списка (маркер в начале или сразу после переноса строки),
-    // режем ТОЛЬКО если следующий тоже пункт списка
-    const curSeg = text.slice(start, i + 1).trim();
-    if (hasListMarker(curSeg)) {
+    // Десяткові дроби "3.14" — НЕ режемо
+    if (c === '.' && /\d/.test(before) && /\d/.test(next)) return false;
+    // якщо поточний накопичений сегмент — пункт списку, перевіряємо початок сегмента БЕЗ slice
+    if (hasListMarkerAt(text, start)) {
+      // curSeg = text[start..i]. Якщо це ЛИШЕ маркер (напр. "001.") → не boundary
+      const markerLen = listMarkerLenAt(text, start);
+      if (markerLen > 0 && start + markerLen >= i + 1) return false;
+      // Якщо після крапки йде ВЕЛИКА літера — початок нового речення
+      const nextIsSentenceStart = /[A-ZА-ЯЄЇІҐЁ«"'(«]/.test(next);
+      if (nextIsSentenceStart) return true;
+      // кінець списку або кінець тексту
       const rest = text.slice(j).trimStart();
-      return isListItem(rest) || !rest; // конец списка или конец текста
+      return isListItem(rest) || !rest;
     }
     return true;
   };
@@ -72,11 +113,13 @@ function mergeListItems(sentences: string[]): string[] {
   const result: string[] = [];
   let i = 0;
   while (i < sentences.length) {
-    if (isListItem(sentences[i])) {
+    // склеюємо тільки КОРОТКІ елементи списку (<80 сим) — реальні списки.
+    // Довгі "елементи" (нумеровані речення "001. The board...") НЕ склеюємо → лишаються окремими реченнями.
+    if (isListItem(sentences[i]) && sentences[i].length < 80) {
       // собираем цепочку пунктов списка подряд
       let chain = sentences[i];
       let k = i + 1;
-      while (k < sentences.length && isListItem(sentences[k])) {
+      while (k < sentences.length && isListItem(sentences[k]) && sentences[k].length < 80) {
         chain += ' ' + sentences[k];
         k++;
       }
@@ -101,4 +144,59 @@ function mergeAbbrevFragments(sentences: string[]): string[] {
     }
   }
   return merged;
+}
+
+// Разбиение текста на сегменты (предложения).
+// ВАЖЛИВО: одинарные переносы строк (\n) внутри абзаца — это Gutenberg-wrap,
+// НЕ граница предложения. Склеиваем их в пробел, иначе предложение
+// режется посередине (каждый wrapped-рядок становится отдельным блоком).
+// Граница предложения — только терминальная пунктуация (.!?…) + заглавная/цифра.
+export function splitIntoSegments(text: string): string[] {
+  if (!text || !text.trim()) return [];
+  const normalized = text
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]*\n[ \t]*/g, ' ') // одинарный \n (wrap) -> пробел
+    .replace(/ {2,}/g, ' ')
+    .trim();
+  const parts = splitIntoSentences(normalized);
+  // Довге речення (>maxChars) дробимо на частини по : ; — мовно-нейтрально.
+  // Одне речення = одна секція (або кілька, якщо воно дуже довге).
+  const MAX_SENT_CHARS = 200;
+  return parts
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .flatMap((s) => splitLongSentence(s, MAX_SENT_CHARS));
+}
+
+// Мовно-нейтральне дроблення ДОВГОГО речення на частини — тільки по знаках, які є
+// в усіх мовах (: ;). Слова-сполучники (and/but/і/але) НЕ використовуємо — вони неперекладувані.
+// Правило: частина після знака мусить починатися з малого рядка і бути >= MIN_PART (інакше
+// це час/абревіатура/перелік — не ріжемо). Одне речення = максимум кілька секцій, сенс не ріжемо.
+const SUB_SPLIT_MIN_PART = 40; // коротші хвости не відокремлюємо
+
+function splitLongSentence(sentence: string, maxChars: number): string[] {
+  if (sentence.length <= maxChars) return [sentence];
+  const cuts: number[] = [];
+  for (let i = 0; i < sentence.length; i++) {
+    const c = sentence[i];
+    if (c !== ':' && c !== ';') continue;
+    let j = i + 1;
+    while (j < sentence.length && /\s/.test(sentence[j])) j++;
+    const rest = sentence.slice(j);
+    if (rest.length < SUB_SPLIT_MIN_PART) continue;
+    // після розрізу має йти продовження речення з малої літери (не список/цитата/нове речення)
+    if (/^[A-ZА-ЯЄЇІҐЁ«"']/.test(rest)) continue;
+    cuts.push(j);
+  }
+  if (cuts.length === 0) return [sentence];
+  const out: string[] = [];
+  let prev = 0;
+  for (const cut of cuts) {
+    const part = sentence.slice(prev, cut).trim();
+    if (part) out.push(part);
+    prev = cut;
+  }
+  const tail = sentence.slice(prev).trim();
+  if (tail) out.push(tail);
+  return out;
 }

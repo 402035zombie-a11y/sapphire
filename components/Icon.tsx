@@ -36,7 +36,8 @@ export type IconName =
   | 'chevron-back'
   | 'chevron-forward-2'
   | 'refresh'
-  | 'swap';
+  | 'swap'
+  | 'anki';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   'arrow-back': <Path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z" />,
@@ -87,7 +88,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   list: <Path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" strokeWidth="2" fill="none" />,
-  play: <Polygon points="9,5 21,12 9,19" fill="currentColor" />,
+  play: <Polygon points="8.5,5 19.5,12 8.5,19" fill="currentColor" />,
   copy: (
     <>
       <Rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -104,7 +105,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   exit: <Path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H3" fill="none" stroke="currentColor" strokeWidth="2" />,
   bolt: <Path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" />,
   pause: <Path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" />,
-  heart: <Path d="M12 21s-7-4.5-9.5-9C.5 8 2.5 4 6 4c2 0 3.2 1.2 4 2.5C10.8 5.2 12 4 14 4c3.5 0 5.5 4 3.5 8-2.5 4.5-9.5 9-9.5 9z" stroke="currentColor" strokeWidth="2" fill="none" />,
+  heart: <Path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" strokeWidth="1.8" fill="none" />,
   'chevron-back': <Path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" />,
   'chevron-forward-2': <Path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />,
   refresh: (
@@ -121,17 +122,20 @@ const PATHS: Record<IconName, React.ReactNode> = {
       <Path d="M17 17H5l3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
+  anki: (
+    <>
+      {/* картка з загнутим кутом + зірочка: асоціація з Anki-карткою */}
+      <Path d="M6 3h9l5 5v13H6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M15 3v5h5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <Path d="M12 11.5l1.2 2.4 2.6.4-1.9 1.8.45 2.6L12 17.5l-2.35 1.2.45-2.6-1.9-1.8 2.6-.4z" fill="currentColor" stroke="none" />
+    </>
+  ),
 };
 
-// Контуры (stroke) для гравировки (engrave): тёмная/светлая обводка с offset-ом
-const PATHS_D: Partial<Record<IconName, string>> = {
-  plus: 'M12 5v14M5 12h14',
-  close: 'M6 6l12 12M18 6L6 18',
-  check: 'M5 12l5 5 9-11',
-  play: 'M7 5l12 7-12 7z',
-};
+// Контуры (stroke) для гравировки (engrave) — ВИДАЛЕНО (користувач: контрастна обводка неприємна)
+const PATHS_D: Partial<Record<IconName, string>> = {};
 
-function Icon({ name, size = 24, color = '#000', onPress, emboss }: { name: IconName; size?: number; color?: string; onPress?: () => void; emboss?: boolean }) {
+function Icon({ name, size = 24, color = '#000', onPress }: { name: IconName; size?: number; color?: string; onPress?: () => void }) {
   const svg = (
     <Svg
       width={size}
@@ -139,19 +143,11 @@ function Icon({ name, size = 24, color = '#000', onPress, emboss }: { name: Icon
       viewBox="0 0 24 24"
       fill={color}
       stroke="none"
+      color={color}
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {emboss && PATHS_D[name] ? (
-        // объёмный (выпуклый) знак: тень снизу-справа + блик сверху-слева → «выдавленный» значок
-        <G>
-          <Path d={PATHS_D[name]} transform="translate(1,1)" stroke="rgba(0,0,0,0.28)" strokeWidth="2.5" fill="none" />
-          <Path d={PATHS_D[name]} transform="translate(-1,-1)" stroke="rgba(255,255,255,0.55)" strokeWidth="1.2" fill="none" />
-          <Path d={PATHS_D[name]} stroke={color} strokeWidth="2.5" fill="none" />
-        </G>
-      ) : (
-        PATHS[name]
-      )}
+      {PATHS[name]}
     </Svg>
   );
   if (onPress) {

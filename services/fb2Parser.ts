@@ -2,6 +2,7 @@
 // FB2 (FictionBook 2.0) — XML. Извлекаем текст из <body> (пропуская notes),
 // разбиваем на параграфы по <p>/<empty-line>/<title>.
 import * as FileSystem from 'expo-file-system';
+import { decodeHtmlEntities } from '../utils/htmlEntities';
 
 export interface Fb2ParseResult {
   text: string;
@@ -10,13 +11,7 @@ export interface Fb2ParseResult {
 }
 
 function decodeEntities(s: string): string {
-  return s
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0?39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, ' ');
+  return decodeHtmlEntities(s);
 }
 
 export function parseFb2Text(xml: string): Fb2ParseResult {
@@ -57,7 +52,35 @@ export async function parseFb2(
   onProgress?: (p: number) => void,
 ): Promise<Fb2ParseResult> {
   onProgress?.(0.1);
-  const raw = await (await fetch(uri)).text();
+  // file:// (document picker) не читається через fetch() на нативі — читаємо байти
+  // через expo-file-system/legacy (як docxParser/epubParser).
+  let raw: string;
+  if (/^https?:\/\//i.test(uri)) {
+    raw = await (await fetch(uri)).text();
+  } else {
+    // @ts-ignore
+    const FS: any = require('expo-file-system/legacy');
+    const cacheUri = `${FS.cacheDirectory}br_fb2_${Date.now()}.fb2`;
+    await FS.copyAsync({ from: uri, to: cacheUri });
+    raw = await FS.readAsStringAsync(cacheUri, { encoding: 'utf8' as any });
+  }
+  onProgress?.(0.4);
+  const res = parseFb2Text(raw);
+  onProgress?.(1);
+  return res;
+}
+
+/**
+ * Парсер FB2 з готових байтів — для Web Worker.
+ * bytes = UTF-8 text.
+ */
+export async function parseFb2FromBytes(
+  bytes: ArrayBuffer,
+  onProgress?: (p: number) => void,
+): Promise<Fb2ParseResult> {
+  onProgress?.(0.1);
+  // ArrayBuffer → string (UTF-8)
+  const raw = new TextDecoder('utf-8').decode(new Uint8Array(bytes));
   onProgress?.(0.4);
   const res = parseFb2Text(raw);
   onProgress?.(1);

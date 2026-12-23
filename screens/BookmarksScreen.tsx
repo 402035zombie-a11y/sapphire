@@ -7,9 +7,10 @@ import IconButton from '../components/ui/IconButton';
 import Icon from '../components/Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { useLibraryStore } from '../store/libraryStore';
+import { getBookParagraphs } from '../services/bookText';
 import { FONTS } from '../theme/constants';
 import { useAdaptive } from '../theme/useAdaptive';
-import { metal, neuShadowPad } from '../theme/neu';
+import { surface, neuShadowPad } from '../theme/neu';
 import { useT } from '../i18n';
 import Screen from '../components/Screen';
 
@@ -25,11 +26,12 @@ export default function BookmarksScreen() {
 
   const items = React.useMemo(() => {
     if (!book) return [];
+    const paras = getBookParagraphs(bookId);
     return (book.bookmarks ?? [])
-      .map((idx) => book.paragraphs[idx])
+      .map((idx) => paras.find((p) => p.index === idx))
       .filter(Boolean)
-      .map((p) => ({ index: p.index, original: p.original, translation: p.translation }));
-  }, [book]);
+      .map((p) => ({ index: p!.index, original: p!.original, translation: p!.translation }));
+  }, [book, bookId]);
 
   const open = (paragraphIndex: number) => {
     navigation.navigate('Reader', { bookId, jumpTo: paragraphIndex });
@@ -62,8 +64,8 @@ export default function BookmarksScreen() {
           </Text>
         ) : (
           items.map((item) => (
-            <TouchableOpacity key={String(item.index)} style={[styles.row, metal(theme, 'raised', { radius: a.radius }), { borderBottomWidth: 0 }]} onPress={() => open(item.index)}>
-              <Icon name="bookmark-filled" size={18} color={theme.primary} />
+            <TouchableOpacity key={String(item.index)} style={[styles.row, surface(theme, 'raised', { radius: a.radius, strength: 0.6 }), { borderBottomWidth: 0 }]} onPress={() => open(item.index)}>
+              <Icon name="bookmark-filled" size={18} color={theme.primaryText} />
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <Text style={[styles.snippet, { color: theme.primaryText }]} numberOfLines={2}>
                   {item.original}
