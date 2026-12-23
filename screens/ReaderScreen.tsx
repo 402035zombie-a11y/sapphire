@@ -16,8 +16,7 @@ import {
   useWindowDimensions,
   ActivityIndicator,
   TouchableOpacity,
-  Platform,
-  ScrollView,
+    ScrollView,
   TextInput,
   Alert,
 } from 'react-native';
@@ -131,7 +130,6 @@ export default function ReaderScreen({ route }: { route: any }) {
   const paraToFirstSentence = readerData.paraToFirstSentence;
 
   const { width, height } = useWindowDimensions();
-  const isWeb = Platform.OS === 'web';
 
   // ---- R3: вертикальне чанкування + префетч перекладу ----
   // Оцінка символів/рядок залежить від ширини контенту та шрифту.
@@ -526,15 +524,7 @@ export default function ReaderScreen({ route }: { route: any }) {
   }, [bookId]);
 
   const speak = useCallback(
-    (text: string) => {
-      if (isWeb && 'speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = book?.language && book.language !== 'auto' ? book.language : 'en';
-        u.onend = () => setIsSpeaking(false);
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
-        setIsSpeaking(true);
-      } else {
+      (text: string) => {
         // Нативне озвучування (Android/iOS) через expo-speech.
         Speech.stop();
         Speech.speak(text, {
@@ -543,10 +533,9 @@ export default function ReaderScreen({ route }: { route: any }) {
           onDone: () => setIsSpeaking(false),
         });
         setIsSpeaking(true);
-      }
-    },
-    [isWeb, book],
-  );
+      },
+      [book],
+    );
 
   const langForSheet = book?.language && book.language !== 'auto' ? book.language : 'en';
 
