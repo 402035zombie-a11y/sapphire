@@ -16,7 +16,7 @@ import {
   useWindowDimensions,
   ActivityIndicator,
   TouchableOpacity,
-    ScrollView,
+ScrollView,
   TextInput,
   Alert,
 } from 'react-native';

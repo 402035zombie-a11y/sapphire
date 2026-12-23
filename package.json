@@ -1,6 +1,6 @@
 {
   "name": "sapphire",
-  "version": "4.12.432",
+  "version": "4.12.402",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start --dev-client",
