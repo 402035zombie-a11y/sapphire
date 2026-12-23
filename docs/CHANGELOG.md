@@ -3,8 +3,8 @@
 Нумерація: `мажор.мінор.збірка` (versionName), versionCode = третій компонент.
 Кожен реліз = один коміт з цією версією у повідомленні.
 
-## 4.12.402
-> Версія виводиться з гіту (не навмання): versionCode = кількість комітів HEAD (`git rev-list --count HEAD` = 402), versionName = `4.12.<commitCount>` (4.12 — схема користувача, build = реальний commit count). Release-коміт тегується як `v4.12.402`. (Попереднє 4.12.432 було навмання — замінено на реальний commit count.)
+## 2.2.402
+> Версія повністю з гіту: versionCode = `git rev-list --count HEAD` = 402 (commit count), versionName = `2.2.<commitCount>` (2.2 з останнього реального тегу `v2.2` + 402 commit count). Release-коміт тегується як `v2.2.402`. (Попереднє 4.12.432/4.12.402 були навмання/з прикладу — замінено на git-derived 2.2.402.)
 - **Merge `origin/fix/ui-bugs`** (`--no-ff`):
   - 3 теми: `day` / `night` / **`blackout` (flat, для OLED — пікселі виключені)**.
   - Неоморфізм через `surface()` (15 ролей) + `neuScale` + `useAdaptive.insetTop` (safe-area).
