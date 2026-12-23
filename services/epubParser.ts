@@ -62,9 +62,9 @@ export async function parseEpub(
   const tick = (p: number) => { if (p - last >= 0.02 || p >= 1) { last = p; emit?.(p); } };
   tick(0.05);
   const buf = await (await fetch(uri)).arrayBuffer();
-  const base64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
-  tick(0.25);
-  const zip = await JSZip.loadAsync(base64, { base64: true });
+    tick(0.25);
+    // JSZip принимает ArrayBuffer напрямую — без btoa/spread (те не ломали стек на книгах >~150KB)
+    const zip = await JSZip.loadAsync(buf);
 
   const containerFile = zip.file('META-INF/container.xml');
   if (!containerFile) throw new Error(tStatic('Invalid EPUB: missing META-INF/container.xml'));
