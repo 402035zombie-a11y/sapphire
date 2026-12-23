@@ -315,30 +315,20 @@ export default function DictionaryScreen() {
       return;
     }
     const json = JSON.stringify(scopedEntries, null, 2);
-    if (Platform.OS === 'web') {
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'sapphire-dictionary.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    } else {
-      try {
-        // @ts-ignore — legacy API типи конфліктують з tsc node_modules
-        const FileSystem = require('expo-file-system/legacy');
-        const path = `${FileSystem.cacheDirectory}sapphire-dictionary.json`;
-        await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
-        const can = await Sharing.isAvailableAsync();
-        if (can) {
-          await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export dictionary') });
-        } else {
-          Alert.alert(t('Export'), t('Sharing not available on this device.'));
+    try {
+          // @ts-ignore — legacy API типи конфліктують з tsc node_modules
+          const FileSystem = require('expo-file-system/legacy');
+          const path = `${FileSystem.cacheDirectory}sapphire-dictionary.json`;
+          await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
+          const can = await Sharing.isAvailableAsync();
+          if (can) {
+            await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export dictionary') });
+          } else {
+            Alert.alert(t('Export'), t('Sharing not available on this device.'));
+          }
+        } catch (err: any) {
+          Alert.alert(t('Export error'), err?.message ?? String(err));
         }
-      } catch (err: any) {
-        Alert.alert(t('Export error'), err?.message ?? String(err));
-      }
-    }
   };
 
 const importAnkiApkg = async () => {
@@ -401,30 +391,20 @@ const importAnkiApkg = async () => {
       return;
     }
     const json = JSON.stringify(scopedEntries, null, 2);
-    if (Platform.OS === 'web') {
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'sapphire-dictionary.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    } else {
-      try {
-        // @ts-ignore — legacy API типи конфліктують з tsc node_modules
-        const FileSystem = require('expo-file-system/legacy');
-        const path = `${FileSystem.cacheDirectory}sapphire-dictionary.json`;
-        await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
-        const can = await Sharing.isAvailableAsync();
-        if (can) {
-          await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export dictionary') });
-        } else {
-          Alert.alert(t('Export'), t('Sharing not available on this device.'));
+    try {
+          // @ts-ignore — legacy API типи конфліктують з tsc node_modules
+          const FileSystem = require('expo-file-system/legacy');
+          const path = `${FileSystem.cacheDirectory}sapphire-dictionary.json`;
+          await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
+          const can = await Sharing.isAvailableAsync();
+          if (can) {
+            await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export dictionary') });
+          } else {
+            Alert.alert(t('Export'), t('Sharing not available on this device.'));
+          }
+        } catch (err: any) {
+          Alert.alert(t('Export error'), err?.message ?? String(err));
         }
-      } catch (err: any) {
-        Alert.alert(t('Export error'), err?.message ?? String(err));
-      }
-    }
   };
 
   // Експорт у Anki (.apkg): сумісний формат, юзер відкриває в Anki через "Імпорт"
@@ -727,10 +707,6 @@ const importAnkiApkg = async () => {
             />
         </View>
       </ModalSheet>
-
-      {Platform.OS === 'web' ? (
-        <input id="dict-import" type="file" accept="application/json,.json" style={{ display: 'none' }} onChange={onWebFile} />
-      ) : null}
 
       <ModalSheet visible={searchOpen} onClose={() => setSearchOpen(false)}>
         <View style={styles.searchPop}>

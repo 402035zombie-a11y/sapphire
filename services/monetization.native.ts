@@ -3,7 +3,6 @@
 // Явні помилки замість мовчазного success: timeout, load error → false.
 
 import Constants from 'expo-constants';
-import { Platform } from 'react-native';
 
 const REWARDED_ID: string =
   (Constants.expoConfig?.extra?.admob?.rewardedId as string) || '';
@@ -15,7 +14,6 @@ export const isRealAdUnit = REWARDED_ID.length > 0 && !REWARDED_ID.startsWith('c
 export function adsUnavailableReason(): string | null {
   if (!REWARDED_ID) return 'AdMob rewarded ID is not configured in this build';
   if (!isRealAdUnit) return 'AdMob rewarded unit is a test ID';
-  if (Platform.OS === 'web') return 'Ads are not available on web';
   return null;
 }
 

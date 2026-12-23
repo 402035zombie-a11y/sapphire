@@ -90,11 +90,10 @@ export default function ModalSheet({
       </View>
     </View>
   );
-  if (Platform.OS === 'web') return overlay;
   return (
-    <RNModal visible={visible} transparent animationType="none" statusBarTranslucent onRequestClose={dismissable ? onClose : undefined}>
-      {overlay}
-    </RNModal>
-  );
+      <RNModal visible={visible} transparent animationType="none" statusBarTranslucent onRequestClose={dismissable ? onClose : undefined}>
+        {overlay}
+      </RNModal>
+    );
 }
 

@@ -4,18 +4,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Platform, LayoutChangeEvent } from 'react-native';
 
-let injected = false;
-function ensureKeyframes() {
-  if (Platform.OS !== 'web' || injected || typeof document === 'undefined') return;
-  if (document.getElementById('sapphire-marquee-kf')) return;
-  const style = document.createElement('style');
-  style.id = 'sapphire-marquee-kf';
-  style.innerHTML =
-    '@keyframes sapphire-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }';
-  document.head.appendChild(style);
-  injected = true;
-}
-
 export default function Marquee({
   text,
   textStyle,
@@ -30,10 +18,6 @@ export default function Marquee({
 
   const onContainer = (e: LayoutChangeEvent) => setContainerW(e.nativeEvent.layout.width);
   const onText = (e: LayoutChangeEvent) => setTextW(e.nativeEvent.layout.width);
-
-  // Инъекцию <style> с @keyframes выносим в useEffect: мутация document во время render
-  // — анти-паттерн (сайд-эффект в render, может двоиться при concurrent-рендере).
-  useEffect(() => { ensureKeyframes(); }, []);
 
   if (Platform.OS !== 'web') {
     return (

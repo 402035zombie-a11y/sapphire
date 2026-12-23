@@ -45,30 +45,21 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
       dictionary,
     };
     const json = JSON.stringify(payload, null, 2);
-    if (Platform.OS === 'web') {
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const el = document.createElement('a');
-      el.href = url; el.download = 'sapphire-backup.json';
-      el.click();
-      URL.revokeObjectURL(url);
-    } else {
-      try {
-        // @ts-ignore — legacy API типи конфліктують з tsc node_modules
-        const FileSystem = require('expo-file-system/legacy');
-        const Sharing = require('expo-sharing');
-        const path = `${FileSystem.cacheDirectory}sapphire-backup.json`;
-        await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
-        const can = await Sharing.isAvailableAsync();
-        if (can) {
-          await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export backup (JSON)') });
-        } else {
-          Alert.alert(t('Export'), t('Sharing not available on this device.'));
+    try {
+          // @ts-ignore — legacy API типи конфліктують з tsc node_modules
+          const FileSystem = require('expo-file-system/legacy');
+          const Sharing = require('expo-sharing');
+          const path = `${FileSystem.cacheDirectory}sapphire-backup.json`;
+          await FileSystem.writeAsStringAsync(path, json, { encoding: 'utf8' });
+          const can = await Sharing.isAvailableAsync();
+          if (can) {
+            await Sharing.shareAsync(path, { mimeType: 'application/json', dialogTitle: t('Export backup (JSON)') });
+          } else {
+            Alert.alert(t('Export'), t('Sharing not available on this device.'));
+          }
+        } catch (err: any) {
+          Alert.alert(t('Export error'), err?.message ?? String(err));
         }
-      } catch (err: any) {
-        Alert.alert(t('Export error'), err?.message ?? String(err));
-      }
-    }
   };
 
   return (

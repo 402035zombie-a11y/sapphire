@@ -1,7 +1,7 @@
 // components/WordBottomSheet.tsx
 // Модальне вікно слова: заголовок + озвучення + копіювання + переклад + контекст + кнопка збереження
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Platform, Clipboard } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Clipboard } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { translateCached, translationErrorMessage } from '../services/translationService';
@@ -26,15 +26,8 @@ interface Props {
 
 const speakWord = (text: string, lang: string) => {
   if (!text) return;
-  if (Platform.OS === 'web' && 'speechSynthesis' in window) {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang || 'en';
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } else {
-    Speech.stop();
-    Speech.speak(text, { language: lang || 'en', rate: 0.95 });
-  }
+  Speech.stop();
+  Speech.speak(text, { language: lang || 'en', rate: 0.95 });
 };
 
 export default function WordBottomSheet({ word, sentence, lang, targetLang, bookId, onClose }: Props) {

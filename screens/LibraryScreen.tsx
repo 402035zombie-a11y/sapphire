@@ -371,12 +371,8 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   const draftBookId = draft ? draftIdRef.current || `${draft.title.replace(/[^\p{L}\p{N}]+/gu, '_')}` : null;
 
   const onAddPress = () => {
-    if (Platform.OS === 'web') {
-      fileInputRef.current?.click();
-      return;
-    }
-    pickDocument();
-  };
+      pickDocument();
+    };
 
   const saveDraft = () => {
       if (!draft || !draftBookId) return;
@@ -578,7 +574,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         onRemove={removeBook}
       />
 
-      {!onSelectBook && Platform.OS !== 'web' && <NativeAdBanner />}
+      {!onSelectBook && <NativeAdBanner />}
 
       {!onSelectBook && (
         <TouchableOpacity
@@ -588,15 +584,6 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         >
           <Icon name="plus" size={a.dim(0.06, 26, 40)} color={theme.onPrimary} />
         </TouchableOpacity>
-      )}
-      {Platform.OS === 'web' && (
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".txt,.epub,.fb2,text/plain,application/epub+zip,application/x-fictionbook"
-          style={{ display: 'none' }}
-          onChange={onWebFile}
-        />
       )}
       <OpenModeModal
         visible={modeBookId !== null}
@@ -621,11 +608,10 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
 function NativeAdBanner() {
   const [Banner, setBanner] = React.useState<React.ComponentType | null>(null);
   React.useEffect(() => {
-    if (Platform.OS === 'web') return;
     let alive = true;
-    import('../components/AdBanner').then((m) => {
-      if (alive) setBanner(() => m.default);
-    });
+        import('../components/AdBanner').then((m) => {
+          if (alive) setBanner(() => m.default);
+        });
     return () => {
       alive = false;
     };

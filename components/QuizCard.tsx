@@ -1,7 +1,7 @@
 // components/QuizCard.tsx
 // Карточка тренировки: слово + 4 варианта перевода (викторина). Неоморфическая.
 import React, { useState, useEffect, memo } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { surface } from '../theme/neu';
@@ -30,15 +30,8 @@ interface Props {
 
 const speak = (text: string, lang: string) => {
   if (!text) return;
-  if (Platform.OS === 'web' && 'speechSynthesis' in window) {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang || 'en';
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } else {
-    Speech.stop();
-    Speech.speak(text, { language: lang || 'en', rate: 0.95 });
-  }
+  Speech.stop();
+  Speech.speak(text, { language: lang || 'en', rate: 0.95 });
 };
 
 function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {

@@ -11,12 +11,8 @@ export const DONATE_URL: string =
 export async function openDonatePage(): Promise<boolean> {
   if (!DONATE_URL) return false;
   try {
-    if (Platform.OS === 'web') {
-      window.open(DONATE_URL, '_blank', 'noopener');
-      return true;
-    }
     await Linking.openURL(DONATE_URL);
-    return true;
+        return true;
   } catch (e) {
     console.warn('[donate] open failed:', e);
     return false;

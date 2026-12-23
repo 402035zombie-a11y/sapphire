@@ -2,7 +2,7 @@
 // Попап дій по слову у звичайному режимі читання (mode='read').
 // Показує слово, озвучення слова, копіювання, переклад та кнопку збереження у словник.
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, Platform, Clipboard } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, Clipboard } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';
 import { useAdaptive } from '../theme/useAdaptive';
@@ -28,15 +28,8 @@ interface Props {
 
 const speakWord = (text: string, lang: string) => {
   if (!text) return;
-  if (Platform.OS === 'web' && 'speechSynthesis' in window) {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang || 'en';
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } else {
-    Speech.stop();
-    Speech.speak(text, { language: lang || 'en', rate: 0.95 });
-  }
+  Speech.stop();
+  Speech.speak(text, { language: lang || 'en', rate: 0.95 });
 };
 
 export default function WordActionSheet({ visible, word, sentence, lang = 'en', targetLang = 'uk', bookId, onClose }: Props) {

@@ -10,6 +10,7 @@
   - T3: inset-top для Library/Dictionary/Training/Screen; T45: ModalSheet (native RNModal + allowNested).
   - Rename `metal()` → `surface()` по всьому коду (відхилений metal-текстурований стиль зійшов).
 - **Android-only**: прибрано `ios`/`web` блоки з `app.config.js`; видалено `public/index.html` (web entry).
+- **Web CODE removal**: прибрано веб-гілки — TTS (`speechSynthesis`), `donate` (`window.open`), `ModalSheet` web-overlay, `Marquee` DOM keyframes, `AppSettingsModal` Blob-backup, `LibraryScreen` import/ads, `DictionaryScreen` export/import. Нативні гілки лишилися. Завершено лише guarded-dead-on-native / internal: `theme/neu.ts` shadow-умови та web-модулі `AdBanner.tsx`/`monetization.ts` (dead on native via `.native`).
 - **Краш імпорту EPUB** (`Maximum stack size exceeded`): `epubParser.ts` тепер передає `ArrayBuffer` в `JSZip.loadAsync` без `btoa`/spread (було ломано на книгах >~150KB).
 - `package.json`: без web/ios scripts, без `react-native-web`/`react-dom`. metro-алиаси збережені (нативна безпека).
 
