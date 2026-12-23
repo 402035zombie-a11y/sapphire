@@ -62,7 +62,7 @@ function readFileAsText(file: File): Promise<string> {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ''));
     reader.onerror = () => reject(reader.error);
-    reader.readAsText(file);
+    reader.readAsText(file, 'UTF-8');
   });
 }
 
@@ -141,23 +141,25 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
     try {
       const res = await DocumentPicker.getDocumentAsync({
         type: [
-          'application/epub+zip',
-          'application/x-fictionbook',
-          'application/pdf',
-          'text/plain',
-        ],
+                  'application/epub+zip',
+                  'application/x-fictionbook',
+                  'application/pdf',
+                  'text/plain',
+                  'application/rtf',
+                  'text/rtf',
+                ],
         copyToCacheDirectory: true,
       });
       if (res.canceled || !res.assets?.length) return;
       const asset = res.assets[0];
       const lower = asset.name.toLowerCase();
-      const format: 'epub' | 'txt' | 'fb2' | 'pdf' = lower.endsWith('.txt')
-        ? 'txt'
-        : lower.endsWith('.fb2')
-        ? 'fb2'
-        : lower.endsWith('.pdf')
-        ? 'pdf'
-        : 'epub';
+      const format: 'epub' | 'txt' | 'fb2' | 'pdf' = lower.endsWith('.txt') || lower.endsWith('.rtf')
+              ? 'txt'
+              : lower.endsWith('.fb2')
+              ? 'fb2'
+              : lower.endsWith('.pdf')
+              ? 'pdf'
+              : 'epub';
 
       setLoading(true);
       setProgress(0.02);
@@ -182,6 +184,12 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         parsed = await parseEpub(asset.uri, setProgress);
       } else if (format === 'fb2') {
         parsed = await parseFb2(asset.uri, setProgress);
+      } else if (lower.endsWith('.rtf')) {
+        const { parseRtfText } = await import('../services/rtfParser');
+        const res = await fetch(asset.uri);
+        const raw = await res.text();
+        const rtfParsed = parseRtfText(raw);
+        parsed = { text: rtfParsed.text, title: asset.name.replace(/\.rtf$/i, '') };
       } else {
         parsed = await (async () => {
           const res = await fetch(asset.uri);
@@ -261,6 +269,27 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         });
         return;
       }
+      if (lower.endsWith('.rtf')) {
+        const { parseRtfText } = await import('../services/rtfParser');
+        const parsed = parseRtfText(text);
+        const paragraphs = buildParagraphs(parsed.text);
+        const sections = extractSections(paragraphs);
+        setProgress(1);
+        if (paragraphs.length === 0) {
+          Alert.alert(t('Empty'), t('Could not extract text from this RTF file.'));
+          return;
+        }
+        setDraft({
+          title: cleanTitle(parsed.title || file.name),
+          format: 'txt',
+          uri: file.name,
+          language: 'en',
+          targetLang: defaultTarget,
+          paragraphs,
+          sections,
+        });
+        return;
+      }
       processTxtText(text, file.name);
     } catch (err: any) {
       Alert.alert(t('Error reading file'), err?.message ?? String(err));
@@ -274,7 +303,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   // Отрезает trailing-метку времени из имени файла (напр. "-1786216559343", 10+ цифр),
   // чтобы повторный импорт того же файла не создавал дубль с новым id.
   const cleanTitle = (name: string) =>
-    name.replace(/\.(txt|fb2|pdf|epub)$/i, '').replace(/[-_ ]\d{10,}$/, '');
+      name.replace(/\.(txt|fb2|pdf|epub|rtf)$/i, '').replace(/[-_ ]\d{10,}$/, '');
 
   const makeBookId = (title: string) => `${title.replace(/[^\p{L}\p{N}]+/gu, '_')}_${Date.now().toString(36)}`;
 
@@ -534,7 +563,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         <input
           ref={fileInputRef}
           type="file"
-          accept=".txt,.epub,.fb2,.pdf,text/plain,application/epub+zip,application/x-fictionbook,application/pdf"
+          accept=".txt,.epub,.fb2,.pdf,.rtf,text/plain,application/epub+zip,application/x-fictionbook,application/pdf,application/rtf"
           style={{ display: 'none' }}
           onChange={onWebFile}
         />
