@@ -287,4 +287,7 @@ export const elDict: Record<string, string> = {
   'Import failed': 'Η εισαγωγή απέτυχε',
   'Try again': 'Δοκιμάστε ξανά',
   'resets in': 'Επαναφορά σε',
+  'now': 'τώρα',
+  'min': 'λ',
+  'h': 'ω',
 };

@@ -17,12 +17,12 @@ interface Props {
   onClose: () => void;
 }
 
-function fmtRemaining(ms: number): string {
-  if (ms <= 0) return 'now';
+function fmtRemaining(ms: number, t: (k: string) => string): string {
+  if (ms <= 0) return t('now');
   const min = Math.ceil(ms / 60000);
-  if (min < 60) return `${min} min`;
+  if (min < 60) return `${min} ${t('min')}`;
   const h = Math.floor(min / 60);
-  return `${h} h ${min % 60} min`;
+  return `${h} ${t('h')} ${min % 60} ${t('min')}`;
 }
 
 export default function TranslationLimitsModal({ visible, onRetry, onClose }: Props) {
@@ -67,7 +67,7 @@ export default function TranslationLimitsModal({ visible, onRetry, onClose }: Pr
                     color: ok ? theme.success : theme.danger ?? theme.secondaryText,
                   }}
                 >
-                  {ok ? t('Available') : `${t('resets in')} ${fmtRemaining(remaining)}`}
+                  {ok ? t('Available') : `${t('resets in')} ${fmtRemaining(remaining, t)}`}
                 </Text>
               </View>
             );

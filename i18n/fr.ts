@@ -288,4 +288,7 @@ export const frDict: Record<string, string> = {
   'Import failed': 'Échec de l\'import',
   'Try again': 'Réessayer',
   'resets in': 'redevient disponible dans',
+  'now': 'maintenant',
+  'min': 'min',
+  'h': 'h',
 };

@@ -287,4 +287,7 @@ export const etDict: Record<string, string> = {
   'Import failed': 'Import ebaõnnestus',
   'Try again': 'Proovi uuesti',
   'resets in': 'peale',
+  'now': 'nüüd',
+  'min': 'min',
+  'h': 't',
 };

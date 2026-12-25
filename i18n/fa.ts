@@ -287,4 +287,7 @@ export const faDict: Record<string, string> = {
   'Import failed': 'درون‌ریزی انجام نشد',
   'Try again': 'دوباره تلاش کنید',
   'resets in': 'بازنشانی میشود در',
+  'now': 'اکنون',
+  'min': 'دقیقه',
+  'h': 'ساعت',
 };

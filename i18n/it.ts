@@ -287,4 +287,7 @@ export const itDict: Record<string, string> = {
   'Import failed': 'Importazione non riuscita',
   'Try again': 'Riprova',
   'resets in': 'di nuovo disponibile tra',
+  'now': 'adesso',
+  'min': 'min',
+  'h': 'h',
 };

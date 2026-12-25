@@ -287,4 +287,7 @@ export const arDict: Record<string, string> = {
   'Import failed': 'فشل الاستيراد',
   'Try again': 'أعد المحاولة',
   'resets in': 'يعود في',
+  'now': 'الآن',
+  'min': 'دقيقة',
+  'h': 'ساعة',
 };

@@ -287,4 +287,7 @@ export const skDict: Record<string, string> = {
   'Import failed': 'Import sa nepodaril',
   'Try again': 'Skúsiť znova',
   'resets in': 'znova dostupné za',
+  'now': 'teraz',
+  'min': 'min',
+  'h': 'h',
 };

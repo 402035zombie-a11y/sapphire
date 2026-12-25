@@ -287,4 +287,7 @@ export const swDict: Record<string, string> = {
   'Import failed': 'Kuingiza kukatatika',
   'Try again': 'Jaribu tena',
   'resets in': 'baada ya',
+  'now': 'sasa',
+  'min': 'dakika',
+  'h': 'saa',
 };

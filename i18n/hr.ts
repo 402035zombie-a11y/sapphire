@@ -287,4 +287,7 @@ export const hrDict: Record<string, string> = {
   'Import failed': 'Uvođenje nije uspjelo',
   'Try again': 'Ponovi',
   'resets in': 'ponovo dostupno za',
+  'now': 'sada',
+  'min': 'min',
+  'h': 'h',
 };

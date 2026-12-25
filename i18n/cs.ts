@@ -287,4 +287,7 @@ export const csDict: Record<string, string> = {
   'Import failed': 'Import se nepodařil',
   'Try again': 'Zkusit znovu',
   'resets in': 'znovu se obnoví za',
+  'now': 'teď',
+  'min': 'min',
+  'h': 'h',
 };

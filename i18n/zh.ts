@@ -291,4 +291,7 @@ export const zhDict: Record<string, string> = {
   'Import failed': '导入失败',
   'Try again': '重试',
   'resets in': '重置倒计时',
+  'now': '现在',
+  'min': '分',
+  'h': '小时',
 };

@@ -287,4 +287,7 @@ export const hiDict: Record<string, string> = {
   'Import failed': 'आयात विफल हुआ',
   'Try again': 'पुनः प्रयास करें',
   'resets in': 'फिर उपलब्ध होगा',
+  'now': 'अभी',
+  'min': 'मिनट',
+  'h': 'घंटा',
 };

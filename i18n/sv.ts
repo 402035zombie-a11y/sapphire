@@ -287,4 +287,7 @@ export const svDict: Record<string, string> = {
   'Import failed': 'Importering misslykades',
   'Try again': 'Försök igen',
   'resets in': 'tillgänglig igen om',
+  'now': 'nu',
+  'min': 'min',
+  'h': 'h',
 };

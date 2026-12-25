@@ -291,4 +291,7 @@ export const trDict: Record<string, string> = {
   'Import failed': 'İçe aktarma başarısız',
   'Try again': 'Tekrar dene',
   'resets in': 'yeniden kullanılabilir',
+  'now': 'şimdi',
+  'min': 'dk',
+  'h': 'sa',
 };

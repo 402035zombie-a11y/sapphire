@@ -288,4 +288,7 @@ export const daDict: Record<string, string> = {
   'Import failed': 'Import mislykkedes',
   'Try again': 'Prøv igen',
   'resets in': 'genindstilles om',
+  'now': 'nu',
+  'min': 'min',
+  'h': 't',
 };

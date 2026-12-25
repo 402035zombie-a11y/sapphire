@@ -287,4 +287,7 @@ export const lvDict: Record<string, string> = {
   'Import failed': 'Import neizdevās',
   'Try again': 'Mēģiniet vēlreiz',
   'resets in': 'atkal pieejams pēc',
+  'now': 'šodien',
+  'min': 'min',
+  'h': 'h',
 };

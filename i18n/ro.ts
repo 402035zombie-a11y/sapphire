@@ -287,4 +287,7 @@ export const roDict: Record<string, string> = {
   'Import failed': 'Importul a eșuat',
   'Try again': 'Încercați din nou',
   'resets in': 'din nou disponibil în',
+  'now': 'acum',
+  'min': 'min',
+  'h': 'h',
 };

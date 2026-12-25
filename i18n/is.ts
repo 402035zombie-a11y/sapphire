@@ -287,4 +287,7 @@ export const isDict: Record<string, string> = {
   'Import failed': 'Innflæði mistókst',
   'Try again': 'Reyna aftur',
   'resets in': 'aftur í boði',
+  'now': 'nú',
+  'min': 'min',
+  'h': 'klst',
 };

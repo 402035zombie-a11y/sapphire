@@ -291,4 +291,7 @@ export const jaDict: Record<string, string> = {
   'Import failed': 'インポートに失敗しました',
   'Try again': '再試行',
   'resets in': 'リセットまで',
+  'now': '今',
+  'min': '分',
+  'h': '時間',
 };

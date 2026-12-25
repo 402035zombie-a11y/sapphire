@@ -287,4 +287,7 @@ export const fiDict: Record<string, string> = {
   'Import failed': 'Tuonti epäonnistui',
   'Try again': 'Yritä uudelleen',
   'resets in': 'uudelleen saatavilla',
+  'now': 'nyt',
+  'min': 'min',
+  'h': 'h',
 };

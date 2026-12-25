@@ -296,4 +296,7 @@ export const ukDict: Record<string, string> = {
   'Parsing...': 'Парсую...',
   'Saving...': 'Зберігаю...',
   'In dictionary': 'У словнику',
+  'now': 'зараз',
+  'min': 'хв',
+  'h': 'год',
 };

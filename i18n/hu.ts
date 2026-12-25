@@ -287,4 +287,7 @@ export const huDict: Record<string, string> = {
   'Import failed': 'Az import sikertelen',
   'Try again': 'Próbáld újra',
   'resets in': 'újra elérhető',
+  'now': 'most',
+  'min': 'perc',
+  'h': 'óra',
 };

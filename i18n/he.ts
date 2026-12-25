@@ -287,4 +287,7 @@ export const heDict: Record<string, string> = {
   'Import failed': 'הייבוא נכשל',
   'Try again': 'נסה שוב',
   'resets in': 'משובץ בעוד',
+  'now': 'עכשיו',
+  'min': 'דקה',
+  'h': 'שעה',
 };

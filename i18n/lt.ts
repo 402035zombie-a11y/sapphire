@@ -287,4 +287,7 @@ export const ltDict: Record<string, string> = {
   'Import failed': 'Importavimas nepavyko',
   'Try again': 'Bandykite dar kartą',
   'resets in': 'po',
+  'now': 'dabar',
+  'min': 'min',
+  'h': 'h',
 };

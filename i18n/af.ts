@@ -287,4 +287,7 @@ export const afDict: Record<string, string> = {
   'Import failed': 'Import misluk',
   'Try again': 'Probeer weer',
   'resets in': 'herstel in',
+  'now': 'nou',
+  'min': 'min',
+  'h': 'uur',
 };

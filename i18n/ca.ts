@@ -287,4 +287,7 @@ export const caDict: Record<string, string> = {
   'Import failed': 'Ha fallat la importació',
   'Try again': 'Torna-ho a provar',
   'resets in': 'torna a disponible en',
+  'now': 'ara',
+  'min': 'min',
+  'h': 'h',
 };

@@ -287,4 +287,7 @@ export const msDict: Record<string, string> = {
   'Import failed': 'Import gagal',
   'Try again': 'Cuba lagi',
   'resets in': 'seterusnya tersedia dalam',
+  'now': 'sekarang',
+  'min': 'minit',
+  'h': 'jam',
 };

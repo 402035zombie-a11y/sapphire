@@ -291,4 +291,7 @@ export const ptDict: Record<string, string> = {
   'Import failed': 'Falha na importação',
   'Try again': 'Tentar novamente',
   'resets in': 'novamente disponível em',
+  'now': 'agora',
+  'min': 'min',
+  'h': 'h',
 };

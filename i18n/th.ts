@@ -291,4 +291,7 @@ export const thDict: Record<string, string> = {
   'Import failed': 'นำเข้าไม่สำเร็จ',
   'Try again': 'ลองอีกครั้ง',
   'resets in': 'อีกครั้งใน',
+  'now': 'ตอนนี้',
+  'min': 'นาที',
+  'h': 'ชั่วโมง',
 };

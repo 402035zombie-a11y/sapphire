@@ -287,4 +287,7 @@ export const glDict: Record<string, string> = {
   'Import failed': 'Fallou a importación',
   'Try again': 'Probá de novo',
   'resets in': 'volve a estar dispoñible en',
+  'now': 'ara',
+  'min': 'minutos',
+  'h': 'horas',
 };

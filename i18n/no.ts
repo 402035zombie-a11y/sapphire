@@ -287,4 +287,7 @@ export const noDict: Record<string, string> = {
   'Import failed': 'Importering mislyktes',
   'Try again': 'Prøv igjen',
   'resets in': 'gjenopprettes om',
+  'now': 'nå',
+  'min': 'min',
+  'h': 't',
 };

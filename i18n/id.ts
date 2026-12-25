@@ -287,4 +287,7 @@ export const idDict: Record<string, string> = {
   'Import failed': 'Gagal impor',
   'Try again': 'Coba lagi',
   'resets in': 'tersedia lagi dalam',
+  'now': 'sekarang',
+  'min': 'menit',
+  'h': 'jam',
 };

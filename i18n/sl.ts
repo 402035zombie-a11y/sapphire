@@ -287,4 +287,7 @@ export const slDict: Record<string, string> = {
   'Import failed': 'Uvoz ni uspel',
   'Try again': 'Poskusi znova',
   'resets in': 'znova na voljo za',
+  'now': 'zdaj',
+  'min': 'min',
+  'h': 'h',
 };

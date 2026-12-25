@@ -287,4 +287,7 @@ export const srDict: Record<string, string> = {
   'Import failed': 'Унос није успео',
   'Try again': 'Покупај поново',
   'resets in': 'поново доступно за',
+  'now': 'сада',
+  'min': 'мин',
+  'h': 'ч',
 };

@@ -287,4 +287,7 @@ export const esDict: Record<string, string> = {
   'Import failed': 'Falló la importación',
   'Try again': 'Reintentar',
   'resets in': 'vuelve a estar disponible en',
+  'now': 'ahora',
+  'min': 'min',
+  'h': 'h',
 };

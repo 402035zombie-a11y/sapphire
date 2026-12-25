@@ -287,4 +287,7 @@ export const cyDict: Record<string, string> = {
   'Import failed': 'Methiant dalu',
   'Try again': 'Rhow gynnig eto',
   'resets in': 'ailgosodwn yn',
+  'now': 'naw',
+  'min': 'mun',
+  'h': 'or',
 };

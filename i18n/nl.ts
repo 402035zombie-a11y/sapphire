@@ -287,4 +287,7 @@ export const nlDict: Record<string, string> = {
   'Import failed': 'Import mislukt',
   'Try again': 'Opnieuw proberen',
   'resets in': 'weer beschikbaar in',
+  'now': 'nu',
+  'min': 'min',
+  'h': 'u',
 };

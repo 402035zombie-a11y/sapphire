@@ -287,4 +287,7 @@ export const plDict: Record<string, string> = {
   'Import failed': 'Nie udało się zaimportować',
   'Try again': 'Spróbuj ponownie',
   'resets in': 'ponownie dostępne za',
+  'now': 'teraz',
+  'min': 'min',
+  'h': 'h',
 };

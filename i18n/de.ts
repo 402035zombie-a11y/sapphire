@@ -297,4 +297,7 @@ export const deDict: Record<string, string> = {
   'Import failed': 'Import fehlgeschlagen',
   'Try again': 'Erneut versuchen',
   'resets in': 'wieder verfügbar in',
+  'now': 'jetzt',
+  'min': 'Min',
+  'h': 'Std',
 };

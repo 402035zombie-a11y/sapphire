@@ -287,4 +287,7 @@ export const viDict: Record<string, string> = {
   'Import failed': 'Nhập dữ liệu thất bại',
   'Try again': 'Thử lại',
   'resets in': 'sẽ có sẵn lại sau',
+  'now': 'bây giờ',
+  'min': 'phút',
+  'h': 'giờ',
 };

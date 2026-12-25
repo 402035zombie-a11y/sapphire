@@ -291,4 +291,7 @@ export const koDict: Record<string, string> = {
   'Import failed': '가져오기 실패',
   'Try again': '다시 시도',
   'resets in': '재설정까지',
+  'now': '지금',
+  'min': '분',
+  'h': '시간',
 };

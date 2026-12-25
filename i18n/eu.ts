@@ -287,4 +287,7 @@ export const euDict: Record<string, string> = {
   'Import failed': 'Ez zen inportatu',
   'Try again': 'Saio berriro saiatu',
   'resets in': 'berriz eskuragarri',
+  'now': 'orain',
+  'min': 'minutu',
+  'h': 'ordu',
 };

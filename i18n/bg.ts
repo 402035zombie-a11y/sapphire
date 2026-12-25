@@ -287,4 +287,7 @@ export const bgDict: Record<string, string> = {
   'Import failed': 'Импортът не успях',
   'Try again': 'Опитайте пак',
   'resets in': 'пресетва се след',
+  'now': 'сега',
+  'min': 'мин',
+  'h': 'ч',
 };
