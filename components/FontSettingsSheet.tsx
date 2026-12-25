@@ -55,14 +55,14 @@ function NumberStepper({
     <View style={styles.stepperBlock}>
       <Text style={[styles.stepperLabel, { color: theme.primaryText }]}>{label}</Text>
       <View style={[styles.stepperRow]}>
-        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v - step))} hitSlop={8} accessibilityLabel="Decrease font size">
+        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v - step))} hitSlop={12} accessibilityRole="button" accessibilityLabel={`${label} −`}>
           <Text style={[styles.stepSign, { color: theme.primaryText }]}>−</Text>
         </TouchableOpacity>
         <Text style={[styles.stepperVal, { color: theme.primaryText }]}>
           {Math.round(v * 10) / 10}
           {suffix}
         </Text>
-        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v + step))} hitSlop={8} accessibilityLabel="Increase font size">
+        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v + step))} hitSlop={12} accessibilityRole="button" accessibilityLabel={`${label} +`}>
           <Icon name="plus" size={a.icon(18)} color={theme.primaryText} />
         </TouchableOpacity>
       </View>
@@ -93,8 +93,9 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
       <View style={{ width: '100%' }}>
         <TouchableOpacity
           onPress={onClose}
-          accessibilityLabel="Close"
-          hitSlop={10}
+          accessibilityLabel={t('Close')}
+          accessibilityRole="button"
+          hitSlop={12}
           style={[surface(theme, 'circle', { size: a.fab() }), { position: 'absolute', top: a.pad, right: a.pad, zIndex: 20, padding: 0 }]}
         >
           <Icon name="close" size={a.icon(22)} color={theme.secondaryText} />

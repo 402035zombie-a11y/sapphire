@@ -42,7 +42,7 @@ export default function SpeedVariantModal({ visible, title, onSelect, onClose }:
               {t('Choose a speed reading mode')}
             </Text>
           </View>
-          <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel="Close" style={[surface(theme, 'circle', { size: a.fab() }), { padding: 0 }]}>
+          <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel={t('Close')} accessibilityRole="button" style={[surface(theme, 'circle', { size: a.fab() }), { padding: 0 }]}>
             <Icon name="close" size={a.icon(20)} color={theme.secondaryText} />
           </TouchableOpacity>
         </View>

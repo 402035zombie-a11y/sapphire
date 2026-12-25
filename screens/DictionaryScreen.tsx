@@ -741,23 +741,25 @@ const importAnkiApkg = async () => {
             setAddTrans('');
             setAddOpen(true);
           }}
-          activeOpacity={1}
-        >
-          <Icon name="plus" size={a.dim(0.05, 20, 26)} color={theme.onPrimary} />
+          activeOpacity={1} hitSlop={8}
+            accessibilityLabel={t('Add word')}
+            accessibilityRole="button"
+          >
+            <Icon name="plus" size={a.dim(0.05, 20, 26)} color={theme.onPrimary} />
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.fab, surface(theme, 'stamp', { size: a.dim(0.06, 38, 46), radius: 10 }), { position: 'relative', bottom: 'auto', right: 'auto' }]}
           onPress={() => setBookPickOpen(true)}
-          activeOpacity={1}
+                    activeOpacity={1} hitSlop={8} accessibilityLabel={t('Change source')} accessibilityRole="button"
         >
           <Icon name="swap" size={a.dim(0.05, 20, 26)} color={theme.primaryText} />
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.fab, surface(theme, 'stamp', { size: a.dim(0.06, 38, 46), radius: 10 }), { position: 'relative', bottom: 'auto', right: 'auto' }]}
           onPress={() => setMenuOpen(true)}
-          activeOpacity={1}
-        >
-          <Icon name="menu" size={a.dim(0.05, 20, 26)} color={theme.primaryText} />
+          activeOpacity={1} hitSlop={8} accessibilityLabel={t('Dictionary menu')} accessibilityRole="button"
+                  >
+                    <Icon name="menu" size={a.dim(0.05, 20, 26)} color={theme.primaryText} />
         </TouchableOpacity>
       </View>
 

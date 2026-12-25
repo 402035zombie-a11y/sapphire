@@ -135,7 +135,19 @@ const PATHS: Record<IconName, React.ReactNode> = {
 // Контуры (stroke) для гравировки (engrave) — ВИДАЛЕНО (користувач: контрастна обводка неприємна)
 
 
-function Icon({ name, size = 24, color = '#000', onPress }: { name: IconName; size?: number; color?: string; onPress?: () => void }) {
+function Icon({
+  name,
+  size = 24,
+  color = '#000',
+  onPress,
+  accessibilityLabel,
+}: {
+  name: IconName;
+  size?: number;
+  color?: string;
+  onPress?: () => void;
+  accessibilityLabel?: string;
+}) {
   const svg = (
     <Svg
       width={size}
@@ -152,7 +164,13 @@ function Icon({ name, size = 24, color = '#000', onPress }: { name: IconName; si
   );
   if (onPress) {
     return (
-      <TouchableOpacity onPress={onPress} hitSlop={10} accessibilityRole="button" style={{ padding: 2, minWidth: 44, minHeight: 44 }}>
+      <TouchableOpacity
+        onPress={onPress}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        style={{ padding: 2, minWidth: 44, minHeight: 44 }}
+      >
         {svg}
       </TouchableOpacity>
     );

@@ -38,7 +38,7 @@ export default function LanguageDropdown({ value, onSelect, onClose, excludeRu }
     <Modal visible transparent animationType="none" onRequestClose={onClose}>
       <Pressable
         style={{ flex: 1, backgroundColor: 'transparent' }}
-        onPress={onClose}
+        onPress={onClose} accessibilityLabel={t('Close')} accessibilityRole="button"
       >
         <View
           style={[

@@ -878,10 +878,10 @@ export default function TrainingScreen() {
             <TouchableOpacity
               style={[styles.skipBtn, surface(theme, 'circle', { size: a.icon(32), strength: 0.35 }), { width: a.icon(32), height: a.icon(32), borderRadius: a.icon(32) / 2, alignSelf: 'center' }]}
               onPress={() => { if (!typeChecked) onNext(); }}
-              disabled={typeChecked}
-              hitSlop={8}
-            >
-              <Icon name="refresh" size={a.dim(0.024, 14, 18)} color={theme.primaryText} />
+              disabled={typeChecked} accessibilityLabel={t('Skip')} accessibilityRole="button"
+                            hitSlop={8}
+                          >
+                            <Icon name="refresh" size={a.dim(0.024, 14, 18)} color={theme.primaryText} />
             </TouchableOpacity>
             {typeChecked && typeOk && (
               <TouchableOpacity
@@ -942,7 +942,7 @@ export default function TrainingScreen() {
                 surface(theme, 'raised', { radius: a.radius, strength: 0.75 }),
                 { maxWidth: 64, flex: 0.6 }
               ]}
-              onPress={() => { if (tfAnswered === null) onNext(); }}
+              onPress={() => { if (tfAnswered === null) onNext(); }} accessibilityLabel={t('Skip')} accessibilityRole="button"
               hitSlop={8}
             >
               <Icon name="refresh" size={a.dim(0.028, 18, 24)} color={theme.primaryText} />

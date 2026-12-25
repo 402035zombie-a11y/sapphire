@@ -46,7 +46,7 @@ export default function OpenModeModal({ visible, title, onSelect, onClose }: Pro
               {t('How do you want to open the book?')}
             </Text>
           </View>
-          <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel="Close" style={[surface(theme, 'circle', { size: a.fab() }), { padding: 0 }]}>
+          <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel={t('Close')} accessibilityRole="button" style={[surface(theme, 'circle', { size: a.fab() }), { padding: 0 }]}>
             <Icon name="close" size={a.icon(20)} color={theme.secondaryText} />
           </TouchableOpacity>
         </View>

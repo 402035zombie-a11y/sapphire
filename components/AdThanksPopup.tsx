@@ -43,7 +43,7 @@ export default function AdThanksPopup() {
           {t('You will not see this message for one hour.')}
         </Text>
         <TouchableOpacity
-          onPress={dismiss}
+          onPress={dismiss} accessibilityRole="button"
           style={[{ ...surface(theme, 'primary', { radius: a.radius }), backgroundColor: theme.primary },
             { paddingVertical: Math.max(10, Math.round(13 * a.scale)), paddingHorizontal: a.pad * 1.4, alignItems: 'center', marginTop: a.gap * 0.5 }]}
           hitSlop={8}

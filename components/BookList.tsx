@@ -77,27 +77,30 @@ function BookCard({ item, onOpen, onRemove, onRetry }: {
       );
     }
     if (isImporting) {
-      return (
-        <TouchableOpacity
-          onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
-          hitSlop={10}
-          style={[surface(theme, 'circleInset', { size: a.dim(0.05, 28, 36) }), { padding: 0 }]}
-        >
-          <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
-        </TouchableOpacity>
-      );
-    }
-    // Ready state - delete button
-    return (
-      <TouchableOpacity
-        onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
-        hitSlop={10}
-        accessibilityLabel="Delete book"
-        style={[surface(theme, 'circleInset', { size: a.dim(0.05, 28, 36) }), { padding: 0 }]}
-      >
-        <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
-      </TouchableOpacity>
-    );
+          return (
+                  <TouchableOpacity
+                    onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
+                    hitSlop={10}
+                    accessibilityLabel={t('Delete book')}
+                    accessibilityRole="button"
+                    style={[surface(theme, 'circleInset', { size: a.dim(0.05, 28, 36) }), { padding: 0 }]}
+                  >
+                    <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
+                  </TouchableOpacity>
+                );
+              }
+              // Ready state - delete button
+              return (
+                <TouchableOpacity
+                  onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
+                  hitSlop={10}
+                  accessibilityLabel={t('Delete book')}
+                  accessibilityRole="button"
+                  style={[surface(theme, 'circleInset', { size: a.dim(0.05, 28, 36) }), { padding: 0 }]}
+                >
+                  <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
+                </TouchableOpacity>
+              );
   };
 
   return (

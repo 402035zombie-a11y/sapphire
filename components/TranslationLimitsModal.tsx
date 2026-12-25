@@ -77,12 +77,13 @@ export default function TranslationLimitsModal({ visible, onRetry, onClose }: Pr
         <TouchableOpacity
           style={[surface(theme, 'primary', { radius: a.radius }), { paddingVertical: Math.max(10, Math.round(13 * a.scale)), alignItems: 'center', marginTop: 4 }]}
           onPress={onRetry}
+          accessibilityRole="button"
         >
           <Text style={{ color: theme.onPrimary, fontFamily: FONTS.bold, fontSize: a.body }}>
             {t('Try again')}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel="Close" style={{ alignItems: 'center', paddingVertical: 6 }}>
+        <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel={t('Close')} accessibilityRole="button" style={{ alignItems: 'center', paddingVertical: 6, minHeight: 44, justifyContent: 'center' }}>
           <Text style={{ color: theme.secondaryText, fontSize: a.small_fs }}>{t('Close')}</Text>
         </TouchableOpacity>
       </View>
