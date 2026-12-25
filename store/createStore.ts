@@ -70,8 +70,13 @@ export function persist<T extends object>(
       if (!raw && legacyKey) {
         raw = await AsyncStorage.getItem(legacyKey);
         if (raw) {
-          await AsyncStorage.setItem(key, raw).catch(() => {});
-          console.log('[createStore] migrated ' + legacyKey + ' -> ' + key);
+          try {
+            await AsyncStorage.setItem(key, raw);
+            await AsyncStorage.removeItem(legacyKey).catch(() => {});
+            if (__DEV__) console.log('[createStore] migrated ' + legacyKey + ' -> ' + key);
+          } catch {
+            // не вдалося записати новий ключ — лишаємо legacy як є
+          }
         }
       }
       if (raw) {

@@ -43,10 +43,14 @@ export default function SupportButton({
         <SupportAuthorModal
           visible={open}
           onSupport={async () => {
-            const { showSupportAdGuarded } = await import('../services/supportAd');
-            await showSupportAdGuarded();
-            setOpen(false);
-          }}
+              const { showSupportAdGuarded } = await import('../services/supportAd');
+              const ok = await showSupportAdGuarded();
+              if (ok) {
+                useSupportStore.getState().markAdWatched();
+                useSupportStore.getState().markShown();
+              }
+              setOpen(false);
+            }}
           onDonate={() => {
             setOpen(false);
             useSupportStore.getState().setDontShowSupport(true);

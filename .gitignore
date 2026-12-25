@@ -62,6 +62,12 @@ dev-client.apk
 Sapphire-preview.apk
 scratch/
 
+# uiautomator dumps / generated bundles / build logs (debug artifacts, not source)
+ui*.xml
+.test-parsers-bundle/
+.build-logs/
+*.bak
+
 # Build artifacts (APK = build output, NOT source; rebuilt via local EAS)
 *.apk
 artifacts/

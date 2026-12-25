@@ -323,8 +323,11 @@ export async function translateWithFailover(
       // йдемо далі по провайдерам; перше ехо запам'ятовуємо як fallback.
       const trimmed = r.text.trim();
       const isEcho = trimmed.length > 0 && trimmed.toLowerCase() === text.trim().toLowerCase();
-      if (fromLabel) emit({ type: 'switched', fromLabel, toLabel: p.label, resetAtMs: Date.now() });
-      if (!isEcho) return { text: r.text, detectedSourceLang: r.detected, provider: p.id };
+      if (!isEcho) {
+        // успішний переклад: якщо був перейдений з іншого провайдера — повідомляємо про switched
+        if (fromLabel) emit({ type: 'switched', fromLabel, toLabel: p.label, resetAtMs: Date.now() });
+        return { text: r.text, detectedSourceLang: r.detected, provider: p.id };
+      }
       if (!echoFallback) echoFallback = { text: r.text, detectedSourceLang: r.detected, provider: p.id };
     } catch (e: any) {
       const kind = e instanceof TranslationError ? e.kind : 'network';
@@ -337,8 +340,13 @@ export async function translateWithFailover(
     }
   }
 
-  // Усі провайдери повернули лише ехо (та сама мова / совірше невідоме) — повертаємо перше.
-  if (echoFallback) return echoFallback;
+  // Усі провайдери повернули лише ехо (той самий текст) — це НЕ переклад.
+  // Не повертаємо ехо як успіх (інакше його збережуть як переклад у словник),
+  // а падаємо з помилкою, щоб викликач показав ошибку.
+  if (echoFallback) {
+    const err = new TranslationError('no-translation', 'All providers returned the source text (echo) — no translation found');
+    throw err;
+  }
 
   // Всі провайдери недоступні
   const err = new TranslationError('rate-limit', `All providers exhausted: ${errors.join('; ')}`);

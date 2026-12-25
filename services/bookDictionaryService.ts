@@ -49,18 +49,35 @@ export async function buildBookDictionary(
     try {
       const res = await translate(joined, from, targetLang);
       const parts = res.text.split(SEP).map((s) => s.trim());
-      chunk.forEach((c, idx) => {
-        const translation = parts[idx] ?? c.word;
-        out.push({
-          word: c.word,
-          surfaceForm: c.word,
-          translation,
-          context: findContext(paragraphs, c.word),
-          lang: from,
-          bookId: opts.bookId,
-          frequency: c.frequency,
+      if (parts.length !== chunk.length) {
+        // Число строк відповіді не збігається з числом слів (порча/розбивка) —
+        // НЕ підставляємо джерело (це було ехом/поганим перекладом). Кладемо порожній
+        // переклад (слово відфільтрується в buildQueue) і предупреждаємо.
+        console.warn('[bookDictionaryService] line count mismatch', parts.length, '!=', chunk.length);
+        chunk.forEach((c) => {
+          out.push({
+            word: c.word,
+            surfaceForm: c.word,
+            translation: '',
+            context: findContext(paragraphs, c.word),
+            lang: from,
+            bookId: opts.bookId,
+            frequency: c.frequency,
+          });
         });
-      });
+      } else {
+        chunk.forEach((c, idx) => {
+          out.push({
+            word: c.word,
+            surfaceForm: c.word,
+            translation: parts[idx],
+            context: findContext(paragraphs, c.word),
+            lang: from,
+            bookId: opts.bookId,
+            frequency: c.frequency,
+          });
+        });
+      }
     } catch {
       // при ошибке перевода чанка — всё равно кладём слово с пустым переводом
       chunk.forEach((c) => {

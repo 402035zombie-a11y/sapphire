@@ -3,7 +3,7 @@
 
 export type LangCode = string;
 
-export type TranslationErrorKind = 'rate-limit' | 'forbidden' | 'timeout' | 'http' | 'empty' | 'network' | 'parse';
+export type TranslationErrorKind = 'rate-limit' | 'forbidden' | 'timeout' | 'http' | 'empty' | 'network' | 'parse' | 'no-translation';
 
 export class TranslationError extends Error {
   kind: TranslationErrorKind;
@@ -36,6 +36,7 @@ export function translationErrorMessage(error: unknown): string {
     if (error.kind === 'forbidden') return 'Translation service blocked this request. Try later.';
     if (error.kind === 'timeout') return 'Translation timed out. Check connection and retry.';
     if (error.kind === 'empty') return 'Translation returned empty result. Retry.';
+    if (error.kind === 'no-translation') return 'No translation found for this word. Try another word or check the languages.';
     return `Translation failed${error.status ? ` (${error.status})` : ''}.`;
   }
   return 'Translation failed. Check connection and retry.';

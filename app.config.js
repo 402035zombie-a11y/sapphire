@@ -10,7 +10,7 @@ module.exports = {
   icon: "./assets/icon.png",
   splash: { image: "./assets/splash.png", resizeMode: "contain", backgroundColor: "#1A1D22" },
   assetBundlePatterns: ["**/*"],
-  android: { package: PACKAGE, versionCode: 402, permissions: ["INTERNET", "ACCESS_NETWORK_STATE", "VIBRATE", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"], adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#000000" }, softwareKeyboardLayoutMode: "pan" },
+  android: { package: PACKAGE, versionCode: 402, permissions: ["INTERNET", "ACCESS_NETWORK_STATE", "VIBRATE"], adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#000000" }, softwareKeyboardLayoutMode: "pan" },
   plugins: [
     ["expo-build-properties", {
       android: {

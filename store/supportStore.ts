@@ -20,8 +20,10 @@ interface SupportState {
   dismissCount: number;
   lastDismissedAt: number;
   incrementDismiss: () => void;
+  resetDismiss: () => void;
   showsToday: number;
   lastShowDay: string;
+  lastShownAt: number;
   markShown: () => void;
 }
 
@@ -35,12 +37,14 @@ export const useSupportStore = persist<SupportState>(
     lastDismissedAt: 0,
     incrementDismiss: () =>
       set((s) => ({ dismissCount: (s.dismissCount ?? 0) + 1, lastDismissedAt: Date.now() })),
+    resetDismiss: () => set({ dismissCount: 0, lastDismissedAt: 0 }),
     showsToday: 0,
     lastShowDay: '',
+    lastShownAt: 0,
     markShown: () =>
       set((s) => {
         const t = todayKey();
-        return { lastShowDay: t, showsToday: s.lastShowDay === t ? (s.showsToday ?? 0) + 1 : 1 };
+        return { lastShowDay: t, showsToday: s.lastShowDay === t ? (s.showsToday ?? 0) + 1 : 1, lastShownAt: Date.now() };
       }),
   }),
   { name: 'sapphire-support', legacyName: 'bookreader-support' },

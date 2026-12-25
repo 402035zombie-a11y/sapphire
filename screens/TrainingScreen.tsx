@@ -276,7 +276,15 @@ export default function TrainingScreen() {
       const weight = cw === 0 ? 3 : box <= 2 ? 2 : 1;
       for (let i = 0; i < weight; i++) weighted.push(e);
     });
-    return shuffleNoAdjacentDup(weighted).slice(0, Math.max(10, unique.length));
+    const seenOnce = new Set<string>();
+    const deduped = weighted.filter((e) => {
+      const k = `${e.word}|${e.lang}`;
+      if (seenOnce.has(k)) return false;
+      seenOnce.add(k);
+      return true;
+    });
+    // дедуп по word|lang: сесія без повторів (рахунок ваги лише порядок, не дублі).
+    return shuffleNoAdjacentDup(deduped).slice(0, unique.length);
   }, [pool, progress]);
 
   // Мови тренування: пріоритет — мови обраної книги (як у читанні).
@@ -355,7 +363,7 @@ export default function TrainingScreen() {
   }, [current, reverse, index, sourceBook, fromLang, toLang, effectiveToLang]);
 
   const onAnswer = useCallback(
-    (correct: boolean, opts?: { grade?: 2 | 3 | 4 }) => {
+    (correct: boolean, opts?: { grade?: 1 | 2 | 3 | 4 }) => {
       const current = queue[index];
       if (!current) return;
       try {
@@ -423,7 +431,7 @@ export default function TrainingScreen() {
       setTfPair({ shownTranslation: fake ?? (reverse ? 'word' : 'translation'), isTrue: false });
     }
     setTfAnswered(null);
-  }, [mode, current, reverse]);
+  }, [mode, current, reverse, index]);
 
   const answerTf = useCallback(
     (userSaysTrue: boolean) => {
@@ -817,8 +825,8 @@ export default function TrainingScreen() {
               setTypeOk(ok);
               setTypeChecked(true);
               const elapsed = Date.now() - typeShownAt.current;
-              let grade: 2 | 3 | 4 = 3;
-              if (!ok) grade = 2;
+              let grade: 1 | 2 | 3 | 4 = 3;
+              if (!ok) grade = 1;
               else if (elapsed < 5000) grade = 4;
               else if (elapsed > 12000) grade = 2;
               onAnswer(ok, { grade });
@@ -841,8 +849,8 @@ export default function TrainingScreen() {
                 setTypeChecked(true);
                 // FSRS авто-градація за швидкістю відповіді (набір руками = точний сигнал)
                 const elapsed = Date.now() - typeShownAt.current;
-                let grade: 2 | 3 | 4 = 3; // good
-                if (!ok) grade = 2; // hard (помилка в наборі)
+                let grade: 1 | 2 | 3 | 4 = 3; // good
+                if (!ok) grade = 1; // again (помилка в наборі) — як quiz/TF
                 else if (elapsed < 5000) grade = 4; // easy — миттєво і без помилок
                 else if (elapsed > 12000) grade = 2; // довго думав
                 onAnswer(ok, { grade });
@@ -919,7 +927,7 @@ export default function TrainingScreen() {
                 surface(theme, 'raised', { radius: a.radius, strength: 0.75 }),
                 { maxWidth: 64, flex: 0.6 }
               ]}
-              onPress={() => onNext()}
+              onPress={() => { if (tfAnswered === null) onNext(); }}
               hitSlop={8}
             >
               <Icon name="refresh" size={a.dim(0.028, 18, 24)} color={theme.primaryText} />

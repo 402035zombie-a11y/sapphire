@@ -78,7 +78,7 @@ export default function WordBottomSheet({ word, sentence, lang, targetLang, book
   }, [word, lang, targetLang]);
 
   const onSave = useCallback(() => {
-    if (!word) return;
+    if (!word || loading || !translation.trim()) return;
     const norm = normalizeWord(word);
     if (hasWord(norm)) {
       setSaved(true);
@@ -182,7 +182,7 @@ export default function WordBottomSheet({ word, sentence, lang, targetLang, book
             },
           ]}
           onPress={onSave}
-          disabled={saved}
+          disabled={saved || loading || !translation.trim()}
         >
           <Text style={{ color: isKnown ? theme.success : theme.onPrimary, fontFamily: FONTS.bold, fontSize: a.body }}>
             {saved || isKnown ? `✓ ${t("In dictionary")}` : t("Save to dictionary")}
