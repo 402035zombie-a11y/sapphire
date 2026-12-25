@@ -260,6 +260,9 @@ export default function TrainingScreen() {
       if (seen.has(k)) return;
       // пропускаем слова без перевода — иначе correct="" и пустая кнопка засчитывается как верно
       if (!e.translation || !e.translation.trim()) return;
+      // пропускаем эхо (перевод == оригинал) — иначе правильным ответом станет само слово
+      const orig = (e.surfaceForm || e.word).trim().toLowerCase();
+      if (e.translation.trim().toLowerCase() === orig) return;
       seen.add(k);
       unique.push(e);
     });
@@ -309,18 +312,19 @@ export default function TrainingScreen() {
       ? dictDb.getRandomWords(current.word, current.lang, 30)
       : dictDb.getRandomTranslations(current.word, current.lang, 30);
 
+    const promptWord = (reverse ? current.translation : (current.surfaceForm || current.word)).trim().toLowerCase();
     const distractorCandidatesSet = new Set<string>();
     for (const d of dbDistractors) {
       if (reverse) {
         const val = d.trim();
-        if (val && val.toLowerCase() !== correctVal.toLowerCase()) {
+        if (val && val.toLowerCase() !== correctVal.toLowerCase() && val.toLowerCase() !== promptWord) {
           distractorCandidatesSet.add(val);
         }
       } else {
         const otherVariants = splitTranslations(d);
         for (const ov of otherVariants) {
           const val = ov.trim();
-          if (val && !currentTransVariants.has(val.toLowerCase()) && val.toLowerCase() !== correctVal.toLowerCase()) {
+          if (val && !currentTransVariants.has(val.toLowerCase()) && val.toLowerCase() !== correctVal.toLowerCase() && val.toLowerCase() !== promptWord) {
             distractorCandidatesSet.add(val);
           }
         }
