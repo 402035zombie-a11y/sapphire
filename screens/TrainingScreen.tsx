@@ -24,6 +24,7 @@ import { useLibraryStore } from '../store/libraryStore';
 import * as dictDb from '../services/dictDb';
 import QuizCard, { QuizItem } from '../components/QuizCard';
 import { splitTranslations, matchAnyTranslation } from '../utils/translations';
+import { buildFallbackCard, resolveCloze } from '../utils/clozeSegment';
 import Icon from '../components/Icon';
 import ModalSheet from '../components/ModalSheet';
 import SupportButton from '../components/SupportButton';
@@ -457,11 +458,8 @@ export default function TrainingScreen() {
     const entry = entryIndex.get(`${current.word}|${current.lang}`);
     const target = (current.surfaceForm || current.word).toLowerCase();
     const currentTransVariants = new Set(splitTranslations(current.translation).map((s) => s.toLowerCase()));
-    const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Unicode-aware WHOLE-word match: без префіксного роздування (cat ≠ category) і з unicode (café).
-    const wholeRe = new RegExp('(?<![\\p{L}\\p{N}_])' + escaped + '(?![\\p{L}\\p{N}_])', 'iu');
 
-    // картка word→translation (fallback замість хибного cloze)
+    // Повна картка word→translation (fallback замість хибного cloze)
     const showFallback = () => {
       const distractors = shuffle(
         poolRef.current.filter((e: DictionaryEntry) => {
@@ -473,18 +471,17 @@ export default function TrainingScreen() {
         const otherVars = splitTranslations(e.translation);
         return otherVars.find((ov) => ov.trim() && !currentTransVariants.has(ov.toLowerCase())) ?? e.translation;
       });
-      setCloze({ sentence: `${current.surfaceForm || current.word} → ______`, maskedWord: current.translation, options: shuffle([current.translation, ...distractors]) });
+      const card = buildFallbackCard(current.surfaceForm || current.word, current.translation);
+      setCloze({ sentence: card.sentence, maskedWord: card.maskedWord, options: shuffle([card.maskedWord, ...distractors]) });
       setClozePicked(null);
     };
 
     if (!entry?.context) { showFallback(); return; }
-    // беремо перше речення, де слово є ЦІЛИМ словом
-    const sentence = entry.context.split(/(?<=[.!?…])\s+/).find((s: string) => wholeRe.test(s));
-    if (!sentence) { showFallback(); return; } // немає цілого слова (base vs inflection) -> картка, не хибний cloze
-    const m = sentence.match(wholeRe);
-    if (!m) { showFallback(); return; }
-    const maskedWord = m[0];
-    const masked = sentence.replace(wholeRe, '______');
+    // Ціле слово, unicode-aware; без префіксного роздування. Немає чистого входження -> повна картка.
+    const mask = resolveCloze(entry.context, target);
+    if (!mask) { showFallback(); return; }
+    const masked = mask.sentence;
+    const maskedWord = mask.maskedWord;
 
     if (reverse) {
       // REVERSE: речення англ. з пропуском → варіанти УКРАЇНСЬКІ (переклади).
