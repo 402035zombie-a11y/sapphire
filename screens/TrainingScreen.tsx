@@ -404,7 +404,7 @@ export default function TrainingScreen() {
   useEffect(() => {
     if (mode !== 'tf' || !current) { setTfPair(null); setTfAnswered(null); return; }
     const currentVariants = splitTranslations(current.translation);
-    const answer = reverse ? (current.surfaceForm || current.word) : (currentVariants[0] || current.translation);
+    
     const makeTrue = Math.random() < 0.5;
     if (makeTrue) {
       // Якщо true: обираємо випадковий валідний варіант перекладу слова
