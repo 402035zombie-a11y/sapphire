@@ -88,6 +88,21 @@ export function hasEntry(word: string, lang?: string): boolean {
   return !!db.getFirstSync(`SELECT 1 FROM dict_entries WHERE word = ? LIMIT 1`, [w]);
 }
 
+/** Синхронний O(1) запит перекладу слова (за індексом word|lang). '' якщо немає/порожньо. */
+export function getTranslation(word: string, lang?: string): string {
+  const w = word.trim().toLowerCase();
+  const db = getBooksDb();
+  if (lang != null) {
+    const r = db.getFirstSync(
+      `SELECT translation FROM dict_entries WHERE word = ? AND lang = ? LIMIT 1`,
+      [w, lang]
+    ) as { translation: string | null } | null;
+    return r?.translation ?? '';
+  }
+  const r = db.getFirstSync(`SELECT translation FROM dict_entries WHERE word = ? LIMIT 1`, [w]) as { translation: string | null } | null;
+  return r?.translation ?? '';
+}
+
 /** Додати слово; якщо word|lang існує — інкремент частоти. Повертає id. */
 export function insertEntry(e: {
   word: string;

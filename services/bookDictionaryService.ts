@@ -3,7 +3,7 @@
 // Чанки по 20 слов, последовательно, с паузой — чтобы не триггерить лимиты googleGtx.
 import { translate } from './translationService';
 import type { DictionaryEntry } from '../store/dictionaryStore';
-import { extractBookWords } from '../utils/bookWords';
+import { extractBookWordsAsync } from '../utils/bookWords';
 import { effectiveLang } from '../utils/lang';
 import { getAllBookSentenceTranslations } from './sentenceTranslationsDb';
 
@@ -31,7 +31,7 @@ export async function buildBookDictionary(
   opts: { limit?: number; bookId?: string; onProgress?: (p: number) => void } = {},
 ): Promise<Omit<DictionaryEntry, 'id' | 'createdAt'>[]> {
   const from = effectiveLang(lang);
-  const words = extractBookWords(paragraphs);
+  const words = await extractBookWordsAsync(paragraphs);
   if (words.length === 0) return [];
 
   // Перевикористання збережених sentence_translations: якщо речення книги вже перекладені

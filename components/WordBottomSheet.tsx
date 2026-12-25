@@ -5,6 +5,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Clipboard 
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { translateCached, translationErrorMessage } from '../services/translationService';
+import * as dictDb from '../services/dictDb';
 import { useDictionaryStore } from '../store/dictionaryStore';
 import { normalizeWord } from '../utils/wordTokenizer';
 import { effectiveLang } from '../utils/lang';
@@ -52,6 +53,15 @@ export default function WordBottomSheet({ word, sentence, lang, targetLang, book
     setTranslation('');
     setTranslationError('');
     const from = effectiveLang(lang);
+    const norm = normalizeWord(word);
+
+    // Якщо переклад уже є в словнику (імпорт/тренування/збережене) — показуємо миттєво, без мережі.
+    const cached = dictDb.getTranslation(norm, from);
+    if (cached && cached.trim() && cached.trim().toLowerCase() !== word.trim().toLowerCase()) {
+      setTranslation(cached);
+      setLoading(false);
+      return;
+    }
     
     // Переклад слова
     translateCached(word, from, targetLang)

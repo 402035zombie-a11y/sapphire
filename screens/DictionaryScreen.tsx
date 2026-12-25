@@ -30,9 +30,9 @@ import { useTrainingStore } from '../store/trainingStore';
 import { useLibraryStore } from '../store/libraryStore';
 import * as Speech from 'expo-speech';
 import { langName } from '../utils/languages';
-import { extractBookWords } from '../utils/bookWords';
 import { getBookParagraphs } from '../services/bookText';
 import { effectiveLang } from '../utils/lang';
+import { enqueueWordImport } from '../services/wordImportQueue';
 import Icon from '../components/Icon';
 import { neuShadowPad, screenBg, surface } from '../theme/neu';
 import SupportButton from '../components/SupportButton';
@@ -429,28 +429,16 @@ const importAnkiApkg = async () => {
     const book = books.find((b) => b.id === bookId);
     if (!book) return;
     const lang = effectiveLang(book.language);
-    // T1: не блокуємо UI — важка робота (парсинг усієї книги) у асинхронному мікротасці.
-    // Одразу повідомляємо юзера, що команда прийнята (фідбек без затримки).
+    const targetLang = effectiveLang(book.targetLang || useSettingsStore.getState().targetLang) || 'uk';
+    // Неблокуючий фоновий імпорт через існуючу чергу: buildBookDictionary (частковий розбір +
+    // переклад з await між чанками) і потім importEntries — UI не зупиняється, фризу немає.
     Alert.alert(t('Import from book'), t('Book queued for processing…'));
     setBookPickOpen(false);
-    // відкладаємо важку синхронну роботу, щоб UI розблокувався й показав Alert
-    Promise.resolve().then(() => {
-      const freqs = extractBookWords(getBookParagraphs(bookId));
-      // БАТЧ: один importEntries замість 1000+ addEntry
-      const toAdd = freqs.map(({ word, frequency, context }) => ({
-        word,
-        surfaceForm: word,
-        translation: '',
-        context,
-        lang,
-        bookId,
-        frequency,
-      }));
-      importEntries(toAdd);
-      // перемикаємося на вид «по книзі», щоб юзер одразу побачив додані слова
-      setSource({ type: 'book', bookId });
-      Alert.alert(t('Import from book'), t('Unique words added: {n}').replace(/\{n\}/g, String(toAdd.length)));
-    });
+    // Один синхронний прохід тексту (getBookParagraphs), але розбір/переклад/INSERT — у фоні.
+    const paragraphs = getBookParagraphs(bookId);
+    enqueueWordImport({ bookId, title: book.title, paragraphs, lang, targetLang });
+    // перемикаємося на вид «по книзі», щоб юзер одразу побачив додані слова
+    setSource({ type: 'book', bookId });
   };
 
   const handleDeleteAll = () => {
@@ -762,21 +750,21 @@ const importAnkiApkg = async () => {
             setAddTrans('');
             setAddOpen(true);
           }}
-          activeOpacity={0.85}
+          activeOpacity={1}
         >
           <Icon name="plus" size={a.dim(0.05, 20, 26)} color={theme.onPrimary} />
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.fab, surface(theme, 'stamp', { size: a.dim(0.06, 38, 46), radius: 10 }), { position: 'relative', bottom: 'auto', right: 'auto' }]}
           onPress={() => setBookPickOpen(true)}
-          activeOpacity={0.85}
+          activeOpacity={1}
         >
           <Icon name="swap" size={a.dim(0.05, 20, 26)} color={theme.primaryText} />
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.fab, surface(theme, 'stamp', { size: a.dim(0.06, 38, 46), radius: 10 }), { position: 'relative', bottom: 'auto', right: 'auto' }]}
           onPress={() => setMenuOpen(true)}
-          activeOpacity={0.85}
+          activeOpacity={1}
         >
           <Icon name="menu" size={a.dim(0.05, 20, 26)} color={theme.primaryText} />
         </TouchableOpacity>
