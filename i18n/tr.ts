@@ -283,4 +283,5 @@ export const trDict: Record<string, string> = {
   "You will not see this message for one hour.": "Bu mesaj bir süre boyunca görmeyeceksin.",
   "OK": "OK",
   '6 hours without ads': '6 reklamsız saat',
+  'Session complete!': 'Session complete!',
 };

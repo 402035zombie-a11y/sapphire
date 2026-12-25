@@ -279,4 +279,5 @@ export const roDict: Record<string, string> = {
   "You will not see this message for one hour.": "Nu vei mai vedea acest mesaj o oră.",
   "OK": "OK",
   '6 hours without ads': '6 ore fără reclame',
+  'Session complete!': 'Session complete!',
 };

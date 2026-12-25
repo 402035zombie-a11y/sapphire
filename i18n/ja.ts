@@ -283,4 +283,5 @@ export const jaDict: Record<string, string> = {
   "You will not see this message for one hour.": "このメッセージは1時間表示されません。",
   "OK": "OK",
   '6 hours without ads': '6時間広告なし',
+  'Session complete!': 'Session complete!',
 };

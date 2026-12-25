@@ -279,4 +279,5 @@ export const srDict: Record<string, string> = {
   "You will not see this message for one hour.": "Нећете видити ову поруку следеће сата.",
   "OK": "OK",
   '6 hours without ads': '6 сати без рекламе',
+  'Session complete!': 'Session complete!',
 };

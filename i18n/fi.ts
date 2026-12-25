@@ -279,4 +279,5 @@ export const fiDict: Record<string, string> = {
   "You will not see this message for one hour.": "Tätä viestiä et näe enää tunnin.",
   "OK": "OK",
   '6 hours without ads': '6 tuntia ilma mainoksia',
+  'Session complete!': 'Session complete!',
 };

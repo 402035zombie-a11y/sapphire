@@ -571,7 +571,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
       <BookList
         books={visibleBooks}
         onOpen={openReader}
-        onRemove={removeBook}
+        onRemove={(id) => Alert.alert(t("Delete book?"), t("Remove this book and its progress?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeBook(id) }])}
       />
 
       {!onSelectBook && <NativeAdBanner />}

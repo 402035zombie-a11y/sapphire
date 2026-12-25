@@ -587,7 +587,7 @@ export default function TrainingScreen() {
         {finished && (
           <View style={[styles.finishBanner, surface(theme, 'raised', { radius: a.radius + 4, strength: 0.6 }), { borderColor: theme.success }]}>
             <Text style={[styles.finishTitle, { color: theme.success }]}>{t("Keep it up! 🎉")}</Text>
-            <Text style={[styles.finishSub, { color: theme.primaryText }]}>{t("All words from the book are learned!")}</Text>
+            <Text style={[styles.finishSub, { color: theme.primaryText }]}>{t("Session complete!")}</Text>
             <Text style={[styles.finishStats, { color: theme.secondaryText }]}>
               {t("Correct: {c} · Wrong: {w}").replace(/\{c\}/g, String(stats.correct)).replace(/\{w\}/g, String(stats.wrong))}
             </Text>
@@ -864,6 +864,7 @@ export default function TrainingScreen() {
             <TouchableOpacity
               style={[styles.skipBtn, surface(theme, 'circle', { size: a.icon(32), strength: 0.35 }), { width: a.icon(32), height: a.icon(32), borderRadius: a.icon(32) / 2, alignSelf: 'center' }]}
               onPress={() => { if (!typeChecked) onNext(); }}
+              disabled={typeChecked}
               hitSlop={8}
             >
               <Icon name="refresh" size={a.dim(0.024, 14, 18)} color={theme.primaryText} />
@@ -873,7 +874,7 @@ export default function TrainingScreen() {
                 style={[styles.typeCheck, surface(theme, 'inset', { radius: a.radius })]}
                 onPress={knowAndRemove}
               >
-                <Text style={[styles.btnText, { color: theme.danger }]}>✗ {t("I know it")}</Text>
+                <Text style={styles.btnText}>{t("I know it")}</Text>
               </TouchableOpacity>
             )}
           </View>

@@ -279,4 +279,5 @@ export const bgDict: Record<string, string> = {
   "You will not see this message for one hour.": "Това съобщение ще не видите час.",
   "OK": "OK",
   '6 hours without ads': '6 часа без реклами',
+  'Session complete!': 'Session complete!',
 };

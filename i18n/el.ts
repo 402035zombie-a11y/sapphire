@@ -279,4 +279,5 @@ export const elDict: Record<string, string> = {
   "You will not see this message for one hour.": "Αυτό το μήνυμα θα το δείτε ξανά σε μία ώρα.",
   "OK": "OK",
   '6 hours without ads': '6 ώρες χωρίς διαφημίσεις',
+  'Session complete!': 'Session complete!',
 };

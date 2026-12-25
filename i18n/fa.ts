@@ -279,4 +279,5 @@ export const faDict: Record<string, string> = {
   "You will not see this message for one hour.": "این پیام را تا یک ساعت دیگری نمیبینید.",
   "OK": "تأیید",
   '6 hours without ads': '۶ ساعت بدون تبلیغ',
+  'Session complete!': 'Session complete!',
 };

@@ -279,4 +279,5 @@ export const plDict: Record<string, string> = {
   "You will not see this message for one hour.": "Ten komunikat nie będzie widoczny przez godzinę.",
   "OK": "OK",
   '6 hours without ads': '6 godzin bez reklam',
+  'Session complete!': 'Session complete!',
 };

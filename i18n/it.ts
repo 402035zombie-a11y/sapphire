@@ -279,4 +279,5 @@ export const itDict: Record<string, string> = {
   "You will not see this message for one hour.": "Non vedrai più questo messaggio per un'ora.",
   "OK": "OK",
   '6 hours without ads': '6 ore senza pubblicita',
+  'Session complete!': 'Session complete!',
 };

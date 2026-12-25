@@ -279,4 +279,5 @@ export const swDict: Record<string, string> = {
   "You will not see this message for one hour.": "Haitaona ujumbe huu kwa saa moja.",
   "OK": "OK",
   '6 hours without ads': '6 saa zeno matangazo',
+  'Session complete!': 'Session complete!',
 };

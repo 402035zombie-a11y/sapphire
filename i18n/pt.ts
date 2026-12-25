@@ -283,4 +283,5 @@ export const ptDict: Record<string, string> = {
   "You will not see this message for one hour.": "Você não verá esta mensagem por uma hora.",
   "OK": "OK",
   '6 hours without ads': '6 horas sem anúncios',
+  'Session complete!': 'Session complete!',
 };

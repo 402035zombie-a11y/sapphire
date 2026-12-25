@@ -279,4 +279,5 @@ export const glDict: Record<string, string> = {
   "You will not see this message for one hour.": "Non verás este mensaje durante unha hora.",
   "OK": "OK",
   '6 hours without ads': '6 horas sen anuncios',
+  'Session complete!': 'Session complete!',
 };

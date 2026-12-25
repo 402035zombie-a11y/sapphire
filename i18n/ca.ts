@@ -279,4 +279,5 @@ export const caDict: Record<string, string> = {
   "You will not see this message for one hour.": "No veuràs aquest missatge durant una hora.",
   "OK": "D'acord",
   '6 hours without ads': '6 hores sense anuncis',
+  'Session complete!': 'Session complete!',
 };

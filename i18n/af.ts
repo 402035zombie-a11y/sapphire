@@ -279,4 +279,5 @@ export const afDict: Record<string, string> = {
   "You will not see this message for one hour.": "You will not see this message for one hour.",
   "OK": "OK",
   '6 hours without ads': '6 ure sonder advertensie',
+  'Session complete!': 'Session complete!',
 };

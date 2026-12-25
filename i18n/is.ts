@@ -279,4 +279,5 @@ export const isDict: Record<string, string> = {
   "You will not see this message for one hour.": "Þú munt ekki sjá þessa tilkynningu í eina tíu.",
   "OK": "OK",
   '6 hours without ads': '6 tíma án auglýsinga',
+  'Session complete!': 'Session complete!',
 };

@@ -280,4 +280,5 @@ export const frDict: Record<string, string> = {
   "You will not see this message for one hour.": "Vous ne reverrez ce message pendant une heure.",
   "OK": "OK",
   '6 hours without ads': '6 heures sans publicite',
+  'Session complete!': 'Session complete!',
 };

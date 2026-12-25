@@ -279,4 +279,5 @@ export const cyDict: Record<string, string> = {
   "You will not see this message for one hour.": "Ni fyddwch chi'n gweld y neges yma am un awr.",
   "OK": "OK",
   '6 hours without ads': '6 awr heb hysbysiad',
+  'Session complete!': 'Session complete!',
 };

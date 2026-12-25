@@ -279,4 +279,5 @@ export const nlDict: Record<string, string> = {
   "You will not see this message for one hour.": "Dit bericht zie je een uur niet meer.",
   "OK": "OK",
   '6 hours without ads': '6 uur zonder advertenties',
+  'Session complete!': 'Session complete!',
 };

@@ -283,4 +283,5 @@ export const koDict: Record<string, string> = {
   "You will not see this message for one hour.": "이 메시지는 한 시간 동안 보이지 않습니다.",
   "OK": "확인",
   '6 hours without ads': '6시간 광고 없음',
+  'Session complete!': 'Session complete!',
 };

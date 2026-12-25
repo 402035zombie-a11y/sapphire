@@ -279,4 +279,5 @@ export const ltDict: Record<string, string> = {
   "You will not see this message for one hour.": "Šis pranešimas nebeiks matytis vieną valandą.",
   "OK": "OK",
   '6 hours without ads': '6 valandų reklamų',
+  'Session complete!': 'Session complete!',
 };

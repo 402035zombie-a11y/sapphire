@@ -279,4 +279,5 @@ export const noDict: Record<string, string> = {
   "You will not see this message for one hour.": "Du vil ikke se denne meldingen i en time.",
   "OK": "OK",
   '6 hours without ads': '6 timer uten annonser',
+  'Session complete!': 'Session complete!',
 };

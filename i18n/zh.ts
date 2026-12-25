@@ -283,4 +283,5 @@ export const zhDict: Record<string, string> = {
   "You will not see this message for one hour.": "您将在一小时内不会看到这条消息。",
   "OK": "OK",
   '6 hours without ads': '6小时无广告',
+  'Session complete!': 'Session complete!',
 };
