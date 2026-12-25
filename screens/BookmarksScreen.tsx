@@ -27,8 +27,9 @@ export default function BookmarksScreen() {
   const items = React.useMemo(() => {
     if (!book) return [];
     const paras = getBookParagraphs(bookId);
+    const byIdx = new Map(paras.map((p) => [p.index, p] as const));
     return (book.bookmarks ?? [])
-      .map((idx) => paras.find((p) => p.index === idx))
+      .map((idx) => byIdx.get(idx))
       .filter(Boolean)
       .map((p) => ({ index: p!.index, original: p!.original, translation: p!.translation }));
   }, [book, bookId]);
