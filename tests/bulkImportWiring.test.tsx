@@ -44,6 +44,10 @@ jest.mock('../services/dictDb', () => ({
     const row = mockDbRows.find((item) => item.id === String(id));
     if (row) Object.assign(row, patch);
   },
+  // Transaction passthrough: the app adapter wraps the write phase in one; the mock
+  // just runs it (rollback itself is covered in tests/bulkImportAtomicAsync.test.ts).
+  withDictTransactionSync: (fn: () => unknown) => fn(),
+  withDictTransactionAsync: async (fn: () => Promise<unknown>) => fn(),
 }));
 
 const CSV = [
@@ -75,7 +79,8 @@ describe('BulkImportSheet wiring', () => {
     fireEvent.press(screen.getByLabelText('Preview import'));
 
     // Confirm step: counts + the product decision stated explicitly.
-    expect(screen.getByText(/To add: 2/)).toBeTruthy();
+    // Preview is async (chunked parse with yields), so wait for the plan.
+    await waitFor(() => expect(screen.getByText(/To add: 2/)).toBeTruthy());
     expect(screen.getByText(/Will complete \(fill empty fields\): 2/)).toBeTruthy();
     expect(screen.getByText(/Already complete: 0/)).toBeTruthy();
     expect(screen.getByText(/Duplicate rows in file: 1/)).toBeTruthy();
@@ -125,6 +130,7 @@ describe('BulkImportSheet wiring', () => {
     const first = render(<BulkImportSheet visible onClose={jest.fn()} />);
     fireEvent.changeText(screen.getByLabelText('CSV text'), CSV);
     fireEvent.press(screen.getByLabelText('Preview import'));
+    await waitFor(() => expect(screen.getByLabelText('Confirm import')).toBeTruthy());
     fireEvent.press(screen.getByLabelText('Confirm import'));
     await waitFor(() => expect(screen.getByText(/Added: 2/)).toBeTruthy());
     first.unmount();
@@ -134,7 +140,8 @@ describe('BulkImportSheet wiring', () => {
     fireEvent.changeText(screen.getByLabelText('CSV text'), CSV);
     fireEvent.press(screen.getByLabelText('Preview import'));
 
-    expect(screen.getByText(/To add: 0/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/To add: 0/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByLabelText('Confirm import')).toBeTruthy());
     expect(screen.getByText(/Will complete \(fill empty fields\): 0/)).toBeTruthy();
     expect(screen.getByText(/Already complete: 4/)).toBeTruthy();
 
@@ -156,7 +163,7 @@ describe('BulkImportSheet wiring', () => {
 
     await waitFor(() => expect(screen.getByText('words.csv')).toBeTruthy());
     fireEvent.press(screen.getByLabelText('Preview import'));
-    expect(screen.getByText(/To add: 2/)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/To add: 2/)).toBeTruthy());
   });
 
   it('opens the bulk import sheet from the dictionary menu', async () => {

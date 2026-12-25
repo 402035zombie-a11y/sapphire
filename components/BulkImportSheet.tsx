@@ -2,24 +2,33 @@
  * BulkImportSheet.tsx — CSV bulk import wired into the Dictionary UI.
  *
  * Flow: choose a .csv/.txt/.tsv file (expo-document-picker) or paste CSV text →
- * plan (pure, no writes) → CONFIRM (existing-wins policy stated explicitly) →
- * apply through a dictDb-backed adapter → results (counts + skipped rows/errors).
+ * chunked preview plan (pure, no writes; yields so the UI can show progress and stay
+ * responsive) → CONFIRM (existing-wins policy stated explicitly) → chunked apply
+ * inside a single DB transaction with progress → results (counts + skipped rows/errors).
  *
  * The plan/apply logic is the pure service from 22075c7:
- *   services/csvParser.ts (dictionaryCsvToEntries / parseCsv)
+ *   services/csvParser.ts (dictionaryCsvToEntries(_Async) / parseCsv(_Async))
  *   services/dictionaryBulkImport.ts (mergeDictionaryEntries)
- *   services/bulkDictionaryImportService.ts (planBulkImportFromCsv / applyBulkImport)
+ *   services/bulkDictionaryImportService.ts (planCsvImportAsync / applyBulkImport(_Async))
  * This file only adapts dictDb (books.db, services/dictDb.ts) to the
  * BulkImportPersistence contract and drives the UX. It never rewrites the service.
  *
  * Merge rule surfaced to the user: an existing entry is canonical — the import only
  * fills an EMPTY translation or context. Non-empty values, ids, createdAt, word
  * casing, surfaceForm, bookId and frequency are preserved.
+ *
+ * Large files: parsing and writing are chunked (2000 rows / 500 writes per chunk) with
+ * a yield between chunks, so the JS thread is not blocked for the whole file and the
+ * progress indicator stays live. A single-language CSV without a language column uses
+ * the selector below (default "en"); a "lang"/"language"/"locale" column wins per row
+ * and empty cells fall back to the selector. Column index overrides (0-based) let the
+ * importer map non-standard layouts; leave blank to auto-detect.
  */
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { StyleSheet, Text, TextInput, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import ModalSheet from './ModalSheet';
+import ProgressBar from './ProgressBar';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { surface } from '../theme/neu';
@@ -27,15 +36,19 @@ import { FONTS } from '../theme/constants';
 import { useT } from '../i18n';
 import * as dictDb from '../services/dictDb';
 import {
-  applyBulkImport,
-  planBulkImportFromCsv,
+  applyBulkImportAsync,
+  planCsvImportAsync,
   type BulkImportPersistence,
 } from '../services/bulkDictionaryImportService';
-import { dictionaryCsvToEntries, parseCsv } from '../services/csvParser';
-import type {
-  BulkImportResult,
-  DictionaryEntryLike,
-} from '../services/dictionaryBulkImport';
+import {
+  findDroppedCsvRows,
+  findLangColumn,
+  inspectCsvHeader,
+  type DictionaryCsvOptions,
+} from '../services/csvParser';
+import type { BulkImportResult, DictionaryEntryLike } from '../services/dictionaryBulkImport';
+import type { DictionaryCsvEntry } from '../services/csvParser';
+import type { BulkImportProgress } from '../services/bulkDictionaryImportService';
 import { useDictionaryStore } from '../store/dictionaryStore';
 
 export interface BulkImportSheetProps {
@@ -43,10 +56,16 @@ export interface BulkImportSheetProps {
   onClose: () => void;
 }
 
+/** Quick-pick languages for the "file-wide language" fallback (default en). */
+const QUICK_LANGS = ['en', 'uk', 'de', 'fr', 'es', 'it', 'pt', 'pl', 'ru'] as const;
+
 /** Mirror of csvParser's auto-detected word column (reporting only — the plan is authoritative). */
 const WORD_COLUMN_RE = /^(word|term|lemma|front|source|question|original|text|expression)$/i;
 /** Mirror of csvParser's auto-detected translation column (reporting only). */
 const TRANSLATION_COLUMN_RE = /^(translation|translate|definition|meaning|back|response|target|equivalent)$/i;
+
+const PARSE_CHUNK_SIZE = 2000;
+const WRITE_CHUNK_SIZE = 500;
 
 export interface DroppedRows {
   /** 1-based data-row numbers (header excluded) with an empty word cell. */
@@ -60,32 +79,17 @@ const EMPTY_DROPPED: DroppedRows = { emptyWord: [], emptyTranslation: [] };
 /**
  * Rows the CSV mapper silently drops (csvParser skips empty words and, by default,
  * empty translations). Reported here so the results screen can name them; the
- * authoritative plan/apply is still planBulkImportFromCsv/applyBulkImport.
+ * authoritative plan/apply is still planCsvImportAsync/applyBulkImportAsync.
+ * Column overrides are honoured so the reported rows match what will be imported.
  * When the header is custom (no recognized word/translation token) we return empty
  * and let the plan's descriptive error surface instead.
  */
-function scanDroppedRows(csvText: string): DroppedRows {
-  const parsed = parseCsv(csvText, { skipEmptyRows: true });
-  if (parsed.rows.length === 0) return EMPTY_DROPPED;
-
-  let wordIndex = 0;
-  let translationIndex = 1;
-  if (parsed.hasHeader && parsed.headers) {
-    const word = parsed.headers.findIndex((h) => WORD_COLUMN_RE.test(h.trim()));
-    const translation = parsed.headers.findIndex((h) => TRANSLATION_COLUMN_RE.test(h.trim()));
-    if (word < 0 || translation < 0) return EMPTY_DROPPED;
-    wordIndex = word;
-    translationIndex = translation;
+function scanDroppedRows(csvText: string, options: DictionaryCsvOptions): DroppedRows {
+  try {
+    return findDroppedCsvRows(csvText, options);
+  } catch {
+    return EMPTY_DROPPED;
   }
-
-  const emptyWord: number[] = [];
-  const emptyTranslation: number[] = [];
-  parsed.rows.forEach((row, index) => {
-    const rowNumber = index + 1; // data rows only, 1-based
-    if (!(row[wordIndex] ?? '').trim()) emptyWord.push(rowNumber);
-    else if (!(row[translationIndex] ?? '').trim()) emptyTranslation.push(rowNumber);
-  });
-  return { emptyWord, emptyTranslation };
 }
 
 /** dictDb row → the plain shape the bulk-import service expects (id becomes a string). */
@@ -104,17 +108,33 @@ function rowToEntryLike(row: dictDb.DictRow): DictionaryEntryLike {
 }
 
 /**
- * The adapter required by applyBulkImport:
+ * The adapter required by applyBulkImportAsync:
  *  - importEntries  → dictDb.importEntriesBatch (one transaction; returns inserted count)
  *  - updateEntry    → dictDb.updateTranslation(Number(id), patch) (translation/context only)
  *  - getAllEntries  → fresh dictDb snapshot mapped to DictionaryEntryLike
+ *  - runInTransaction(Async) → dictDb's transaction helpers, so the whole write phase
+ *    commits or rolls back together. dictDb joins an outer transaction instead of
+ *    nesting BEGIN, so this is safe even if a later change wraps the apply again.
  */
 function createPersistence(): BulkImportPersistence {
   return {
     importEntries: (entries) => dictDb.importEntriesBatch(entries),
     updateEntry: (id, patch) => dictDb.updateTranslation(Number(id), patch),
     getAllEntries: () => dictDb.getAllEntries().map(rowToEntryLike),
+    runInTransaction: (fn) => dictDb.withDictTransactionSync(fn),
+    runInTransactionAsync: (fn) => dictDb.withDictTransactionAsync(fn),
   };
+}
+
+/** Parse a 0-based column override; blank means "auto-detect". */
+function parseColumnOverride(raw: string, label: string): number | undefined {
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  const value = Number(trimmed);
+  if (!Number.isInteger(value) || value < 0) {
+    throw new Error(`${label} must be a non-negative whole number (0-based column index).`);
+  }
+  return value;
 }
 
 function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof useTheme>) {
@@ -163,6 +183,30 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
       textAlignVertical: 'top',
     },
     fileRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    langRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: a.gap },
+    langChip: {
+      ...surface(theme, 'inset', { radius: a.radius / 2 }),
+      paddingHorizontal: a.pad,
+      paddingVertical: 6,
+      borderWidth: 1,
+      borderColor: theme.border,
+    },
+    langChipActive: { borderColor: theme.primary, backgroundColor: theme.selected },
+    langChipText: { fontSize: a.small_fs, color: theme.primaryText, fontFamily: FONTS.bold },
+    progressBox: { marginTop: a.gap },
+    progressRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
+    progressText: { fontSize: a.small_fs, color: theme.secondaryText },
+    columnRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: a.gap },
+    columnLabel: { fontSize: a.small_fs, color: theme.secondaryText, flex: 1 },
+    columnInput: {
+      ...surface(theme, 'inset', { radius: a.radius / 2 }),
+      width: 72,
+      paddingHorizontal: a.pad,
+      paddingVertical: 6,
+      fontSize: a.small_fs,
+      color: theme.primaryText,
+      textAlign: 'center',
+    },
   });
 }
 
@@ -176,10 +220,19 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
   const [fileName, setFileName] = useState('');
   const [stage, setStage] = useState<'input' | 'confirm' | 'results'>('input');
   const [plan, setPlan] = useState<BulkImportResult | null>(null);
+  /** Parsed rows behind `plan`; reused by apply so the CSV is parsed only once. */
+  const [incoming, setIncoming] = useState<DictionaryCsvEntry[] | null>(null);
   const [result, setResult] = useState<BulkImportResult | null>(null);
   const [dropped, setDropped] = useState<DroppedRows>(EMPTY_DROPPED);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<BulkImportProgress | null>(null);
+  const [language, setLanguage] = useState('en');
+  const [wordColumn, setWordColumn] = useState('');
+  const [translationColumn, setTranslationColumn] = useState('');
+  const [contextColumn, setContextColumn] = useState('');
+  /** Guards against double-submit (the async preview/apply outlive the button disable). */
+  const inFlight = useRef(false);
 
   // Reset whenever the sheet is closed so a reopen always starts from the input.
   useEffect(() => {
@@ -188,55 +241,120 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
     setFileName('');
     setStage('input');
     setPlan(null);
+    setIncoming(null);
     setResult(null);
     setDropped(EMPTY_DROPPED);
     setError(null);
     setBusy(false);
+    inFlight.current = false;
+    setProgress(null);
+    setLanguage('en');
+    setWordColumn('');
+    setTranslationColumn('');
+    setContextColumn('');
   }, [visible]);
 
-  const preview = useCallback(() => {
+  /** Column overrides parsed from the text inputs; blank means "auto-detect". */
+  function readColumnOptions(): DictionaryCsvOptions | null {
+    try {
+      return {
+        wordColumn: parseColumnOverride(wordColumn, 'Word column'),
+        translationColumn: parseColumnOverride(translationColumn, 'Translation column'),
+        contextColumn: parseColumnOverride(contextColumn, 'Context column'),
+      };
+    } catch (e: any) {
+      setError(e?.message ?? String(e));
+      return null;
+    }
+  }
+
+  const preview = useCallback(async () => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setError(null);
     if (!csv.trim()) {
       setError(t('Paste CSV text or choose a CSV file first.'));
+      inFlight.current = false;
       return;
     }
+    const columns = readColumnOptions();
+    if (!columns) {
+      inFlight.current = false; // error already surfaced
+      return;
+    }
+
+    // A lang/language/locale column wins per row; empty cells fall back to `language`.
+    const detectedLangColumn = findLangColumn(inspectCsvHeader(csv).headers);
+    const importOptions: DictionaryCsvOptions = {
+      ...columns,
+      lang: language,
+      ...(detectedLangColumn != null ? { langColumn: detectedLangColumn } : {}),
+    };
+
+    setBusy(true);
+    setProgress({ phase: 'planning', done: 0, total: 0 });
     try {
       const existing = dictDb.getAllEntries().map(rowToEntryLike);
-      const next = planBulkImportFromCsv(csv, { existing });
-      if (next.stats.totalIncoming === 0) {
+      const planned = await planCsvImportAsync(csv, {
+        existing,
+        ...importOptions,
+        chunkSize: PARSE_CHUNK_SIZE,
+        onProgress: (info) => setProgress(info),
+      });
+
+      if (planned.result.stats.totalIncoming === 0) {
         setError(
           t('No rows with a word and a translation were found. Add headers like "word,translation" or check the file.'),
         );
+        setProgress(null);
         return;
       }
-      setDropped(scanDroppedRows(csv));
-      setPlan(next);
+
+      setDropped(scanDroppedRows(csv, importOptions));
+      setIncoming(planned.incoming);
+      setPlan(planned.result);
       setStage('confirm');
     } catch (e: any) {
-      // Missing word/translation column, bad delimiter/index, malformed CSV, etc.
+      // Missing word/translation column, bad delimiter/column index, malformed CSV, etc.
       setError(e?.message ?? String(e));
+    } finally {
+      setBusy(false);
+      inFlight.current = false;
+      setProgress(null);
     }
-  }, [csv, t]);
+  }, [csv, wordColumn, translationColumn, contextColumn, language, t]);
 
-  const apply = useCallback(() => {
-    if (!plan) return;
+  const apply = useCallback(async () => {
+    if (!plan || !incoming) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError(null);
+    setProgress({ phase: 'writing', done: 0, total: plan.stats.added + plan.stats.updated });
     try {
-      // Re-read the DB and re-parse so the apply uses the freshest state; the
+      // Re-read the DB so the apply uses the freshest state; the parsed rows from the
+      // preview are reused (the CSV was already parsed with the same options). The
       // result (and its post-write snapshot) is what the user sees.
       const existing = dictDb.getAllEntries().map(rowToEntryLike);
-      const incoming = dictionaryCsvToEntries(csv, {});
-      const next = applyBulkImport(incoming, existing, createPersistence());
+      const next = await applyBulkImportAsync(incoming, existing, createPersistence(), {
+        chunkSize: WRITE_CHUNK_SIZE,
+        onProgress: (info) => {
+          if (info.phase === 'writing') setProgress(info);
+        },
+      });
       useDictionaryStore.getState().reload();
       setResult(next);
       setStage('results');
     } catch (e: any) {
+      // A transactional adapter rolls the whole import back here; the dictionary is
+      // unchanged and the user sees the error instead of a partial import.
       setError(e?.message ?? String(e));
     } finally {
       setBusy(false);
+      inFlight.current = false;
+      setProgress(null);
     }
-  }, [plan, csv]);
+  }, [plan, incoming]);
 
   const pickFile = useCallback(async () => {
     setError(null);
@@ -278,6 +396,15 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
     return lines;
   }, [dropped, result]);
 
+  /** Languages present in the parsed file, counts included (null when a single language). */
+  const languageSummary = useMemo(() => {
+    if (!incoming) return null;
+    const counts = new Map<string, number>();
+    for (const entry of incoming) counts.set(entry.lang, (counts.get(entry.lang) ?? 0) + 1);
+    if (counts.size <= 1) return null;
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([lang, n]) => `${lang} (${n})`).join(', ');
+  }, [incoming]);
+
   const addedPreview = (plan?.added ?? []).slice(0, 12).map((e) => e.surfaceForm || e.word);
   const completingPreview = (plan?.updated ?? []).slice(0, 12).map((u) => u.entry.surfaceForm || u.entry.word);
 
@@ -293,6 +420,23 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
     </TouchableOpacity>
   );
 
+  const renderProgress = () => {
+    if (!progress) return null;
+    const isWriting = progress.phase === 'writing';
+    const label = isWriting
+      ? t('Writing: {n} of {m}').replace(/\{n\}/g, String(progress.done)).replace(/\{m\}/g, String(progress.total))
+      : t('Reading CSV… row {n}').replace(/\{n\}/g, String(progress.done));
+    return (
+      <View style={styles.progressBox}>
+        <View style={styles.progressRow}>
+          <ActivityIndicator size="small" />
+          <Text style={styles.progressText}>{label}</Text>
+        </View>
+        {progress.total > 0 ? <ProgressBar progress={progress.done / progress.total} /> : null}
+      </View>
+    );
+  };
+
   return (
     <ModalSheet visible={visible} onClose={onClose} backdropLabel={t('Close')}>
       <Text style={styles.title}>{t('Bulk CSV import')}</Text>
@@ -300,7 +444,7 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
       {stage === 'input' && (
         <View>
           <Text style={styles.hint}>
-            {t('Choose a .csv/.txt/.tsv file or paste CSV text below. Columns: word, translation, optional context. One language per file (en by default).')}
+            {t('Choose a .csv/.txt/.tsv file or paste CSV text below. Columns: word, translation, optional context. One language per file (en by default), or a lang column for mixed languages.')}
           </Text>
 
           <View style={{ marginTop: a.gap }}>
@@ -323,13 +467,74 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
             textAlignVertical="top"
           />
 
+          <Text style={[styles.section, { marginTop: a.gap }]}>{t('Language')}</Text>
+          <Text style={styles.hint}>
+            {t('Used for rows without a language column. A lang/language/locale column in the file wins per row; empty cells use this.')}
+          </Text>
+          <View style={styles.langRow}>
+            {QUICK_LANGS.map((code) => {
+              const active = language === code;
+              return (
+                <TouchableOpacity
+                  key={code}
+                  style={[styles.langChip, active && styles.langChipActive]}
+                  onPress={() => setLanguage(code)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Language ${code}`}
+                  accessibilityState={{ selected: active }}
+                >
+                  <Text style={styles.langChipText}>{code}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          <Text style={[styles.section, { marginTop: a.gap }]}>{t('Columns (optional)')}</Text>
+          <Text style={styles.hint}>
+            {t('0-based column indices, blank = auto-detect. Override when the layout is not word,translation,context.')}
+          </Text>
+          <View style={styles.columnRow}>
+            <Text style={styles.columnLabel}>{t('Word column')}</Text>
+            <TextInput
+              accessibilityLabel="Word column index"
+              style={styles.columnInput}
+              value={wordColumn}
+              onChangeText={setWordColumn}
+              keyboardType="number-pad"
+              placeholder="0"
+              placeholderTextColor={theme.secondaryText}
+            />
+            <Text style={styles.columnLabel}>{t('Translation column')}</Text>
+            <TextInput
+              accessibilityLabel="Translation column index"
+              style={styles.columnInput}
+              value={translationColumn}
+              onChangeText={setTranslationColumn}
+              keyboardType="number-pad"
+              placeholder="1"
+              placeholderTextColor={theme.secondaryText}
+            />
+            <Text style={styles.columnLabel}>{t('Context column')}</Text>
+            <TextInput
+              accessibilityLabel="Context column index"
+              style={styles.columnInput}
+              value={contextColumn}
+              onChangeText={setContextColumn}
+              keyboardType="number-pad"
+              placeholder="2"
+              placeholderTextColor={theme.secondaryText}
+            />
+          </View>
+
           {error ? (
             <View style={styles.error} accessibilityRole="alert">
               <Text style={styles.errorText}>{error}</Text>
             </View>
           ) : null}
 
-          {renderButton(t('Preview import'), preview, false, busy || !csv.trim())}
+          {busy ? renderProgress() : null}
+
+          {renderButton(t('Preview import'), () => void preview(), false, busy || !csv.trim())}
         </View>
       )}
 
@@ -349,6 +554,9 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
             <Text style={styles.line}>
               {t('Duplicate rows in file: {n}').replace(/\{n\}/g, String(plan.stats.duplicatesInBatch))}
             </Text>
+          ) : null}
+          {languageSummary ? (
+            <Text style={styles.line}>{t('Languages: {n}').replace(/\{n\}/g, languageSummary)}</Text>
           ) : null}
           {dropped.emptyWord.length + dropped.emptyTranslation.length > 0 ? (
             <Text style={styles.line}>
@@ -384,8 +592,10 @@ export default function BulkImportSheet({ visible, onClose }: BulkImportSheetPro
             </View>
           ) : null}
 
+          {busy ? renderProgress() : null}
+
           {renderButton(t('Back'), () => setStage('input'), true)}
-          {renderButton(t('Confirm import'), apply, false, busy)}
+          {renderButton(t('Confirm import'), () => void apply(), false, busy)}
         </View>
       )}
 

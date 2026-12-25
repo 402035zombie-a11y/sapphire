@@ -103,6 +103,41 @@ export function getTranslation(word: string, lang?: string): string {
   return r?.translation ?? '';
 }
 
+/**
+ * Run `task` inside a transaction, joining the caller's transaction when one is open.
+ *
+ * SQLite forbids nested BEGIN and expo-sqlite's withTransactionSync throws in that
+ * case, so bulk work must be able to enlist in an outer transaction: the async apply
+ * opens one transaction and drives chunked writes inside it.
+ */
+export function withDictTransactionSync<T>(task: () => T): T {
+  const db = getBooksDb();
+  if (typeof db.isInTransactionSync === 'function' && db.isInTransactionSync()) return task();
+  if (typeof db.withTransactionSync === 'function') {
+    // withTransactionSync returns void, so capture the task's result.
+    let result!: T;
+    db.withTransactionSync(() => {
+      result = task();
+    });
+    return result;
+  }
+  return task(); // test doubles / builds without transaction support
+}
+
+/** Async counterpart: commit/rollback around `task` (expo-sqlite withTransactionAsync). */
+export async function withDictTransactionAsync<T>(task: () => Promise<T>): Promise<T> {
+  const db = getBooksDb();
+  if (typeof db.isInTransactionSync === 'function' && db.isInTransactionSync()) return task();
+  if (typeof db.withTransactionAsync === 'function') {
+    let result!: T;
+    await db.withTransactionAsync(async () => {
+      result = await task();
+    });
+    return result;
+  }
+  return task(); // test doubles / builds without async transaction support
+}
+
 /** Додати слово; якщо word|lang існує — інкремент частоти. Повертає id. */
 export function insertEntry(e: {
   word: string;
@@ -147,16 +182,16 @@ export function importEntriesBatch(
   }[]
 ): number {
   if (!list.length) return 0;
-  const db = getBooksDb();
-  let added = 0;
-  db.withTransactionSync(() => {
-    for (const e of list) {
-      const r = insertEntry(e);
-      if (!r.merged) added++;
-    }
-  });
-  return added;
-}
+    let added = 0;
+    // Joins an outer transaction when one is open (the bulk apply wraps chunked writes).
+    withDictTransactionSync(() => {
+      for (const e of list) {
+        const r = insertEntry(e);
+        if (!r.merged) added++;
+      }
+    });
+    return added;
+  }
 
 export function updateTranslation(id: number, patch: { translation?: string; context?: string }): void {
   const db = getBooksDb();
