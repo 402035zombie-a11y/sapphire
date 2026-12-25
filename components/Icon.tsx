@@ -152,7 +152,7 @@ function Icon({ name, size = 24, color = '#000', onPress }: { name: IconName; si
   );
   if (onPress) {
     return (
-      <TouchableOpacity onPress={onPress} hitSlop={6} style={{ padding: 2 }}>
+      <TouchableOpacity onPress={onPress} hitSlop={10} accessibilityRole="button" style={{ padding: 2, minWidth: 44, minHeight: 44 }}>
         {svg}
       </TouchableOpacity>
     );

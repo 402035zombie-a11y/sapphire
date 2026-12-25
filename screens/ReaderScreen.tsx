@@ -718,7 +718,7 @@ export default function ReaderScreen({ route }: { route: any }) {
         onDonate={onDonate}
         onDismiss={onSupportDismiss}
       />
-      <TouchableOpacity style={[styles.upFab]} onPress={() => scrollRef.current?.scrollToOffset({ offset: 0, animated: true })} hitSlop={8}>
+      <TouchableOpacity style={[styles.upFab]} onPress={() => scrollRef.current?.scrollToOffset({ offset: 0, animated: true })} hitSlop={10} accessibilityLabel="Back to top">
         <Text style={[styles.upFabText, { color: theme.primaryText }]}>↑</Text>
       </TouchableOpacity>
     </Screen>

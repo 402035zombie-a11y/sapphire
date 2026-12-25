@@ -82,7 +82,7 @@ export default function TranslationLimitsModal({ visible, onRetry, onClose }: Pr
             {t('Try again')}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity onPress={onClose} hitSlop={8} style={{ alignItems: 'center', paddingVertical: 6 }}>
+        <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityLabel="Close" style={{ alignItems: 'center', paddingVertical: 6 }}>
           <Text style={{ color: theme.secondaryText, fontSize: a.small_fs }}>{t('Close')}</Text>
         </TouchableOpacity>
       </View>

@@ -71,6 +71,7 @@ export default function AppSettingsModal({ visible, onClose }: Props) {
           </View>
           <TouchableOpacity
             onPress={onClose}
+            accessibilityLabel="Close"
             hitSlop={10}
             style={[surface(theme, 'circle', { size: a.fab() }), { position: 'absolute', top: m.padding, right: m.padding, zIndex: 20, padding: 0 }]}
           >

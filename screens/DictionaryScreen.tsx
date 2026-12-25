@@ -106,7 +106,7 @@ function WordCard({ item, theme, a, styles, progress, editing, setEditing, updat
 
   return (
     <Card radius={a.radius} style={styles.row}>
-      <TouchableOpacity style={styles.speakInline} onPress={() => speakWord(item.word, item.lang)} hitSlop={6}>
+      <TouchableOpacity style={styles.speakInline} onPress={() => speakWord(item.word, item.lang)} hitSlop={10} accessibilityLabel={`Play '${item.word}'`}>
         <Text style={styles.speakInlineIcon}>▶</Text>
       </TouchableOpacity>
       <View style={{ flex: 1, marginLeft: a.gap }}>

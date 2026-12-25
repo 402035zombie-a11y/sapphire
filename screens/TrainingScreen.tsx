@@ -784,7 +784,7 @@ export default function TrainingScreen() {
           <View style={styles.wordRow}>
             <Text style={styles.typeWord}>{reverse ? current.translation : (current.surfaceForm || current.word)}</Text>
             {!reverse && (
-              <TouchableOpacity style={[styles.speakBtn, surface(theme, 'speakBtn', { size: a.icon(32) })]} onPress={() => { if (current.word) { Speech.stop(); Speech.speak(current.word, { language: current.lang || 'en', rate: 0.95 }); } }} hitSlop={6}>
+              <TouchableOpacity style={[styles.speakBtn, surface(theme, 'speakBtn', { size: a.icon(32) })]} onPress={() => { if (current.word) { Speech.stop(); Speech.speak(current.word, { language: current.lang || 'en', rate: 0.95 }); } }} hitSlop={8} accessibilityLabel="Speak word">
                 <Icon name="play" size={a.icon(16)} color={theme.primaryText} />
               </TouchableOpacity>
             )}

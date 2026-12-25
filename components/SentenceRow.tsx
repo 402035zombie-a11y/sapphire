@@ -150,13 +150,13 @@ function SentenceRow({
         <View style={styles.controls}>
           {/* ▶ озвучка — Профіль 3: спеціалізована роль speakBtn */}
           {showSpeak && (
-            <TouchableOpacity style={surface(theme, 'speakBtn', { size: a.icon(30) })} onPress={() => onSpeak(original)} hitSlop={8}>
+            <TouchableOpacity style={surface(theme, 'speakBtn', { size: a.icon(30) })} onPress={() => onSpeak(original)} hitSlop={12} accessibilityLabel="Listen">
               <Text style={[styles.playIcon, { color: theme.primaryText }]}>▶</Text>
             </TouchableOpacity>
           )}
           {/* Перевести — Профіль 3: спеціалізована роль speakBtn */}
           {onTranslate && !translation && showTranslate && (
-            <TouchableOpacity style={surface(theme, 'speakBtn', { size: a.icon(30) })} onPress={() => onTranslate(index)} hitSlop={8}>
+            <TouchableOpacity style={surface(theme, 'speakBtn', { size: a.icon(30) })} onPress={() => onTranslate(index)} hitSlop={12} accessibilityLabel="Translate">
               <Text style={[styles.translateIcon, { color: theme.primaryText }]}>⇄</Text>
             </TouchableOpacity>
           )}
