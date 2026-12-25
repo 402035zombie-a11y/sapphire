@@ -453,20 +453,16 @@ export default function TrainingScreen() {
   );
   useEffect(() => {
     if (mode !== 'cloze' || !current) { setCloze(null); setClozePicked(null); return; }
-    // контекст: речення, що містить слово (з DictionaryEntry.context)
+    // контекст: речення зі словом (з DictionaryEntry.context)
     const entry = entryIndex.get(`${current.word}|${current.lang}`);
     const target = (current.surfaceForm || current.word).toLowerCase();
     const currentTransVariants = new Set(splitTranslations(current.translation).map((s) => s.toLowerCase()));
-    let sentence = '';
-    if (entry?.context) {
-      // беремо речення зі словом (перше, що містить surfaceForm або word)
-      const cand = entry.context
-        .split(/(?<=[.!?…])\s+/)
-        .find((s: string) => s.toLowerCase().includes(target));
-      sentence = cand || entry.context.slice(0, 220);
-    }
-    if (!sentence || !sentence.toLowerCase().includes(target)) {
-      // FALLBACK: немає контексту → показуємо звичайну картку слово→переклад (замість skip)
+    const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Unicode-aware WHOLE-word match: без префіксного роздування (cat ≠ category) і з unicode (café).
+    const wholeRe = new RegExp('(?<![\\p{L}\\p{N}_])' + escaped + '(?![\\p{L}\\p{N}_])', 'iu');
+
+    // картка word→translation (fallback замість хибного cloze)
+    const showFallback = () => {
       const distractors = shuffle(
         poolRef.current.filter((e: DictionaryEntry) => {
           if (`${e.word}|${e.lang}` === `${current.word}|${current.lang}`) return false;
@@ -478,14 +474,17 @@ export default function TrainingScreen() {
         return otherVars.find((ov) => ov.trim() && !currentTransVariants.has(ov.toLowerCase())) ?? e.translation;
       });
       setCloze({ sentence: `${current.surfaceForm || current.word} → ______`, maskedWord: current.translation, options: shuffle([current.translation, ...distractors]) });
-      setClozePicked(null); return;
-    }
-    // маскуємо ПЕРШЕ входження слова (reg-insensitive, ціле слово) і запам'ятовуємо його
-    const re = new RegExp(`\\b${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\w*`, 'i');
-    const match = sentence.match(re);
-    if (!match) { setCloze(null); setClozePicked(null); return; }
-    const maskedWord = match[0]; // саме це слово стояло в пропускі (з закінченням)
-    const masked = sentence.replace(re, '______');
+      setClozePicked(null);
+    };
+
+    if (!entry?.context) { showFallback(); return; }
+    // беремо перше речення, де слово є ЦІЛИМ словом
+    const sentence = entry.context.split(/(?<=[.!?…])\s+/).find((s: string) => wholeRe.test(s));
+    if (!sentence) { showFallback(); return; } // немає цілого слова (base vs inflection) -> картка, не хибний cloze
+    const m = sentence.match(wholeRe);
+    if (!m) { showFallback(); return; }
+    const maskedWord = m[0];
+    const masked = sentence.replace(wholeRe, '______');
 
     if (reverse) {
       // REVERSE: речення англ. з пропуском → варіанти УКРАЇНСЬКІ (переклади).
@@ -499,8 +498,7 @@ export default function TrainingScreen() {
         const otherVars = splitTranslations(e.translation);
         return otherVars.find((ov) => ov.trim() && !currentTransVariants.has(ov.toLowerCase())) ?? e.translation;
       });
-      setCloze({ sentence: masked, maskedWord: current.translation,
-                 options: shuffle([current.translation, ...distractors]) });
+      setCloze({ sentence: masked, maskedWord: current.translation, options: shuffle([current.translation, ...distractors]) });
       setClozePicked(null); return;
     }
 
@@ -519,6 +517,7 @@ export default function TrainingScreen() {
     setCloze({ sentence: masked, maskedWord, options: shuffle([maskedWord, ...distractors]) });
     setClozePicked(null);
   }, [mode, current, entries, reverse]);
+
   const answerCloze = useCallback(
     (picked: string) => {
       if (!current || clozePicked !== null) return;
