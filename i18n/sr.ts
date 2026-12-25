@@ -280,4 +280,11 @@ export const srDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 сати без рекламе',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Анализира се...',
+  'Saving...': 'Чува се...',
+  'In dictionary': 'У речнику',
+  'Available': 'Доступно',
+  'Import failed': 'Унос није успео',
+  'Try again': 'Покупај поново',
+  'resets in': 'поново доступно за',
 };

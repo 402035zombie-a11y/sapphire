@@ -280,4 +280,11 @@ export const plDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 godzin bez reklam',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analizowanie...',
+  'Saving...': 'Zapisywanie...',
+  'In dictionary': 'W słowniku',
+  'Available': 'Dostępne',
+  'Import failed': 'Nie udało się zaimportować',
+  'Try again': 'Spróbuj ponownie',
+  'resets in': 'ponownie dostępne za',
 };

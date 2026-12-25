@@ -280,4 +280,11 @@ export const arDict: Record<string, string> = {
   "OK": "موافق",
   '6 hours without ads': '6 ساعات دون إعلانات',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'جارٍ التحليل...',
+  'Saving...': 'جارٍ الحفظ...',
+  'In dictionary': 'في القاموس',
+  'Available': 'متاح',
+  'Import failed': 'فشل الاستيراد',
+  'Try again': 'أعد المحاولة',
+  'resets in': 'يعود في',
 };

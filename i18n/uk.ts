@@ -293,4 +293,7 @@ export const ukDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 годин без реклами',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Парсую...',
+  'Saving...': 'Зберігаю...',
+  'In dictionary': 'У словнику',
 };

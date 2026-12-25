@@ -280,4 +280,11 @@ export const esDict: Record<string, string> = {
   "OK": "Aceptar",
   '6 hours without ads': '6 horas sin anuncios',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analizando...',
+  'Saving...': 'Guardando...',
+  'In dictionary': 'En el diccionario',
+  'Available': 'Disponible',
+  'Import failed': 'Falló la importación',
+  'Try again': 'Reintentar',
+  'resets in': 'vuelve a estar disponible en',
 };

@@ -280,4 +280,11 @@ export const faDict: Record<string, string> = {
   "OK": "تأیید",
   '6 hours without ads': '۶ ساعت بدون تبلیغ',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'در حال تجزیه...',
+  'Saving...': 'در حال ذخیرهسازی...',
+  'In dictionary': 'در فرهنگ لغت',
+  'Available': 'در دسترس',
+  'Import failed': 'درون‌ریزی انجام نشد',
+  'Try again': 'دوباره تلاش کنید',
+  'resets in': 'بازنشانی میشود در',
 };

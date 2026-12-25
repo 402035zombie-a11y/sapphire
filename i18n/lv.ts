@@ -280,4 +280,11 @@ export const lvDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 stundas bez reklām',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Notiek analīze...',
+  'Saving...': 'Notiek saglabāšana...',
+  'In dictionary': 'Vārdnīcā',
+  'Available': 'Pieejams',
+  'Import failed': 'Import neizdevās',
+  'Try again': 'Mēģiniet vēlreiz',
+  'resets in': 'atkal pieejams pēc',
 };

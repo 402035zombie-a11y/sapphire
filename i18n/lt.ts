@@ -280,4 +280,11 @@ export const ltDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 valandų reklamų',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analizuojama...',
+  'Saving...': 'Išsaugoma...',
+  'In dictionary': 'Žodyne',
+  'Available': 'Prieinama',
+  'Import failed': 'Importavimas nepavyko',
+  'Try again': 'Bandykite dar kartą',
+  'resets in': 'po',
 };

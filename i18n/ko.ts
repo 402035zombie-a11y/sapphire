@@ -284,4 +284,11 @@ export const koDict: Record<string, string> = {
   "OK": "확인",
   '6 hours without ads': '6시간 광고 없음',
   'Session complete!': 'Session complete!',
+  'Parsing...': '파싱 중...',
+  'Saving...': '저장 중...',
+  'In dictionary': '사전에 있음',
+  'Available': '사용 가능',
+  'Import failed': '가져오기 실패',
+  'Try again': '다시 시도',
+  'resets in': '재설정까지',
 };

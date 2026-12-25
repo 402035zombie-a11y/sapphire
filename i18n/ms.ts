@@ -280,4 +280,11 @@ export const msDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 jam tanpa iklan',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Menganalisis...',
+  'Saving...': 'Menyimpan...',
+  'In dictionary': 'Dalam kamus',
+  'Available': 'Tersedia',
+  'Import failed': 'Import gagal',
+  'Try again': 'Cuba lagi',
+  'resets in': 'seterusnya tersedia dalam',
 };

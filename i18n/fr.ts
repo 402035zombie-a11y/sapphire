@@ -281,4 +281,11 @@ export const frDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 heures sans publicite',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analyse en cours...',
+  'Saving...': 'Enregistrement...',
+  'In dictionary': 'Dans le dictionnaire',
+  'Available': 'Disponible',
+  'Import failed': 'Échec de l\'import',
+  'Try again': 'Réessayer',
+  'resets in': 'redevient disponible dans',
 };

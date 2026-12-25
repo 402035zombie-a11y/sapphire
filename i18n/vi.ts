@@ -280,4 +280,11 @@ export const viDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 giờ không quảng cáo',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Đang phân tích...',
+  'Saving...': 'Đang lưu...',
+  'In dictionary': 'Trong từ điển',
+  'Available': 'Có sẵn',
+  'Import failed': 'Nhập dữ liệu thất bại',
+  'Try again': 'Thử lại',
+  'resets in': 'sẽ có sẵn lại sau',
 };

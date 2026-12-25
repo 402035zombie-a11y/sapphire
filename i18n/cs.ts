@@ -280,4 +280,11 @@ export const csDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 hodin bez reklam',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analyzuje se...',
+  'Saving...': 'Ukládá se...',
+  'In dictionary': 'Ve slovníku',
+  'Available': 'Dostupné',
+  'Import failed': 'Import se nepodařil',
+  'Try again': 'Zkusit znovu',
+  'resets in': 'znovu se obnoví za',
 };

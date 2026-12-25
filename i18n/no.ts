@@ -280,4 +280,11 @@ export const noDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 timer uten annonser',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analyseres...',
+  'Saving...': 'Lagres...',
+  'In dictionary': 'I ordboken',
+  'Available': 'Tilgjengelig',
+  'Import failed': 'Importering mislyktes',
+  'Try again': 'Prøv igjen',
+  'resets in': 'gjenopprettes om',
 };

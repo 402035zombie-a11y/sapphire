@@ -280,4 +280,11 @@ export const euDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ordu adsinkapin',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Aztertzen ari...',
+  'Saving...': 'Gordetzen ari...',
+  'In dictionary': 'Hiztegian',
+  'Available': 'Eskuragarri',
+  'Import failed': 'Ez zen inportatu',
+  'Try again': 'Saio berriro saiatu',
+  'resets in': 'berriz eskuragarri',
 };

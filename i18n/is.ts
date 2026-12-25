@@ -280,4 +280,11 @@ export const isDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 tíma án auglýsinga',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Er að greina...',
+  'Saving...': 'Er að vista...',
+  'In dictionary': 'Í orðabók',
+  'Available': 'Á í boði',
+  'Import failed': 'Innflæði mistókst',
+  'Try again': 'Reyna aftur',
+  'resets in': 'aftur í boði',
 };

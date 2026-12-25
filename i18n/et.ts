@@ -280,4 +280,11 @@ export const etDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 tundi reklamita',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Parsetakse...',
+  'Saving...': 'Salvestatakse...',
+  'In dictionary': 'Sõnaraamatus',
+  'Available': 'Saadaval',
+  'Import failed': 'Import ebaõnnestus',
+  'Try again': 'Proovi uuesti',
+  'resets in': 'peale',
 };

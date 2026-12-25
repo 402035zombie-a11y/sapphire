@@ -284,4 +284,11 @@ export const thDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ชั่วโมงไม่มีโฆษณา',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'กำลังวิเคราะห์...',
+  'Saving...': 'กำลังบันทึก...',
+  'In dictionary': 'ในพจนานุกรม',
+  'Available': 'ใช้ได้',
+  'Import failed': 'นำเข้าไม่สำเร็จ',
+  'Try again': 'ลองอีกครั้ง',
+  'resets in': 'อีกครั้งใน',
 };

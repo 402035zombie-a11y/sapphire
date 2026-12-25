@@ -280,4 +280,11 @@ export const glDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 horas sen anuncios',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analizando...',
+  'Saving...': 'Gardando...',
+  'In dictionary': 'No diccionario',
+  'Available': 'Disponible',
+  'Import failed': 'Fallou a importación',
+  'Try again': 'Probá de novo',
+  'resets in': 'volve a estar dispoñible en',
 };

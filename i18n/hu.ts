@@ -280,4 +280,11 @@ export const huDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 óra reklám nélkül',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Elemzés folyamatban...',
+  'Saving...': 'Mentés folyamatban...',
+  'In dictionary': 'A szótárban',
+  'Available': 'Elérhető',
+  'Import failed': 'Az import sikertelen',
+  'Try again': 'Próbáld újra',
+  'resets in': 'újra elérhető',
 };

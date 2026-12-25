@@ -280,4 +280,11 @@ export const hiDict: Record<string, string> = {
   "OK": "ठीक है",
   '6 hours without ads': '6 घंटे बिना विज्ञापन',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'पार्स हो रहा है...',
+  'Saving...': 'सहेजा जा रहा है...',
+  'In dictionary': 'शब्दकोश में',
+  'Available': 'उपलब्ध',
+  'Import failed': 'आयात विफल हुआ',
+  'Try again': 'पुनः प्रयास करें',
+  'resets in': 'फिर उपलब्ध होगा',
 };

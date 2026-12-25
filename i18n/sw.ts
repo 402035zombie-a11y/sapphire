@@ -280,4 +280,11 @@ export const swDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 saa zeno matangazo',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Inachunguza...',
+  'Saving...': 'Inahifadhiwa...',
+  'In dictionary': 'Katika kamusi',
+  'Available': 'Inapatikana',
+  'Import failed': 'Kuingiza kukatatika',
+  'Try again': 'Jaribu tena',
+  'resets in': 'baada ya',
 };

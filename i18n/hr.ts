@@ -280,4 +280,11 @@ export const hrDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 satima bez oglasa',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analizira se...',
+  'Saving...': 'Sprema se...',
+  'In dictionary': 'U rječniku',
+  'Available': 'Dostupan',
+  'Import failed': 'Uvođenje nije uspjelo',
+  'Try again': 'Ponovi',
+  'resets in': 'ponovo dostupno za',
 };

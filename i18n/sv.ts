@@ -280,4 +280,11 @@ export const svDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 timmar utan annonser',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analyseras...',
+  'Saving...': 'Sparas...',
+  'In dictionary': 'I lexikonet',
+  'Available': 'Tillgänglig',
+  'Import failed': 'Importering misslykades',
+  'Try again': 'Försök igen',
+  'resets in': 'tillgänglig igen om',
 };

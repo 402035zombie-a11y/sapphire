@@ -280,4 +280,11 @@ export const slDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ur brez oglasov',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analizira se...',
+  'Saving...': 'Shranjuje se...',
+  'In dictionary': 'V slovarju',
+  'Available': 'Na voljo',
+  'Import failed': 'Uvoz ni uspel',
+  'Try again': 'Poskusi znova',
+  'resets in': 'znova na voljo za',
 };

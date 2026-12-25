@@ -280,4 +280,11 @@ export const itDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ore senza pubblicita',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analisi in corso...',
+  'Saving...': 'Salvataggio...',
+  'In dictionary': 'Nel dizionario',
+  'Available': 'Disponibile',
+  'Import failed': 'Importazione non riuscita',
+  'Try again': 'Riprova',
+  'resets in': 'di nuovo disponibile tra',
 };

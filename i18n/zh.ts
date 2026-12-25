@@ -284,4 +284,11 @@ export const zhDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6小时无广告',
   'Session complete!': 'Session complete!',
+  'Parsing...': '解析中...',
+  'Saving...': '保存中...',
+  'In dictionary': '已在词典中',
+  'Available': '可用',
+  'Import failed': '导入失败',
+  'Try again': '重试',
+  'resets in': '重置倒计时',
 };

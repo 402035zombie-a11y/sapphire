@@ -281,4 +281,11 @@ export const daDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 timer uden annoncer',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analyseres...',
+  'Saving...': 'Gemmes...',
+  'In dictionary': 'I ordbogen',
+  'Available': 'Tilgængeligt',
+  'Import failed': 'Import mislykkedes',
+  'Try again': 'Prøv igen',
+  'resets in': 'genindstilles om',
 };

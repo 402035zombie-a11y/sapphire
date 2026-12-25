@@ -280,4 +280,11 @@ export const nlDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 uur zonder advertenties',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Bezig met analyseren...',
+  'Saving...': 'Bezig met opslaan...',
+  'In dictionary': 'In woordenboek',
+  'Available': 'Beschikbaar',
+  'Import failed': 'Import mislukt',
+  'Try again': 'Opnieuw proberen',
+  'resets in': 'weer beschikbaar in',
 };

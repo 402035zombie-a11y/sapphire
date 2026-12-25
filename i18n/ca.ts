@@ -280,4 +280,11 @@ export const caDict: Record<string, string> = {
   "OK": "D'acord",
   '6 hours without ads': '6 hores sense anuncis',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'S\'està analitzant...',
+  'Saving...': 'S\'està desant...',
+  'In dictionary': 'Al diccionari',
+  'Available': 'Disponible',
+  'Import failed': 'Ha fallat la importació',
+  'Try again': 'Torna-ho a provar',
+  'resets in': 'torna a disponible en',
 };

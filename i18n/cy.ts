@@ -280,4 +280,11 @@ export const cyDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 awr heb hysbysiad',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Yn dadolygu...',
+  'Saving...': 'Yn cadw...',
+  'In dictionary': 'Yn y geiriadur',
+  'Available': 'Ar gael',
+  'Import failed': 'Methiant dalu',
+  'Try again': 'Rhow gynnig eto',
+  'resets in': 'ailgosodwn yn',
 };

@@ -280,4 +280,11 @@ export const fiDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 tuntia ilma mainoksia',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Parsataan...',
+  'Saving...': 'Tallistetaan...',
+  'In dictionary': 'Sanakirjassa',
+  'Available': 'Käytettävissä',
+  'Import failed': 'Tuonti epäonnistui',
+  'Try again': 'Yritä uudelleen',
+  'resets in': 'uudelleen saatavilla',
 };

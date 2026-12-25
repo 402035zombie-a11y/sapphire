@@ -284,4 +284,11 @@ export const ptDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 horas sem anúncios',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'A analisar...',
+  'Saving...': 'A guardar...',
+  'In dictionary': 'No dicionário',
+  'Available': 'Disponível',
+  'Import failed': 'Falha na importação',
+  'Try again': 'Tentar novamente',
+  'resets in': 'novamente disponível em',
 };

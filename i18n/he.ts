@@ -280,4 +280,11 @@ export const heDict: Record<string, string> = {
   "OK": "סביר",
   '6 hours without ads': '6 שעות בלי פרסומות',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'מנתח...',
+  'Saving...': 'שומר...',
+  'In dictionary': 'במילון',
+  'Available': 'זמין',
+  'Import failed': 'הייבוא נכשל',
+  'Try again': 'נסה שוב',
+  'resets in': 'משובץ בעוד',
 };

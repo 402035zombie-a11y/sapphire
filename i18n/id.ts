@@ -280,4 +280,11 @@ export const idDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 jam tanpa iklan',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Menganalisis...',
+  'Saving...': 'Menyimpan...',
+  'In dictionary': 'Dalam kamus',
+  'Available': 'Tersedia',
+  'Import failed': 'Gagal impor',
+  'Try again': 'Coba lagi',
+  'resets in': 'tersedia lagi dalam',
 };

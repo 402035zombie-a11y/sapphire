@@ -280,4 +280,11 @@ export const skDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 hodín bez reklám',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Analyzuje sa...',
+  'Saving...': 'Ukladá sa...',
+  'In dictionary': 'V slovníku',
+  'Available': 'Dostupné',
+  'Import failed': 'Import sa nepodaril',
+  'Try again': 'Skúsiť znova',
+  'resets in': 'znova dostupné za',
 };

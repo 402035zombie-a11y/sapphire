@@ -280,4 +280,11 @@ export const afDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ure sonder advertensie',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Besig om te parse...',
+  'Saving...': 'Besig om te stoor...',
+  'In dictionary': 'In woordeboek',
+  'Available': 'Beskikbaar',
+  'Import failed': 'Import misluk',
+  'Try again': 'Probeer weer',
+  'resets in': 'herstel in',
 };

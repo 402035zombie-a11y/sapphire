@@ -284,4 +284,11 @@ export const jaDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6時間広告なし',
   'Session complete!': 'Session complete!',
+  'Parsing...': '解析中...',
+  'Saving...': '保存中...',
+  'In dictionary': '辞書にあり',
+  'Available': '利用可能',
+  'Import failed': 'インポートに失敗しました',
+  'Try again': '再試行',
+  'resets in': 'リセットまで',
 };

@@ -290,4 +290,11 @@ export const deDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 Stunden ohne Werbung',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Wird geparst...',
+  'Saving...': 'Wird gespeichert...',
+  'In dictionary': 'Im Wörterbuch',
+  'Available': 'Verfügbar',
+  'Import failed': 'Import fehlgeschlagen',
+  'Try again': 'Erneut versuchen',
+  'resets in': 'wieder verfügbar in',
 };

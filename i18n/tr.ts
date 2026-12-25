@@ -284,4 +284,11 @@ export const trDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 reklamsız saat',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'İşleniyor...',
+  'Saving...': 'Kaydediliyor...',
+  'In dictionary': 'Sözlükte',
+  'Available': 'Kullanılabilir',
+  'Import failed': 'İçe aktarma başarısız',
+  'Try again': 'Tekrar dene',
+  'resets in': 'yeniden kullanılabilir',
 };

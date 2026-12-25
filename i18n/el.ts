@@ -280,4 +280,11 @@ export const elDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ώρες χωρίς διαφημίσεις',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Γίνεται ανάλυση...',
+  'Saving...': 'Γίνεται αποθήκευση...',
+  'In dictionary': 'Στον λεξικό',
+  'Available': 'Διαθέσιμο',
+  'Import failed': 'Η εισαγωγή απέτυχε',
+  'Try again': 'Δοκιμάστε ξανά',
+  'resets in': 'Επαναφορά σε',
 };

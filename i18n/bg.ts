@@ -280,4 +280,11 @@ export const bgDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 часа без реклами',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Анализира се...',
+  'Saving...': 'Запазва се...',
+  'In dictionary': 'В речника',
+  'Available': 'Налично',
+  'Import failed': 'Импортът не успях',
+  'Try again': 'Опитайте пак',
+  'resets in': 'пресетва се след',
 };

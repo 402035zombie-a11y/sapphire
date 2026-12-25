@@ -280,4 +280,11 @@ export const roDict: Record<string, string> = {
   "OK": "OK",
   '6 hours without ads': '6 ore fără reclame',
   'Session complete!': 'Session complete!',
+  'Parsing...': 'Se analizează...',
+  'Saving...': 'Se salvează...',
+  'In dictionary': 'În dicționar',
+  'Available': 'Disponibil',
+  'Import failed': 'Importul a eșuat',
+  'Try again': 'Încercați din nou',
+  'resets in': 'din nou disponibil în',
 };
