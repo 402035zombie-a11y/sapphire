@@ -55,7 +55,7 @@ function NumberStepper({
     <View style={styles.stepperBlock}>
       <Text style={[styles.stepperLabel, { color: theme.primaryText }]}>{label}</Text>
       <View style={[styles.stepperRow]}>
-        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v - step))} hitSlop={4}>
+        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v - step))} hitSlop={8} accessibilityLabel="Decrease font size">
           <Text style={[styles.stepSign, { color: theme.primaryText }]}>−</Text>
         </TouchableOpacity>
         <Text style={[styles.stepperVal, { color: theme.primaryText }]}>
@@ -93,6 +93,7 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
       <View style={{ width: '100%' }}>
         <TouchableOpacity
           onPress={onClose}
+          accessibilityLabel="Close"
           hitSlop={10}
           style={[surface(theme, 'circle', { size: a.fab() }), { position: 'absolute', top: a.pad, right: a.pad, zIndex: 20, padding: 0 }]}
         >
