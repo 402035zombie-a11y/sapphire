@@ -27,6 +27,7 @@ import Icon from '../components/Icon';
 import { neuShadowPad, surface } from '../theme/neu';
 import SupportButton from '../components/SupportButton';
 import SupportAuthorModal from '../components/SupportAuthorModal';
+import BulkImportSheet from '../components/BulkImportSheet';
 
 import { useSupportStore } from '../store/supportStore';
 import { showSupportAdGuarded } from '../services/supportAd';
@@ -171,6 +172,7 @@ export default function DictionaryScreen() {
   type Source = { type: 'general' } | { type: 'book'; bookId: string } | null;
   const [source, setSource] = useState<Source>(null);
   const [importOpen, setImportOpen] = useState(false);
+  const [bulkImportOpen, setBulkImportOpen] = useState(false);
   const [bookPickOpen, setBookPickOpen] = useState(false);
 
   // книги, от которых уже есть сохранённые слова
@@ -643,6 +645,12 @@ const importAnkiApkg = async () => {
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.pickItem]}
+              onPress={() => { setImportOpen(false); setBulkImportOpen(true); }}
+            >
+              <Text style={[styles.pickText, { color: theme.primaryText }]}>{t('From CSV file or paste (bulk)')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.pickItem]}
               onPress={importAnkiApkg}
             >
               <Text style={[styles.pickText, { color: theme.primaryText }]}>{t('From Anki deck (.apkg)')}</Text>
@@ -795,6 +803,13 @@ const importAnkiApkg = async () => {
               onPress={() => { setMenuOpen(false); importJsonFromPicker(); }}
             >
               <Text style={[styles.pickText, { color: theme.primaryText }]}>{t('From system file (JSON)')}</Text>
+            </TouchableOpacity>
+            {/* Імпорт CSV (bulk) */}
+            <TouchableOpacity
+              style={[styles.pickItem, surface(theme, 'raised', { radius: a.radius, strength: 0.6 })]}
+              onPress={() => { setMenuOpen(false); setBulkImportOpen(true); }}
+            >
+              <Text style={[styles.pickText, { color: theme.primaryText }]}>{t('Import CSV (bulk) — file or paste')}</Text>
             </TouchableOpacity>
             {/* Імпорт Anki */}
             <TouchableOpacity
@@ -953,6 +968,7 @@ const importAnkiApkg = async () => {
           </ScrollView>
         </View>
       </ModalSheet>
+      <BulkImportSheet visible={bulkImportOpen} onClose={() => setBulkImportOpen(false)} />
       <SupportAuthorModal
         visible={supportOpen}
         onSupport={onSupportConfirm}
