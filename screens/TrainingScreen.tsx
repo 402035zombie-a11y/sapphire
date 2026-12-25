@@ -9,7 +9,6 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Platform, ScrollView } from 'react-native';
 import * as Speech from 'expo-speech';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import BackFab from '../components/BackFab';
 import IconButton from '../components/ui/IconButton';
 import Screen from '../components/Screen';
 import TextField from '../components/ui/TextField';
@@ -90,7 +89,7 @@ export default function TrainingScreen() {
     startScroll: {
       flexGrow: 1,
       padding: a.pad,
-      paddingTop: a.insetTop * 2 + a.tabBarH + 24 + Math.round(a.fab()) + a.gap,
+      paddingTop: a.insetTop * 2 + a.tabBarH + 24 + a.gap,
       gap: a.gap,
       width: '100%',
       maxWidth: a.isTablet ? 720 : 560,
@@ -579,7 +578,6 @@ export default function TrainingScreen() {
         contentContainerStyle={[styles.startScroll, { paddingHorizontal: neuShadowPad(a.radius + 4), paddingBottom: a.tabBarH + a.pad }]}
         showsVerticalScrollIndicator={false}
       >
-        <BackFab onPress={() => navigation.goBack()} />
         {/* SupportButton — absolute, той самий рівень що BackFab (правий верхній кут) */}
         <View style={{ position: 'absolute', top: Math.max(28, a.pad * 2.5), right: Math.max(28, a.pad * 2.5), zIndex: 50 }}>
           <SupportButton size={a.fab()} iconSize={Math.round(a.fab() * 0.5)} />
@@ -713,11 +711,9 @@ export default function TrainingScreen() {
     );
   }
 
-  const backFabH = Math.round(a.fab());
-
-  // стартовый / финишный экран: BackFab абсолютный, контент в ScrollView — отступ сверху
-  // делаем через paddingStart ScrollView (см. startScroll). В активном режиме (ниже) контент
-  // идёт сразу под абсолютный BackFab — поэтому container получает paddingTop с учётом его высоты.
+  // стартовый/финишный экран — tab root, назад не нужен (переход через tab bar),
+  // поэтому BackFab там убран; контент — отступ сверху (см. startScroll).
+  // В активном режиме (ниже) контент идёт под стрелку-сброс (751) — её paddingTop учтён.
 
   if (!current) {
     // очередь пуста (нет слов для тренировки) — показываем заглушку вместо краша
