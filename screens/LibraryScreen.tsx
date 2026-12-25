@@ -594,6 +594,8 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
           style={[styles.fab, surface(theme, 'primary', { size: fabSize })]}
           onPress={onAddPress}
           hitSlop={12}
+          accessibilityLabel="Add book"
+          accessibilityRole="button"
         >
           <Icon name="plus" size={a.dim(0.06, 26, 40)} color={theme.onPrimary} />
         </TouchableOpacity>

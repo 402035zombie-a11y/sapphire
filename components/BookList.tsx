@@ -68,6 +68,7 @@ function BookCard({ item, onOpen, onRemove, onRetry }: {
           <TouchableOpacity
             onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
             hitSlop={10}
+            accessibilityLabel="Remove book"
             style={[surface(theme, 'circleInset', { size: a.dim(0.05, 28, 36) }), { padding: 0 }]}
           >
             <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
@@ -91,6 +92,7 @@ function BookCard({ item, onOpen, onRemove, onRetry }: {
       <TouchableOpacity
         onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
         hitSlop={10}
+        accessibilityLabel="Delete book"
         style={[surface(theme, 'circleInset', { size: a.dim(0.05, 28, 36) }), { padding: 0 }]}
       >
         <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
