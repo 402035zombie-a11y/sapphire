@@ -347,6 +347,7 @@ export default function ReaderScreen({ route }: { route: any }) {
       if (chunks.length === 0) return;
       const from = b.language === 'auto' ? 'auto' : b.language;
       const nextIdx = nextChunkIndices(chunks, currentParagraphIndex, 5);
+      const chapterByIndex = new Map(chaptersRef.current.map((c) => [c.index, c] as const));
       for (const ci of nextIdx) {
         if (prefetchedChunks.current.has(ci) || prefetchInFlight.current.has(ci)) continue;
         const chunk = chunks[ci];
@@ -355,7 +356,7 @@ export default function ReaderScreen({ route }: { route: any }) {
         const st = translationsRef.current;
         const items: { id: string; text: string }[] = [];
         for (const sIdx of chunk.paragraphIndices) {
-          const p = chaptersRef.current.find((c) => c.index === sIdx);
+          const p = chapterByIndex.get(sIdx);
           if (!p) continue;
           // використовуємо вже розбиті сегменти з кеша — не ріжемо повторно (PERF).
           const segs = segmentsRef.current[p.index] ?? [p.original];
