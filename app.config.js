@@ -35,6 +35,7 @@ module.exports = {
     }],
     ["expo-document-picker", {}],
     "./plugins/withRemoveSystemAlertWindow",
+    "./plugins/withNetworkSecurityConfig",
   ],
   extra: {
     admob: { appId: ADMOB_APP_ID, bannerId: ADMOB_BANNER_ID, rewardedId: ADMOB_REWARDED_ID },
