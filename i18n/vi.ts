@@ -275,4 +275,7 @@ export const viDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Định dạng được hỗ trợ: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Dịch vụ dịch thuật',
   'Free translation services and their current limits. Limits reset automatically.': 'Dịch vụ dịch thuật miễn phí và giới hạn hiện tại. Giới hạn tự động đặt lại.',
+  "Thanks for watching an ad": "Cảm ơn bạn đã xem quảng cáo",
+  "You will not see this message for one hour.": "Bạn sẽ không thấy thông báo này trong một giờ.",
+  "OK": "OK",
 };

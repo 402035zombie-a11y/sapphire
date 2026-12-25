@@ -275,4 +275,7 @@ export const bgDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Поддържани формати: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Услуги за превод',
   'Free translation services and their current limits. Limits reset automatically.': 'Безплатни услуги за превод и текущите им лимити. Лимитите се нулират автоматично.',
+  "Thanks for watching an ad": "Благодарим за гледане на рекламата",
+  "You will not see this message for one hour.": "Това съобщение ще не видите час.",
+  "OK": "OK",
 };

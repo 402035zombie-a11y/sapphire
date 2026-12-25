@@ -275,4 +275,7 @@ export const svDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Format som stöds: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Översättningstjänster',
   'Free translation services and their current limits. Limits reset automatically.': 'Gratis översättningstjänster och deras nuvarande gränser. Gränserna återställs automatiskt.',
+  "Thanks for watching an ad": "Tack för att du tittade på en annons",
+  "You will not see this message for one hour.": "Du kommer inte att se det meddelandet i en timme.",
+  "OK": "OK",
 };

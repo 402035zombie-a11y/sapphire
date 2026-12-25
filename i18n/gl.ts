@@ -275,4 +275,7 @@ export const glDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Formatos compatibles: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Servizos de tradución',
   'Free translation services and their current limits. Limits reset automatically.': 'Servizos de tradución gratuítos e os seus límites actuais. Os límites restablécense automaticamente.',
+  "Thanks for watching an ad": "Grazas por ver un anunci",
+  "You will not see this message for one hour.": "Non verás este mensaje durante unha hora.",
+  "OK": "OK",
 };

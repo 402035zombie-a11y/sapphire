@@ -4,6 +4,7 @@
 // иначе web-сборка падает при резолве нативных spec-компонентов.
 import { Platform } from 'react-native';
 import { tStatic } from '../i18n';
+import { useAdThanksStore } from '../store/adThanksStore';
 
 // Нативная реализация живёт в monetization.native.ts (авто-выбор Metro/Expo).
 export async function initAds(): Promise<void> {
@@ -13,6 +14,7 @@ export async function initAds(): Promise<void> {
 export async function showSupportAd(): Promise<boolean> {
   if (Platform.OS !== 'web') return false;
   const ok = window.confirm(tStatic('Support the author: watch an ad ~30s?'));
+  if (ok) useAdThanksStore.getState().show();
   return ok;
 }
 

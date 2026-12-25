@@ -275,4 +275,7 @@ export const srDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Podržani formati: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Usluge prevođenja',
   'Free translation services and their current limits. Limits reset automatically.': 'Besplatne usluge prevođenja i njihova trenutna ograničenja. Ograničenja se automatski resetuju.',
+  "Thanks for watching an ad": "Хвала на гледању рекламе",
+  "You will not see this message for one hour.": "Нећете видити ову поруку следеће сата.",
+  "OK": "OK",
 };

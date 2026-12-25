@@ -275,4 +275,7 @@ export const csDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Podporované formáty: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Překladové služby',
   'Free translation services and their current limits. Limits reset automatically.': 'Bezplatné překladové služby a jejich aktuální limity. Limity se obnovují automaticky.',
+  "Thanks for watching an ad": "Děkujeme za zhlédnutí reklamy",
+  "You will not see this message for one hour.": "Tuto zprávu už nebudete vidět hodinu.",
+  "OK": "OK",
 };

@@ -275,4 +275,7 @@ export const msDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Format yang disokong: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Perkhidmatan terjemahan',
   'Free translation services and their current limits. Limits reset automatically.': 'Perkhidmatan terjemahan percuma dan had semasanya. Had ditetapkan semula secara automatik.',
+  "Thanks for watching an ad": "Terima kasih telah menonton iklan",
+  "You will not see this message for one hour.": "Anda tidak akan melihat mesej ini selama sejam.",
+  "OK": "OK",
 };

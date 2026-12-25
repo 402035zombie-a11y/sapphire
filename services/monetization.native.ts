@@ -3,6 +3,7 @@
 // Явні помилки замість мовчазного success: timeout, load error → false.
 
 import Constants from 'expo-constants';
+import { useAdThanksStore } from '../store/adThanksStore';
 
 const REWARDED_ID: string =
   (Constants.expoConfig?.extra?.admob?.rewardedId as string) || '';
@@ -91,6 +92,7 @@ export async function showSupportAd(): Promise<boolean> {
       function finish(ok: boolean) {
         if (settled) return;
         settled = true;
+        if (ok) useAdThanksStore.getState().show(); // спасибо-окно (не чаще раза в час)
         if (timer) { clearTimeout(timer); timer = null; }
         unsubLoaded();
         unsubEarned();

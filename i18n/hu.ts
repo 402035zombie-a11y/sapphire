@@ -275,4 +275,7 @@ export const huDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Támogatott formátumok: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Fordítási szolgáltatások',
   'Free translation services and their current limits. Limits reset automatically.': 'Ingyenes fordítási szolgáltatások és aktuális korlátaik. A korlátok automatikusan visszaállnak.',
+  "Thanks for watching an ad": "Köszönjük a reklám megnézését",
+  "You will not see this message for one hour.": "Ezt az üzenetet egy órán át nem fogja látni.",
+  "OK": "OK",
 };

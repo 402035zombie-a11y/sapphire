@@ -275,4 +275,7 @@ export const etDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Toetatud vormingud: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Tõlketeenused',
   'Free translation services and their current limits. Limits reset automatically.': 'Tasuta tõlketeenused ja nende praegused limiidid. Limiidid lähtestuvad automaatselt.',
+  "Thanks for watching an ad": "Täname reklaami vaatamise eest",
+  "You will not see this message for one hour.": "Seda teed ei näe kunst ikka tund.",
+  "OK": "OK",
 };

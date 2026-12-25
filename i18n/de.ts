@@ -285,4 +285,7 @@ export const deDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Unterstützte Formate: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Übersetzungsdienste',
   'Free translation services and their current limits. Limits reset automatically.': 'Kostenlose Übersetzungsdienste und ihre aktuellen Limits. Limits werden automatisch zurückgesetzt.',
+  "Thanks for watching an ad": "Danke für das Ansehen einer Anzeige",
+  "You will not see this message for one hour.": "Diese Meldung siehst du für eine Stunde nicht wieder.",
+  "OK": "OK",
 };

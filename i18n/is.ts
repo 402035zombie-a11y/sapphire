@@ -275,4 +275,7 @@ export const isDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Studd skráarsnið: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Þýðingarþjónustur',
   'Free translation services and their current limits. Limits reset automatically.': 'Ókeypis þýðingarþjónustur og núverandi takmarkanir þeirra. Takmarkanir endurstillast sjálfkrafa.',
+  "Thanks for watching an ad": "Takk fyrir að horfa á fjármagni",
+  "You will not see this message for one hour.": "Þú munt ekki sjá þessa tilkynningu í eina tíu.",
+  "OK": "OK",
 };

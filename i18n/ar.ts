@@ -275,4 +275,7 @@ export const arDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'التنسيقات المدعومة: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'خدمات الترجمة',
   'Free translation services and their current limits. Limits reset automatically.': 'خدمات الترجمة المجانية وحدودها الحالية. تُعاد الحدود تلقائيًا.',
+  "Thanks for watching an ad": "شكراً على مشاهدة الإعلان",
+  "You will not see this message for one hour.": "لن ترى هذه الرسالة لمدة ساعة.",
+  "OK": "موافق",
 };

@@ -275,4 +275,7 @@ export const idDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Format yang didukung: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Layanan terjemahan',
   'Free translation services and their current limits. Limits reset automatically.': 'Layanan terjemahan gratis dan batasannya saat ini. Batasan direset secara otomatis.',
+  "Thanks for watching an ad": "Terima kasih telah menonton iklan",
+  "You will not see this message for one hour.": "Anda tidak akan melihat pesan ini selama satu jam.",
+  "OK": "OK",
 };

@@ -276,4 +276,7 @@ export const daDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Understøttede formater: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Oversættelsestjenester',
   'Free translation services and their current limits. Limits reset automatically.': 'Gratis oversættelsestjenester og deres aktuelle grænser. Grænser nulstilles automatisk.',
+  "Thanks for watching an ad": "Tak for at se en reklame",
+  "You will not see this message for one hour.": "Du vil ikke se denne besked i en time.",
+  "OK": "OK",
 };

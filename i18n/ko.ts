@@ -279,4 +279,7 @@ export const koDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': '지원 형식: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': '번역 서비스',
   'Free translation services and their current limits. Limits reset automatically.': '무료 번역 서비스와 현재 한도. 한도는 자동으로 초기화됩니다.',
+  "Thanks for watching an ad": "광고 시청해 주셔서 감사합니다",
+  "You will not see this message for one hour.": "이 메시지는 한 시간 동안 보이지 않습니다.",
+  "OK": "확인",
 };

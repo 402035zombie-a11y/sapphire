@@ -275,4 +275,7 @@ export const cyDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Fformatau â chymorth: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Gwasanaethau cyfieithu',
   'Free translation services and their current limits. Limits reset automatically.': 'Gwasanaethau cyfieithu am ddim a\'u terfynau cyfredol. Mae terfynau\'n ailosod yn awtomatig.',
+  "Thanks for watching an ad": "Diolch am gwylio annog",
+  "You will not see this message for one hour.": "Ni fyddwch chi'n gweld y neges yma am un awr.",
+  "OK": "OK",
 };

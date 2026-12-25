@@ -275,4 +275,7 @@ export const hiDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'समर्थित प्रारूप: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'अनुवाद सेवाएँ',
   'Free translation services and their current limits. Limits reset automatically.': 'मुफ़्त अनुवाद सेवाएँ और उनकी वर्तमान सीमाएँ। सीमाएँ स्वचालित रूप से रीसेट होती हैं।',
+  "Thanks for watching an ad": "विज्ञापन देखने के लिए धन्यवाद",
+  "You will not see this message for one hour.": "आप एक घंटे तक यह संदेश नहीं देखेंगे।",
+  "OK": "ठीक है",
 };

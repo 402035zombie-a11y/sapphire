@@ -275,4 +275,7 @@ export const heDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'פורמטים נתמכים: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'שירותי תרגום',
   'Free translation services and their current limits. Limits reset automatically.': 'שירותי תרגום חינמיים והמגבלות הנוכחיות שלהם. המגבלות מתאפסות אוטומטית.',
+  "Thanks for watching an ad": "תודה שראיתם פרסום",
+  "You will not see this message for one hour.": "לא תראו את ההודעה הזאת במשך שעה.",
+  "OK": "סביר",
 };

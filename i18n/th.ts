@@ -279,4 +279,7 @@ export const thDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'รูปแบบที่รองรับ: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'บริการแปลภาษา',
   'Free translation services and their current limits. Limits reset automatically.': 'บริการแปลภาษาฟรีและขีดจำกัดปัจจุบัน ขีดจำกัดจะรีเซ็ตโดยอัตโนมัติ',
+  "Thanks for watching an ad": "ขอบคุณที่ดูโฆษณา",
+  "You will not see this message for one hour.": "คุณจะไม่เห็นข้อความนี้เป็นเวลาหนึ่งชั่วโมง",
+  "OK": "OK",
 };

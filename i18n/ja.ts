@@ -279,4 +279,7 @@ export const jaDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': '対応形式: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': '翻訳サービス',
   'Free translation services and their current limits. Limits reset automatically.': '無料の翻訳サービスと現在の制限。制限は自動的にリセットされます。',
+  "Thanks for watching an ad": "広告をご視聴いただきありがとうございます",
+  "You will not see this message for one hour.": "このメッセージは1時間表示されません。",
+  "OK": "OK",
 };

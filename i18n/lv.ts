@@ -275,4 +275,7 @@ export const lvDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Atbalstītie formāti: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Tulkošanas pakalpojumi',
   'Free translation services and their current limits. Limits reset automatically.': 'Bezmaksas tulkošanas pakalpojumi un to pašreizējie ierobežojumi. Ierobežojumi tiek automātiski atiestatīti.',
+  "Thanks for watching an ad": "Paldies par reklmas skatīšanu",
+  "You will not see this message for one hour.": "Šo ziņu vēlēsies redzēt vienu stundu.",
+  "OK": "OK",
 };

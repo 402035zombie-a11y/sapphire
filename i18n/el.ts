@@ -275,4 +275,7 @@ export const elDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Υποστηριζόμενες μορφές: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Υπηρεσίες μετάφρασης',
   'Free translation services and their current limits. Limits reset automatically.': 'Δωρεάν υπηρεσίες μετάφρασης και τα τρέχοντα όριά τους. Τα όρια επαναφέρονται αυτόματα.',
+  "Thanks for watching an ad": "Σας ευχαριστούμε για την προβολή ενός διαφημίματος",
+  "You will not see this message for one hour.": "Αυτό το μήνυμα θα το δείτε ξανά σε μία ώρα.",
+  "OK": "OK",
 };

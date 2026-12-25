@@ -279,4 +279,7 @@ export const trDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Desteklenen biçimler: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Çeviri hizmetleri',
   'Free translation services and their current limits. Limits reset automatically.': 'Ücretsiz çeviri hizmetleri ve güncel limitleri. Limitler otomatik olarak sıfırlanır.',
+  "Thanks for watching an ad": "Reklam izlediğiniz için teşekkürler",
+  "You will not see this message for one hour.": "Bu mesaj bir süre boyunca görmeyeceksin.",
+  "OK": "OK",
 };

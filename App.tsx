@@ -7,6 +7,7 @@ import { ThemeProvider, useTheme } from './theme/ThemeContext';
 import AppNavigator from './navigation/AppNavigator';
 import { screenBg } from './theme/neu';
 import { initAds } from './services/monetization';
+import AdThanksPopup from './components/AdThanksPopup';
 
 // Инициализируем рекламный SDK при старте (натив только; на web — no-op).
 initAds();
@@ -53,6 +54,7 @@ function Root() {
   return (
     <View style={{ flex: 1, ...screenBg(theme) }}>
       <AppNavigator />
+      <AdThanksPopup />
     </View>
   );
 }

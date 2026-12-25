@@ -275,4 +275,7 @@ export const nlDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Ondersteunde formaten: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Vertaaldiensten',
   'Free translation services and their current limits. Limits reset automatically.': 'Gratis vertaaldiensten en hun huidige limieten. Limieten worden automatisch gereset.',
+  "Thanks for watching an ad": "Bedankt voor het bekijken van een advertentie",
+  "You will not see this message for one hour.": "Dit bericht zie je een uur niet meer.",
+  "OK": "OK",
 };

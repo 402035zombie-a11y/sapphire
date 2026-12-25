@@ -275,4 +275,7 @@ export const ltDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Palaikomi formatai: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Vertimo paslaugos',
   'Free translation services and their current limits. Limits reset automatically.': 'Nemokamos vertimo paslaugos ir jų dabartiniai limitai. Limitai atstatomi automatiškai.',
+  "Thanks for watching an ad": "Ačiū pažiūrėjus reklamai",
+  "You will not see this message for one hour.": "Šis pranešimas nebeiks matytis vieną valandą.",
+  "OK": "OK",
 };

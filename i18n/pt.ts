@@ -279,4 +279,7 @@ export const ptDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Formatos suportados: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Serviços de tradução',
   'Free translation services and their current limits. Limits reset automatically.': 'Serviços de tradução gratuitos e seus limites atuais. Os limites são redefinidos automaticamente.',
+  "Thanks for watching an ad": "Obrigado por ver um anúncio",
+  "You will not see this message for one hour.": "Você não verá esta mensagem por uma hora.",
+  "OK": "OK",
 };

@@ -275,4 +275,7 @@ export const roDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Formate acceptate: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Servicii de traducere',
   'Free translation services and their current limits. Limits reset automatically.': 'Servicii de traducere gratuite și limitele lor actuale. Limitele se resetează automat.',
+  "Thanks for watching an ad": "Mulțumim că ai vizut o reclamă",
+  "You will not see this message for one hour.": "Nu vei mai vedea acest mesaj o oră.",
+  "OK": "OK",
 };

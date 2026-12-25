@@ -276,4 +276,7 @@ export const frDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Formats pris en charge : EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Services de traduction',
   'Free translation services and their current limits. Limits reset automatically.': 'Services de traduction gratuits et leurs limites actuelles. Les limites se réinitialisent automatiquement.',
+  "Thanks for watching an ad": "Merci d'avoir regardé une annonce",
+  "You will not see this message for one hour.": "Vous ne reverrez ce message pendant une heure.",
+  "OK": "OK",
 };

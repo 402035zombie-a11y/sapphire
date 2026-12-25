@@ -275,4 +275,7 @@ export const fiDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Tuetut muodot: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Käännöspalvelut',
   'Free translation services and their current limits. Limits reset automatically.': 'Ilmaiset käännöspalvelut ja niiden nykyiset rajat. Rajat nollautuvat automaattisesti.',
+  "Thanks for watching an ad": "Kiitos reklaman katselusta",
+  "You will not see this message for one hour.": "Tätä viestiä et näe enää tunnin.",
+  "OK": "OK",
 };

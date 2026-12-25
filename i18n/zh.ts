@@ -279,4 +279,7 @@ export const zhDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': '支持的格式: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': '翻译服务',
   'Free translation services and their current limits. Limits reset automatically.': '免费翻译服务及其当前限制。限制会自动重置。',
+  "Thanks for watching an ad": "感谢观看广告",
+  "You will not see this message for one hour.": "您将在一小时内不会看到这条消息。",
+  "OK": "OK",
 };

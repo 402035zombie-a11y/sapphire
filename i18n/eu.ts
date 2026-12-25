@@ -275,4 +275,7 @@ export const euDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Onartutako formatuak: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Itzulpen-zerbitzuak',
   'Free translation services and their current limits. Limits reset automatically.': 'Doako itzulpen-zerbitzuak eta haien egungo mugak. Mugak automatikoki berrezartzen dira.',
+  "Thanks for watching an ad": "Eskerrik asko ikusi bat iragudi",
+  "You will not see this message for one hour.": "Ez du mezu hau ikusiko ordubete zuretan.",
+  "OK": "OK",
 };

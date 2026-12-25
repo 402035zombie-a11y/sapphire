@@ -275,4 +275,7 @@ export const hrDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Podržani formati: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Usluge prevođenja',
   'Free translation services and their current limits. Limits reset automatically.': 'Besplatne usluge prevođenja i njihova trenutna ograničenja. Ograničenja se automatski resetiraju.',
+  "Thanks for watching an ad": "Hvala za gledanje reklame",
+  "You will not see this message for one hour.": "Ovaj poruku nećete vidjeti sljedeći sat.",
+  "OK": "OK",
 };

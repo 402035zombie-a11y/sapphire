@@ -275,4 +275,7 @@ export const afDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Ondersteunde formate: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Vertaaldienste',
   'Free translation services and their current limits. Limits reset automatically.': 'Gratis vertaaldienste en hul huidige limiete. Limiete word outomaties teruggestel.',
+  "Thanks for watching an ad": "Thanks for watching an advert",
+  "You will not see this message for one hour.": "You will not see this message for one hour.",
+  "OK": "OK",
 };

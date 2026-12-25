@@ -275,4 +275,7 @@ export const noDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Støttede formater: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Oversettelsestjenester',
   'Free translation services and their current limits. Limits reset automatically.': 'Gratis oversettelsestjenester og gjeldende grenser. Grensene tilbakestilles automatisk.',
+  "Thanks for watching an ad": "Takk for at se en annonse",
+  "You will not see this message for one hour.": "Du vil ikke se denne meldingen i en time.",
+  "OK": "OK",
 };

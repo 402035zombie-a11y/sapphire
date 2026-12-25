@@ -275,4 +275,7 @@ export const swDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Miundo inayosaidiwa: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Huduma za tafsiri',
   'Free translation services and their current limits. Limits reset automatically.': 'Huduma za tafsiri bila malipo na vikomo vyake vya sasa. Vikomo huwekwa upya kiotomatiki.',
+  "Thanks for watching an ad": "Asante kwa kuona ikoni",
+  "You will not see this message for one hour.": "Haitaona ujumbe huu kwa saa moja.",
+  "OK": "OK",
 };

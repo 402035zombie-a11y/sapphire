@@ -275,4 +275,7 @@ export const plDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Obsługiwane formaty: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Usługi tłumaczenia',
   'Free translation services and their current limits. Limits reset automatically.': 'Darmowe usługi tłumaczenia i ich aktualne limity. Limity resetują się automatycznie.',
+  "Thanks for watching an ad": "Dziękujemy za obejrzenie reklamy",
+  "You will not see this message for one hour.": "Ten komunikat nie będzie widoczny przez godzinę.",
+  "OK": "OK",
 };

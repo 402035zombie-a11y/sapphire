@@ -275,4 +275,7 @@ export const caDict: Record<string, string> = {
   'Supported formats: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML, MOBI, ZIP': 'Formats compatibles: EPUB, FB2, TXT, DOCX, ODT, RTF, HTML',
   'Translation services': 'Serveis de traducció',
   'Free translation services and their current limits. Limits reset automatically.': 'Serveis de traducció gratuïts i els seus límits actuals. Els límits es restableixen automàticament.',
+  "Thanks for watching an ad": "Gràcies per veure un anunci",
+  "You will not see this message for one hour.": "No veuràs aquest missatge durant una hora.",
+  "OK": "D'acord",
 };
