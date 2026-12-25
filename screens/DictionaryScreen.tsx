@@ -467,19 +467,19 @@ const importAnkiApkg = async () => {
   const isz = a.dim(0.028, 16, 24);
   const toolbar = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-      <TouchableOpacity onPress={() => setSearchOpen(true)} hitSlop={6} style={tb}>
+      <TouchableOpacity onPress={() => setSearchOpen(true)} hitSlop={6} style={tb} accessibilityLabel="Search" accessibilityRole="button">
         <Icon name="search" size={isz} color={theme.primaryText} />
       </TouchableOpacity>
-      <TouchableOpacity onPress={exportAll} hitSlop={6} style={tb}>
+      <TouchableOpacity onPress={exportAll} hitSlop={6} style={tb} accessibilityLabel="Export" accessibilityRole="button">
         <Icon name="copy" size={isz} color={theme.primaryText} />
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => setImportOpen(true)} hitSlop={6} style={tb}>
+      <TouchableOpacity onPress={() => setImportOpen(true)} hitSlop={6} style={tb} accessibilityLabel="Import" accessibilityRole="button">
         <Icon name="scan" size={isz} color={theme.primaryText} />
       </TouchableOpacity>
-      <TouchableOpacity onPress={exportAnki} hitSlop={6} style={tb}>
+      <TouchableOpacity onPress={exportAnki} hitSlop={6} style={tb} accessibilityLabel="Export Anki" accessibilityRole="button">
         <Icon name="anki" size={isz} color={theme.primaryText} />
       </TouchableOpacity>
-      <TouchableOpacity onPress={handleDeleteAll} hitSlop={6} style={tb}>
+      <TouchableOpacity onPress={handleDeleteAll} hitSlop={6} style={tb} accessibilityLabel="Delete all" accessibilityRole="button">
         <Icon name="close" size={isz} color={theme.danger} />
       </TouchableOpacity>
       <SupportButton size={tbSize} iconSize={isz} />

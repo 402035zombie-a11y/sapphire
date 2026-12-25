@@ -337,19 +337,19 @@ export default function SpeedReadingScreen() {
 
       <View style={[styles.playerRow, { marginTop: a.small ? 8 : 16 }]}>
         <View style={styles.controls}>
-          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={() => setResetPrompt(true)}>
+          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={() => setResetPrompt(true)} accessibilityLabel="Reset" accessibilityRole="button">
             <Icon name="close" size={a.dim(0.032, 18, 26)} color={theme.primaryText} />
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goPrevSentence}>
+          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goPrevSentence} accessibilityLabel="Previous sentence" accessibilityRole="button">
             <Icon name="chevron-back" size={a.dim(0.032, 18, 26)} color={theme.primaryText} />
           </TouchableOpacity>
           <TouchableOpacity style={[styles.playBtn, surface(theme, 'primary', { size: ctrlSize + 12 })]} onPress={() => {
             if (!playing && pos >= words.length - 1) setPos(0);
             setPlaying((p) => !p);
-          }}>
+          }} accessibilityLabel={playing ? 'Pause' : 'Play'} accessibilityRole="button">
             <Icon name={playing ? 'pause' : 'play'} size={a.dim(0.042, 22, 34)} color={theme.onPrimary} />
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goNextSentence}>
+          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goNextSentence} accessibilityLabel="Next sentence" accessibilityRole="button">
             <Icon name="chevron-forward" size={a.dim(0.032, 18, 26)} color={theme.primaryText} />
           </TouchableOpacity>
         </View>

@@ -17,6 +17,7 @@ export default function IconButton({
   color,
   hitSlop = 8,
   style,
+  accessibilityLabel,
 }: {
   icon: IconName;
   onPress: () => void;
@@ -25,6 +26,7 @@ export default function IconButton({
   color?: string;
   hitSlop?: number;
   style?: ViewStyle;
+  accessibilityLabel?: string;
 }) {
   const theme = useTheme();
   const a = useAdaptive();
@@ -37,6 +39,8 @@ export default function IconButton({
     <TouchableOpacity
       onPress={onPress}
       hitSlop={hitSlop}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole="button"
       // activeOpacity=1: при нажатии не гасим вью — тень остаётся.
       activeOpacity={1}
       onPressIn={() => setPressed(true)}

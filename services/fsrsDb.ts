@@ -3,7 +3,6 @@
  * Замість Record у AsyncStorage: точковий UPSERT при кожній відповіді,
  * O(1) читання стану слова, батч-завантаження для тренування/словника.
  */
-import * as SQLite from 'expo-sqlite';
 import { getBooksDb } from './db';
 import type { FsrsState } from './fsrs';
 
