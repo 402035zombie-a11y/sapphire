@@ -1,6 +1,6 @@
 // screens/LibraryScreen.tsx
 import React, { useState, useLayoutEffect, useMemo, useRef } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Icon from '../components/Icon';
 import ModalSheet from '../components/ModalSheet';
@@ -100,7 +100,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   const [modeBookId, setModeBookId] = useState<string | null>(null);
   const [speedVariantBookId, setSpeedVariantBookId] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const flatListRef = useRef<ScrollView>(null);
+
   const defaultTarget = useSettingsStore((s) => s.targetLang);
   const [pressedId, setPressedId] = useState<string | null>(null);
 

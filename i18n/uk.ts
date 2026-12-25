@@ -292,7 +292,7 @@ export const ukDict: Record<string, string> = {
   "You will not see this message for one hour.": "Ви не побачите це повідомлення протягом години.",
   "OK": "OK",
   '6 hours without ads': '6 годин без реклами',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Сесію завершено!',
   'Parsing...': 'Парсую...',
   'Saving...': 'Зберігаю...',
   'In dictionary': 'У словнику',
@@ -302,4 +302,9 @@ export const ukDict: Record<string, string> = {
   'Limit reached': 'Досягнуто ліміт',
   'switched to': 'переключено на',
   'limit reset — available again': 'ліміт скинуто — знову доступно',
+  'Delete book?': 'Видалити книгу?',
+  'Delete word?': 'Видалити слово?',
+  'Newest': 'Новіші',
+  'Remove this book and its progress?': 'Видалити цю книгу та її прогрес?',
+  'Remove this word from the dictionary?': 'Прибрати це слово зі словника?',
 };
