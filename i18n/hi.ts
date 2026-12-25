@@ -235,7 +235,7 @@ export const hiDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': '.apkg फ़ाइल चुनें (Anki डेक)।',
   'No cards found in this deck.': 'इस डेक में कोई कार्ड नहीं मिला।',
   'Imported {n} cards from “{deck}”.': '“{deck}” से {n} कार्ड आयात किए गए।',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} कार्ड Anki डेक में निर्यात किए गए।',
   'Dictionary menu': 'शब्दकोश मेनू',
   'Search words': 'शब्द खोजें',
   'Export dictionary (JSON)': 'शब्दकोश निर्यात करें (JSON)',
@@ -279,7 +279,7 @@ export const hiDict: Record<string, string> = {
   "You will not see this message for one hour.": "आप एक घंटे तक यह संदेश नहीं देखेंगे।",
   "OK": "ठीक है",
   '6 hours without ads': '6 घंटे बिना विज्ञापन',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'सत्र पूरा हो गया!',
   'Parsing...': 'पार्स हो रहा है...',
   'Saving...': 'सहेजा जा रहा है...',
   'In dictionary': 'शब्दकोश में',
@@ -293,4 +293,13 @@ export const hiDict: Record<string, string> = {
   'Limit reached': 'सीमा पहुँच गई',
   'switched to': 'स्विच किया',
   'limit reset — available again': 'सीमा रीसेट — फिर उपलब्ध',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'इस FB2 फ़ाइल से पाठ निकाला नहीं जा सका।',
+  'Skip': 'छोड़ दें',
+  'Delete book?': 'किताब हटा दें?',
+  'Delete word?': 'शब्द हटा दें?',
+  'Newest': 'सबसे नया',
+  'Remove this book and its progress?': 'इस किताब और उसकी प्रगति हटा दें?',
+  'Remove this word from the dictionary?': 'इस शब्द को शब्दकोश से हटा दें?',
 };

@@ -270,7 +270,7 @@ export const ukDict: Record<string, string> = {
   // FontSettingsSheet (Paragraph spacing — новий ключ, інші вже існують вище)
   'Paragraph spacing': 'Інтервал між абзацами',
   'Blackout': 'Блекаут',
-  'System': 'System',
+  'System': 'Система',
   'Left': 'За лівим краєм',
   'Justified': 'По ширині',
   'Serif': 'Serif',
@@ -307,4 +307,7 @@ export const ukDict: Record<string, string> = {
   'Newest': 'Новіші',
   'Remove this book and its progress?': 'Видалити цю книгу та її прогрес?',
   'Remove this word from the dictionary?': 'Прибрати це слово зі словника?',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Не вдалося видобути текст із цього FB2.',
 };

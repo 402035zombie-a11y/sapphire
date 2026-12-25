@@ -281,9 +281,9 @@ export const trDict: Record<string, string> = {
   'Free translation services and their current limits. Limits reset automatically.': 'Ücretsiz çeviri hizmetleri ve güncel limitleri. Limitler otomatik olarak sıfırlanır.',
   "Thanks for watching an ad": "Reklam izlediğiniz için teşekkürler",
   "You will not see this message for one hour.": "Bu mesaj bir süre boyunca görmeyeceksin.",
-  "OK": "OK",
+  "OK": 'Tamam',
   '6 hours without ads': '6 reklamsız saat',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Oturum tamamlandı!',
   'Parsing...': 'İşleniyor...',
   'Saving...': 'Kaydediliyor...',
   'In dictionary': 'Sözlükte',
@@ -297,4 +297,13 @@ export const trDict: Record<string, string> = {
   'Limit reached': 'Sınır aşıldı',
   'switched to': '\'de geçildi',
   'limit reset — available again': 'sınır sıfırlandı — yeniden kullanılabilir',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Bu FB2 dosyasından metin çıkarılamadı.',
+  'Skip': 'Atla',
+  'Delete book?': 'Kitabı silinsin mi?',
+  'Delete word?': 'Kelime silinsin mi?',
+  'Newest': 'En yeni',
+  'Remove this book and its progress?': 'Bu kitabı ve ilerlemesini kaldırır mısın?',
+  'Remove this word from the dictionary?': 'Bu kelimeyi sözlükten kaldırır mısın?',
 };

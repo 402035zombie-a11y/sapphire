@@ -235,7 +235,7 @@ export const idDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Silakan pilih file .apkg (dek Anki).',
   'No cards found in this deck.': 'Tidak ada kartu di dek ini.',
   'Imported {n} cards from “{deck}”.': 'Mengimpor {n} kartu dari “{deck}”.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} kartu dieksporasi ke dek Anki.',
   'Dictionary menu': 'Menu kamus',
   'Search words': 'Cari kata',
   'Export dictionary (JSON)': 'Ekspor kamus (JSON)',
@@ -279,7 +279,7 @@ export const idDict: Record<string, string> = {
   "You will not see this message for one hour.": "Anda tidak akan melihat pesan ini selama satu jam.",
   "OK": "OK",
   '6 hours without ads': '6 jam tanpa iklan',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Sesiunya selesai!',
   'Parsing...': 'Menganalisis...',
   'Saving...': 'Menyimpan...',
   'In dictionary': 'Dalam kamus',
@@ -293,4 +293,13 @@ export const idDict: Record<string, string> = {
   'Limit reached': 'Batas tercapai',
   'switched to': 'beralih ke',
   'limit reset — available again': 'batas direset — tersedia lagi',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Tidak dapat mengekstrak teks dari file FB2 ini.',
+  'Skip': 'Lewati',
+  'Delete book?': 'Hapkan buku?',
+  'Delete word?': 'Hapkan kata?',
+  'Newest': 'Terbaru',
+  'Remove this book and its progress?': 'Hapkan buku ini dan kemajuannya?',
+  'Remove this word from the dictionary?': 'Buang kata ini dari kamus?',
 };

@@ -235,7 +235,7 @@ export const lvDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Lūdzu atlasiet .apkg failu (Anki kava).',
   'No cards found in this deck.': 'Šajā kavā netika atrastas kartītes.',
   'Imported {n} cards from “{deck}”.': 'Importētas {n} kartītes no “{deck}”.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} karts eksportēti uz Anki kužli.',
   'Dictionary menu': 'Vārdnīcas izvēlne',
   'Search words': 'Meklēt vārdus',
   'Export dictionary (JSON)': 'Eksportēt vārdnīcu (JSON)',
@@ -279,7 +279,7 @@ export const lvDict: Record<string, string> = {
   "You will not see this message for one hour.": "Šo ziņu vēlēsies redzēt vienu stundu.",
   "OK": "OK",
   '6 hours without ads': '6 stundas bez reklām',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Sesija pabeigta!',
   'Parsing...': 'Notiek analīze...',
   'Saving...': 'Notiek saglabāšana...',
   'In dictionary': 'Vārdnīcā',
@@ -293,4 +293,13 @@ export const lvDict: Record<string, string> = {
   'Limit reached': 'Robeza sasniegta',
   'switched to': 'mainīta uz',
   'limit reset — available again': 'robeza atkārtota — pieejama vēlreiz',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Nevarēja izvilkt tekstu no šī FB2 faila.',
+  'Skip': 'Pārlieku',
+  'Delete book?': 'Dzēst grāmatu?',
+  'Delete word?': 'Dzēst vārdu?',
+  'Newest': 'Jaunākie',
+  'Remove this book and its progress?': 'Noņemt šo grāmatu un tās progresu?',
+  'Remove this word from the dictionary?': 'Noņemt šo vārdu no vārdnīcas?',
 };

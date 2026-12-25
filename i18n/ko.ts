@@ -239,7 +239,7 @@ export const koDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': '.apkg 파일(Anki 덱)을 선택하세요.',
   'No cards found in this deck.': '이 덱에서 카드를 찾을 수 없습니다.',
   'Imported {n} cards from “{deck}”.': '“{deck}”에서 {n}개의 카드를 가져왔습니다.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} 장의 카드를 Anki 덱으로 내보냈습니다.',
   'Dictionary menu': '사전 메뉴',
   'Search words': '단어 검색',
   'Export dictionary (JSON)': '사전 내보내기 (JSON)',
@@ -283,7 +283,7 @@ export const koDict: Record<string, string> = {
   "You will not see this message for one hour.": "이 메시지는 한 시간 동안 보이지 않습니다.",
   "OK": "확인",
   '6 hours without ads': '6시간 광고 없음',
-  'Session complete!': 'Session complete!',
+  'Session complete!': '세션 완료!',
   'Parsing...': '파싱 중...',
   'Saving...': '저장 중...',
   'In dictionary': '사전에 있음',
@@ -297,4 +297,13 @@ export const koDict: Record<string, string> = {
   'Limit reached': '한도 도달',
   'switched to': '전환',
   'limit reset — available again': '한도 재설정 — 다시 사용 가능',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': '이 FB2 파일에서 텍스트를 추출할 수 없습니다.',
+  'Skip': '건너뛰기',
+  'Delete book?': '책을 삭제할까요?',
+  'Delete word?': '단어를 삭제할까요?',
+  'Newest': '최신순',
+  'Remove this book and its progress?': '이 책과 진행 상황을 삭제할까요?',
+  'Remove this word from the dictionary?': '이 단어를 사전에서 삭제할까요?',
 };

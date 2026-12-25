@@ -235,7 +235,7 @@ export const arDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'الرجاء اختيار ملف .apkg (مجموعة Anki).',
   'No cards found in this deck.': 'لم يتم العثور على بطاقات في هذه المجموعة.',
   'Imported {n} cards from “{deck}”.': 'تم استيراد {n} بطاقة من «{deck}».',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': 'تم تصدير {n} بطاقة إلى مجموعة Anki.',
   'Dictionary menu': 'قائمة القاموس',
   'Search words': 'البحث عن كلمات',
   'Export dictionary (JSON)': 'تصدير القاموس (JSON)',
@@ -279,7 +279,7 @@ export const arDict: Record<string, string> = {
   "You will not see this message for one hour.": "لن ترى هذه الرسالة لمدة ساعة.",
   "OK": "موافق",
   '6 hours without ads': '6 ساعات دون إعلانات',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'اكتمل الجلسة!',
   'Parsing...': 'جارٍ التحليل...',
   'Saving...': 'جارٍ الحفظ...',
   'In dictionary': 'في القاموس',
@@ -293,4 +293,13 @@ export const arDict: Record<string, string> = {
   'Limit reached': 'تم الوصول إلى الحد',
   'switched to': 'تم التحويل إلى',
   'limit reset — available again': 'تم إعادة تعيين الحد — متاح مرة أخرى',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'تعذر استخراج النص من ملف FB2 هذا.',
+  'Skip': 'تخطي',
+  'Delete book?': 'هل تريد حذف الكتاب؟',
+  'Delete word?': 'هل تريد حذف الكلمة؟',
+  'Newest': 'الأحدث',
+  'Remove this book and its progress?': 'إزالة هذا الكتاب وتقدمه؟',
+  'Remove this word from the dictionary?': 'إزالة هذه الكلمة من القاموس؟',
 };

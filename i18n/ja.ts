@@ -239,7 +239,7 @@ export const jaDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': '.apkg ファイル（Anki デッキ）を選択してください。',
   'No cards found in this deck.': 'このデッキにカードが見つかりません。',
   'Imported {n} cards from “{deck}”.': '「{deck}」から {n} 枚のカードをインポートしました。',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} 枚のカードを Anki デッキにエクスポートしました。',
   'Dictionary menu': '辞書メニュー',
   'Search words': '単語を検索',
   'Export dictionary (JSON)': '辞書をエクスポート (JSON)',
@@ -283,7 +283,7 @@ export const jaDict: Record<string, string> = {
   "You will not see this message for one hour.": "このメッセージは1時間表示されません。",
   "OK": "OK",
   '6 hours without ads': '6時間広告なし',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'セッション完了!',
   'Parsing...': '解析中...',
   'Saving...': '保存中...',
   'In dictionary': '辞書にあり',
@@ -297,4 +297,13 @@ export const jaDict: Record<string, string> = {
   'Limit reached': '上限に到達',
   'switched to': '切り替え',
   'limit reset — available again': 'リセット — 再び利用可能',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'このFB2ファイルからテキストを抽出できませんでした。',
+  'Skip': 'スキップ',
+  'Delete book?': '本を削除しますか？',
+  'Delete word?': '単語を削除しますか？',
+  'Newest': '新しい順',
+  'Remove this book and its progress?': 'この本と進捗を削除しますか？',
+  'Remove this word from the dictionary?': 'この単語を辞書から削除しますか？',
 };

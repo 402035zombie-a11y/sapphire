@@ -9,7 +9,7 @@ export const plDict: Record<string, string> = {
   'Translation language': 'Język tłumaczenia',
   'Choose language': 'Wybierz język',
   'Search language…': 'Szukaj języka…',
-  'Auto': 'Auto',
+  'Auto': 'Automatyczne',
   'As in system': 'Jak w systemie',
   'Use system language': 'Użyj języka systemu',
   'Library is empty. Upload your first book.': 'Biblioteka jest pusta. Prześlij swoją pierwszą książkę.',
@@ -279,7 +279,7 @@ export const plDict: Record<string, string> = {
   "You will not see this message for one hour.": "Ten komunikat nie będzie widoczny przez godzinę.",
   "OK": "OK",
   '6 hours without ads': '6 godzin bez reklam',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Sesja zakończona!',
   'Parsing...': 'Analizowanie...',
   'Saving...': 'Zapisywanie...',
   'In dictionary': 'W słowniku',
@@ -293,4 +293,13 @@ export const plDict: Record<string, string> = {
   'Limit reached': 'Limit osiągnięty',
   'switched to': 'przełączono na',
   'limit reset — available again': 'limit zresetowany — dostępny ponownie',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Nie można wyodrębnić tekstu z tego pliku FB2.',
+  'Skip': 'Pomiń',
+  'Delete book?': 'Usunąć książkę?',
+  'Delete word?': 'Usunąć słowo?',
+  'Newest': 'Najnowsze',
+  'Remove this book and its progress?': 'Usunąć tę książkę i jej postęp?',
+  'Remove this word from the dictionary?': 'Usunąć to słowo ze słownika?',
 };

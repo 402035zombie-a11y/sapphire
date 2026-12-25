@@ -281,9 +281,9 @@ export const zhDict: Record<string, string> = {
   'Free translation services and their current limits. Limits reset automatically.': '免费翻译服务及其当前限制。限制会自动重置。',
   "Thanks for watching an ad": "感谢观看广告",
   "You will not see this message for one hour.": "您将在一小时内不会看到这条消息。",
-  "OK": "OK",
+  "OK": '确定',
   '6 hours without ads': '6小时无广告',
-  'Session complete!': 'Session complete!',
+  'Session complete!': '会话完成！',
   'Parsing...': '解析中...',
   'Saving...': '保存中...',
   'In dictionary': '已在词典中',
@@ -297,4 +297,13 @@ export const zhDict: Record<string, string> = {
   'Limit reached': '已达上限',
   'switched to': '已切换到',
   'limit reset — available again': '已重置 — 可用',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': '无法从此 FB2 文件提取文本。',
+  'Skip': '跳过',
+  'Delete book?': '删除书？',
+  'Delete word?': '删除词语？',
+  'Newest': '最新',
+  'Remove this book and its progress?': '删除这本书及其进度？',
+  'Remove this word from the dictionary?': '从词典中删除这个词？',
 };

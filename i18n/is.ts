@@ -235,7 +235,7 @@ export const isDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Veldu .apkg skrá (Anki-stokk).',
   'No cards found in this deck.': 'Enginn spjöld fundust í þessum stokk.',
   'Imported {n} cards from “{deck}”.': 'Flutt inn {n} spjöld frá “{deck}”.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} kortur flutt til Anki-hóp.',
   'Dictionary menu': 'Orðabókavalmynd',
   'Search words': 'Leita að orðum',
   'Export dictionary (JSON)': 'Flytja út orðabók (JSON)',
@@ -279,7 +279,7 @@ export const isDict: Record<string, string> = {
   "You will not see this message for one hour.": "Þú munt ekki sjá þessa tilkynningu í eina tíu.",
   "OK": "OK",
   '6 hours without ads': '6 tíma án auglýsinga',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Ferðin lokið!',
   'Parsing...': 'Er að greina...',
   'Saving...': 'Er að vista...',
   'In dictionary': 'Í orðabók',
@@ -293,4 +293,13 @@ export const isDict: Record<string, string> = {
   'Limit reached': 'Marki náð',
   'switched to': 'fluttð til',
   'limit reset — available again': 'marki nimhæð — aðgangur að nýggj',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Gat ekki tekið texta úr þessari FB2-skrá.',
+  'Skip': 'Skipa',
+  'Delete book?': 'Eyða bók?',
+  'Delete word?': 'Eyða orði?',
+  'Newest': 'Nýjasti',
+  'Remove this book and its progress?': 'Fjarlægð þessa bók og framhald?',
+  'Remove this word from the dictionary?': 'Fjarlægð þessi orð í ORðabók?',
 };

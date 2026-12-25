@@ -235,7 +235,7 @@ export const ltDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Pasirinkite .apkg failą (Anki kaladėlė).',
   'No cards found in this deck.': 'Šioje kaladėlėje nerasta kortų.',
   'Imported {n} cards from “{deck}”.': 'Importuota {n} kortų iš „{deck}“.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} kortų eksportuota į Anki rinkinį.',
   'Dictionary menu': 'Žodyno meniu',
   'Search words': 'Ieškoti žodžių',
   'Export dictionary (JSON)': 'Eksportuoti žodyną (JSON)',
@@ -279,7 +279,7 @@ export const ltDict: Record<string, string> = {
   "You will not see this message for one hour.": "Šis pranešimas nebeiks matytis vieną valandą.",
   "OK": "OK",
   '6 hours without ads': '6 valandų reklamų',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Sesija baigta!',
   'Parsing...': 'Analizuojama...',
   'Saving...': 'Išsaugoma...',
   'In dictionary': 'Žodyne',
@@ -293,4 +293,13 @@ export const ltDict: Record<string, string> = {
   'Limit reached': 'Ribga pasieka',
   'switched to': 'perkelta į',
   'limit reset — available again': 'riba nusinustinta — vėl prieinama',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Nepavyko ištraukti teksto iš šio FB2 failo.',
+  'Skip': 'Praleisk',
+  'Delete book?': 'Pašalinti knygą?',
+  'Delete word?': 'Pašalinti žodį?',
+  'Newest': 'Naujausi',
+  'Remove this book and its progress?': 'Pašalinti šią knygą ir jos pažangą?',
+  'Remove this word from the dictionary?': 'Pašalinti šį žodį žodyną?',
 };

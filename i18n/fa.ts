@@ -235,7 +235,7 @@ export const faDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'لطفاً یک فایل .apkg انتخاب کنید (دسته Anki).',
   'No cards found in this deck.': 'در این دسته کارتی یافت نشد.',
   'Imported {n} cards from “{deck}”.': '{n} کارت از «{deck}» وارد شد.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} کارت به مجموعه Anki اکسپورت شد.',
   'Dictionary menu': 'منوی دیکشنری',
   'Search words': 'جستجوی کلمات',
   'Export dictionary (JSON)': 'صادرات دیکشنری (JSON)',
@@ -248,10 +248,10 @@ export const faDict: Record<string, string> = {
 
   // OpenModeModal + Speed Reading labels
   'Normal': 'عادی',
-  'Original text only': 'Original text only',
+  'Original text only': 'فقط متن اصلی',
   'With translation': 'با ترجمه',
-  'Original + translation under the line': 'Original + translation under the line',
-  'Fast word-by-word reading (RSVP)': 'Fast word-by-word reading (RSVP)',
+  'Original + translation under the line': 'اصل + ترجمه زیر خط',
+  'Fast word-by-word reading (RSVP)': 'خواندن سریع کلمهبهکلمه (RSVP)',
   
   // Speed Reading variants
   'Classic speed reading': 'سرعت خواندن کلاسیک',
@@ -279,7 +279,7 @@ export const faDict: Record<string, string> = {
   "You will not see this message for one hour.": "این پیام را تا یک ساعت دیگری نمیبینید.",
   "OK": "تأیید",
   '6 hours without ads': '۶ ساعت بدون تبلیغ',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'جلسه تمام شد!',
   'Parsing...': 'در حال تجزیه...',
   'Saving...': 'در حال ذخیرهسازی...',
   'In dictionary': 'در فرهنگ لغت',
@@ -293,4 +293,13 @@ export const faDict: Record<string, string> = {
   'Limit reached': 'حد رسید',
   'switched to': 'تغییر کرد به',
   'limit reset — available again': 'حد بازنشانی شد — دوباره موجود',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'امکان استخراج متن از این فایل FB2 وجود ندارد.',
+  'Skip': 'رد کردن',
+  'Delete book?': 'حذف کتاب؟',
+  'Delete word?': 'حذف کلمه؟',
+  'Newest': 'جدیدترین',
+  'Remove this book and its progress?': 'حذف این کتاب و پیشرفت آن؟',
+  'Remove this word from the dictionary?': 'حذف این کلمه از دیکشنری؟',
 };

@@ -235,7 +235,7 @@ export const heDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'אנא בחר קובץ .apkg (חפיסת Anki).',
   'No cards found in this deck.': 'לא נמצאו כרטיסים בחפיסה זו.',
   'Imported {n} cards from “{deck}”.': 'יובאו {n} כרטיסים מ„{deck}”.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} כרטיסים יוצאו לאוצר Anki.',
   'Dictionary menu': 'תפריט מילון',
   'Search words': 'חיפוש מילים',
   'Export dictionary (JSON)': 'ייצוא מילון (JSON)',
@@ -279,7 +279,7 @@ export const heDict: Record<string, string> = {
   "You will not see this message for one hour.": "לא תראו את ההודעה הזאת במשך שעה.",
   "OK": "סביר",
   '6 hours without ads': '6 שעות בלי פרסומות',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'המפגש הסתומם!',
   'Parsing...': 'מנתח...',
   'Saving...': 'שומר...',
   'In dictionary': 'במילון',
@@ -293,4 +293,13 @@ export const heDict: Record<string, string> = {
   'Limit reached': 'הגענו למגבלה',
   'switched to': 'הוחלף ל',
   'limit reset — available again': 'המגבלה אופסה — זמין שוב',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'לא ניתן לחלץ טקסט מקובץ FB2 זה.',
+  'Skip': 'דלג',
+  'Delete book?': 'למחוק ספר?',
+  'Delete word?': 'למחוק מילה?',
+  'Newest': 'החדש ביותר',
+  'Remove this book and its progress?': 'להסיר את הספר וההתקדמות שלו?',
+  'Remove this word from the dictionary?': 'להסיר את המילה מהמילון?',
 };

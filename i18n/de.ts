@@ -289,7 +289,7 @@ export const deDict: Record<string, string> = {
   "You will not see this message for one hour.": "Diese Meldung siehst du für eine Stunde nicht wieder.",
   "OK": "OK",
   '6 hours without ads': '6 Stunden ohne Werbung',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Sitzung abgeschlossen!',
   'Parsing...': 'Wird geparst...',
   'Saving...': 'Wird gespeichert...',
   'In dictionary': 'Im Wörterbuch',
@@ -303,4 +303,13 @@ export const deDict: Record<string, string> = {
   'Limit reached': 'Limit erreicht',
   'switched to': 'gewechselt auf',
   'limit reset — available again': 'Limit zurückgesetzt — wieder verfügbar',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Text konnte aus dieser FB2-Datei nicht extrahiert werden.',
+  'Skip': 'Überspringen',
+  'Delete book?': 'Buch löschen?',
+  'Delete word?': 'Wort löschen?',
+  'Newest': 'Neueste',
+  'Remove this book and its progress?': 'Dieses Buch und seinen Fortschritt entfernen?',
+  'Remove this word from the dictionary?': 'Dieses Wort aus dem Wörterbuch entfernen?',
 };

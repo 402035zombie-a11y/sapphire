@@ -235,7 +235,7 @@ export const srDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Изаберите .apkg фајл (Anki шпил).',
   'No cards found in this deck.': 'Нису пронађене карте у овом шпилу.',
   'Imported {n} cards from “{deck}”.': 'Увезено {n} карата из „{deck}“.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} karata eksportovano u Anki deck.',
   'Dictionary menu': 'Мени речника',
   'Search words': 'Претрага речи',
   'Export dictionary (JSON)': 'Извоз речника (JSON)',
@@ -279,7 +279,7 @@ export const srDict: Record<string, string> = {
   "You will not see this message for one hour.": "Нећете видити ову поруку следеће сата.",
   "OK": "OK",
   '6 hours without ads': '6 сати без рекламе',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Сесија је завршена!',
   'Parsing...': 'Анализира се...',
   'Saving...': 'Чува се...',
   'In dictionary': 'У речнику',
@@ -293,4 +293,13 @@ export const srDict: Record<string, string> = {
   'Limit reached': 'Лимит достигнут',
   'switched to': 'пребачено на',
   'limit reset — available again': 'лимит ресетован — доступно поново',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Текст из ове FB2 датотеке није могао бити извучен.',
+  'Skip': 'Прескочи',
+  'Delete book?': 'Обриши књигу?',
+  'Delete word?': 'Обриши реч?',
+  'Newest': 'Новије',
+  'Remove this book and its progress?': 'Обриши ову књигу и јен прогрес?',
+  'Remove this word from the dictionary?': 'Обриши ову реч из речника?',
 };

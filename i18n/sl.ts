@@ -235,7 +235,7 @@ export const slDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Izberite datoteko .apkg (kup Anki).',
   'No cards found in this deck.': 'V tem kupčku ni bilo najdenih kartic.',
   'Imported {n} cards from “{deck}”.': 'Uvoženih {n} kartic iz „{deck}“.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': '{n} kart izvezano v Anki deck.',
   'Dictionary menu': 'Meni slovarja',
   'Search words': 'Iskanje besed',
   'Export dictionary (JSON)': 'Izvozi slovar (JSON)',
@@ -279,7 +279,7 @@ export const slDict: Record<string, string> = {
   "You will not see this message for one hour.": "Te sporo ne boš več videlo te sporo.",
   "OK": "OK",
   '6 hours without ads': '6 ur brez oglasov',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Seansja dokončana!',
   'Parsing...': 'Analizira se...',
   'Saving...': 'Shranjuje se...',
   'In dictionary': 'V slovarju',
@@ -293,4 +293,13 @@ export const slDict: Record<string, string> = {
   'Limit reached': 'Omejitev dosežena',
   'switched to': 'preklopjeno na',
   'limit reset — available again': 'omejitev nastavljena — spet na voljo',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Besedila iz te datoteke FB2 ni bilo mogoče izvleči.',
+  'Skip': 'Preskoči',
+  'Delete book?': 'Izbriši knjigo?',
+  'Delete word?': 'Izbriši besedo?',
+  'Newest': 'Najnovejšie',
+  'Remove this book and its progress?': 'Odstrani to knjigo in napredek?',
+  'Remove this word from the dictionary?': 'Odstrani to besedo iz slovarja?',
 };

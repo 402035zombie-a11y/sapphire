@@ -235,7 +235,7 @@ export const bgDict: Record<string, string> = {
   'Please select an .apkg file (Anki deck).': 'Моля, изберете .apkg файл (Anki тесте).',
   'No cards found in this deck.': 'Няма намерени карти в това тесте.',
   'Imported {n} cards from “{deck}”.': 'Импортирани {n} карти от „{deck}“.',
-  'Exported {n} cards to Anki deck.': 'Exported {n} cards to Anki deck.',
+  'Exported {n} cards to Anki deck.': 'Изтедени {n} карти към Anki колекция.',
   'Dictionary menu': 'Меню на речника',
   'Search words': 'Търсене на думи',
   'Export dictionary (JSON)': 'Експорт на речника (JSON)',
@@ -279,7 +279,7 @@ export const bgDict: Record<string, string> = {
   "You will not see this message for one hour.": "Това съобщение ще не видите час.",
   "OK": "OK",
   '6 hours without ads': '6 часа без реклами',
-  'Session complete!': 'Session complete!',
+  'Session complete!': 'Занятата е завършена!',
   'Parsing...': 'Анализира се...',
   'Saving...': 'Запазва се...',
   'In dictionary': 'В речника',
@@ -293,4 +293,13 @@ export const bgDict: Record<string, string> = {
   'Limit reached': 'Достъп до лимита',
   'switched to': 'прекина към',
   'limit reset — available again': 'лимитът е нулиран — наличен отново',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'Не може да се извлече текст от този FB2 файл.',
+  'Skip': 'Пропусти',
+  'Delete book?': 'Изтрий книгата?',
+  'Delete word?': 'Изтрий слово?',
+  'Newest': 'Най-нови',
+  'Remove this book and its progress?': 'Премахване на тази книга и прогреса ѝ?',
+  'Remove this word from the dictionary?': 'Премахване на това слово от речника?',
 };

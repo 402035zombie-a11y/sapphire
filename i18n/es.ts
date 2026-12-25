@@ -9,7 +9,7 @@ export const esDict: Record<string, string> = {
   'Translation language': 'Idioma de traducción',
   'Choose language': 'Elegir idioma',
   'Search language…': 'Buscar idioma…',
-  'Auto': 'Auto',
+  'Auto': 'Automático',
   'As in system': 'Como en el sistema',
   'Use system language': 'Usar el idioma del sistema',
   'Library is empty. Upload your first book.': 'La biblioteca está vacía. Sube tu primer libro.',
@@ -279,7 +279,7 @@ export const esDict: Record<string, string> = {
   "You will not see this message for one hour.": "No verás este mensaje durante una hora.",
   "OK": "Aceptar",
   '6 hours without ads': '6 horas sin anuncios',
-  'Session complete!': 'Session complete!',
+  'Session complete!': '¡Sesión completada!',
   'Parsing...': 'Analizando...',
   'Saving...': 'Guardando...',
   'In dictionary': 'En el diccionario',
@@ -293,4 +293,13 @@ export const esDict: Record<string, string> = {
   'Limit reached': 'Límite alcanzado',
   'switched to': 'cambiado a',
   'limit reset — available again': 'límite reiniciado — disponible otra vez',
+
+  // i18n gap fill (missing keys / systemic untranslated strings)
+  'Could not extract text from this FB2-file.': 'No se pudo extraer el texto de este archivo FB2.',
+  'Skip': 'Omitir',
+  'Delete book?': '¿Eliminar el libro?',
+  'Delete word?': '¿Eliminar la palabra?',
+  'Newest': 'Más nuevo',
+  'Remove this book and its progress?': '¿Quitar este libro y su progreso?',
+  'Remove this word from the dictionary?': '¿Quitar esta palabra del diccionario?',
 };
