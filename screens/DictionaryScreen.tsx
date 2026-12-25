@@ -138,14 +138,14 @@ function WordCard({ item, theme, a, styles, progress, editing, setEditing, updat
             onBlur={() => { updateEntry(item.id, { translation: editing!.value.trim() }); setEditing(null); }}
           />
         ) : (
-          <TouchableOpacity onPress={() => { ensureTranslation(item); setEditing({ id: item.id, value: item.translation }); }}>
-            <Text style={[styles.translation, { color: theme.secondaryText }]}>{item.translation}</Text>
-          </TouchableOpacity>
+          <TouchableOpacity onPress={() => { ensureTranslation(item); setEditing({ id: item.id, value: item.translation }); }} accessibilityRole="button">
+                      <Text style={[styles.translation, { color: theme.secondaryText }]}>{item.translation}</Text>
+                    </TouchableOpacity>
         )}
       </View>
-      <TouchableOpacity style={[styles.deleteBtn, surface(theme, 'deleteBtn', { size: a.dim(0.045, 26, 34) }), { padding: 0 }]} onPress={() => Alert.alert(t("Delete word?"), t("Remove this word from the dictionary?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeEntry(item.id) }])} hitSlop={10}>
-        <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
-      </TouchableOpacity>
+      <TouchableOpacity style={[styles.deleteBtn, surface(theme, 'deleteBtn', { size: a.dim(0.045, 26, 34) }), { padding: 0 }]} onPress={() => Alert.alert(t("Delete word?"), t("Remove this word from the dictionary?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeEntry(item.id) }])} hitSlop={10} accessibilityRole="button" accessibilityLabel={`${t('Delete')}: ${item.word}`}>
+              <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
+            </TouchableOpacity>
     </Card>
   );
 }

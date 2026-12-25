@@ -192,6 +192,20 @@ export default function TrainingScreen() {
     useSupportStore.getState().incrementDismiss();
   };
   const typeInputRef = useRef<any>(null);
+  // Таймеры автоперехода между словами: сбрасываются при смене слова и
+  // очищаются при размонтировании, иначе после ухода с экрана через 700/900 мс
+  // onNext() дёргает состояние размонтированного компонента.
+  const autoNextTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearAutoNext = () => {
+    if (autoNextTimer.current) clearTimeout(autoNextTimer.current);
+    autoNextTimer.current = null;
+  };
+  useEffect(
+    () => () => {
+      clearAutoNext();
+    },
+    [],
+  );
 
   const learnedCount = useMemo(
     () => Object.values(progress).filter((p) => (p?.box ?? 1) >= 5).length,
@@ -438,10 +452,14 @@ export default function TrainingScreen() {
       if (!tfPair || tfAnswered !== null || !current) return;
       const correct = userSaysTrue === tfPair.isTrue;
       setTfAnswered(userSaysTrue);
-      onAnswer(correct);
-      setTimeout(() => onNext(), 700);
-    },
-    [tfPair, tfAnswered, current, onAnswer, onNext],
+            onAnswer(correct);
+            clearAutoNext();
+            autoNextTimer.current = setTimeout(() => {
+              autoNextTimer.current = null;
+              onNext();
+            }, 700);
+          },
+          [tfPair, tfAnswered, current, onAnswer, onNext, clearAutoNext],
   );
 
   // ---- Cloze режим: речення з контексту з пропуском слова → вибір перекладу ----
@@ -520,10 +538,14 @@ export default function TrainingScreen() {
       if (!current || clozePicked !== null) return;
       const correct = picked === (cloze?.maskedWord ?? '');
       setClozePicked(picked);
-      onAnswer(correct);
-      setTimeout(() => onNext(), 900);
-    },
-    [clozePicked, current, onAnswer, onNext, cloze],
+            onAnswer(correct);
+            clearAutoNext();
+            autoNextTimer.current = setTimeout(() => {
+              autoNextTimer.current = null;
+              onNext();
+            }, 900);
+          },
+          [clozePicked, current, onAnswer, onNext, cloze, clearAutoNext],
   );
 
   // сброс состояния проверки при смене слова

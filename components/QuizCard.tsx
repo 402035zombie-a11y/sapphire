@@ -1,6 +1,6 @@
 // components/QuizCard.tsx
 // Карточка тренировки: слово + 4 варианта перевода (викторина). Неоморфическая.
-import React, { useState, useEffect, memo } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
@@ -41,11 +41,24 @@ function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {
   const styles = React.useMemo(() => makeStyles(a, theme), [a, theme]);
   const [picked, setPicked] = useState<string | null>(null);
   const [answered, setAnswered] = useState(false);
+  // Таймер автоперехода: не должен срабатывать после размонтирования карточки
+  // (например, если пользователь ушёл с экрана тренований в первую секунду после ответа).
+  const nextTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    if (nextTimer.current) clearTimeout(nextTimer.current);
+    nextTimer.current = null;
     setPicked(null);
     setAnswered(false);
   }, [item.word, resetKey]);
+
+  useEffect(
+    () => () => {
+      if (nextTimer.current) clearTimeout(nextTimer.current);
+      nextTimer.current = null;
+    },
+    [],
+  );
 
   const choose = (opt: string) => {
     if (answered) return;
@@ -55,7 +68,11 @@ function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {
     setAnswered(true);
     const correct = matchAnyTranslation(opt, item.correct) || opt === item.correct;
     onAnswer(correct); // записываем сразу
-    setTimeout(() => onNext(), 1000);
+    if (nextTimer.current) clearTimeout(nextTimer.current);
+    nextTimer.current = setTimeout(() => {
+      nextTimer.current = null;
+      onNext();
+    }, 1000);
   };
 
   const c = progress?.correctCount ?? 0;
@@ -99,6 +116,10 @@ function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {
                 a.width >= 700 && { flexBasis: '48%', flexGrow: 1 },
               ]}
               onPress={() => choose(opt)}
+              accessibilityRole="button"
+              accessibilityLabel={`${item.word}: ${opt}`}
+              accessibilityState={{ selected: isPicked, checked: answered ? isCorrect : undefined }}
+              accessibilityHint={t('Choose the correct translation:')}
             >
               <View style={{ width: a.icon(28) }} />
               <Text
@@ -109,7 +130,7 @@ function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {
               >
                 {opt}
               </Text>
-              <TouchableOpacity style={[styles.speakSmall, surface(theme, 'speakBtn', { size: a.icon(28) })]} onPress={() => speak(opt, item.toLang || 'en')} hitSlop={10} accessibilityLabel="Play pronunciation">
+              <TouchableOpacity style={[styles.speakSmall, surface(theme, 'speakBtn', { size: a.icon(28) })]} onPress={() => speak(opt, item.toLang || 'en')} hitSlop={10} accessibilityLabel={`${t('Play pronunciation')}: ${opt}`}>
                 <Icon name="play" size={a.icon(13)} color={theme.primaryText} />
               </TouchableOpacity>
             </TouchableOpacity>
