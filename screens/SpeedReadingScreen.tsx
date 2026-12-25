@@ -347,19 +347,19 @@ export default function SpeedReadingScreen() {
 
       <View style={[styles.playerRow, { marginTop: a.small ? 8 : 16 }]}>
         <View style={styles.controls}>
-          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={() => setResetPrompt(true)} accessibilityLabel="Reset" accessibilityRole="button">
+          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={() => setResetPrompt(true)} accessibilityLabel={t('Reset')} accessibilityRole="button">
             <Icon name="close" size={a.dim(0.032, 18, 26)} color={theme.primaryText} />
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goPrevSentence} accessibilityLabel="Previous sentence" accessibilityRole="button">
+          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goPrevSentence} accessibilityLabel={t('Previous sentence')} accessibilityRole="button">
             <Icon name="chevron-back" size={a.dim(0.032, 18, 26)} color={theme.primaryText} />
           </TouchableOpacity>
           <TouchableOpacity style={[styles.playBtn, surface(theme, 'primary', { size: ctrlSize + 12 })]} onPress={() => {
             if (!playing && pos >= words.length - 1) setPos(0);
             setPlaying((p) => !p);
-          }} accessibilityLabel={playing ? 'Pause' : 'Play'} accessibilityRole="button">
+          }} accessibilityLabel={playing ? t('Pause') : t('Play')} accessibilityRole="button">
             <Icon name={playing ? 'pause' : 'play'} size={a.dim(0.042, 22, 34)} color={theme.onPrimary} />
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goNextSentence} accessibilityLabel="Next sentence" accessibilityRole="button">
+          <TouchableOpacity style={[styles.ctrlBtn, surface(theme, 'circle', { size: ctrlSize })]} onPress={goNextSentence} accessibilityLabel={t('Next sentence')} accessibilityRole="button">
             <Icon name="chevron-forward" size={a.dim(0.032, 18, 26)} color={theme.primaryText} />
           </TouchableOpacity>
         </View>
@@ -452,7 +452,7 @@ export default function SpeedReadingScreen() {
 
     </ScrollView>
       <View style={[styles.topRow, { position: 'absolute', top: a.tabBarH + a.gap, left: a.pad, right: a.pad, zIndex: 100 }]}>
-        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} accessibilityLabel="Back" variant="circle" size={a.fab()} hitSlop={8} />
+        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} accessibilityLabel={t('Back')} variant="circle" size={a.fab()} hitSlop={8} />
         <View style={[styles.counterBar, { paddingVertical: a.small ? 4 : 8, flex: 1, marginLeft: a.tiny ? 4 : 8 }]}>
           <Text style={[styles.bookTitle, { color: theme.primaryText }]} numberOfLines={1}>{book.title}</Text>
           <Text style={[styles.counter, { color: theme.secondaryText }]}>{t('Word {n} of {m}').replace(/\{n\}/g, String(pos + 1)).replace(/\{m\}/g, String(words.length))}</Text>

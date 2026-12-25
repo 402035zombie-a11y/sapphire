@@ -592,7 +592,7 @@ const importAnkiApkg = async () => {
       />
 
       {/* Попап выбора источника при входе в Словарь */}
-      <ModalSheet visible={source === null} onClose={() => setSource({ type: 'general' })}>
+      <ModalSheet visible={source === null} onClose={() => setSource({ type: 'general' })} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
         <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Which dictionary to open?')}</Text>
             <TouchableOpacity
@@ -626,7 +626,7 @@ const importAnkiApkg = async () => {
       </ModalSheet>
 
       {/* Попап выбора источника импорта */}
-      <ModalSheet visible={importOpen} onClose={() => setImportOpen(false)}>
+      <ModalSheet visible={importOpen} onClose={() => setImportOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
             <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Import / Export (Anki)')}</Text>
             <TouchableOpacity
@@ -657,7 +657,7 @@ const importAnkiApkg = async () => {
       </ModalSheet>
 
       {/* Попап выбора книги для извлечения слов */}
-      <ModalSheet visible={bookPickOpen} onClose={() => setBookPickOpen(false)}>
+      <ModalSheet visible={bookPickOpen} onClose={() => setBookPickOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
             <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Select a book')}</Text>
             {/* General dictionary: активна = ВИПУКЛА з акцентом (primary), неактивна = ВДАВЛЕНА (inset) */}
@@ -687,7 +687,7 @@ const importAnkiApkg = async () => {
         </View>
       </ModalSheet>
 
-      <ModalSheet visible={searchOpen} onClose={() => setSearchOpen(false)}>
+      <ModalSheet visible={searchOpen} onClose={() => setSearchOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.searchPop}>
             <TextField
               radius={10}
@@ -764,7 +764,7 @@ const importAnkiApkg = async () => {
       </View>
 
       {/* Бургер-меню словника: перелік функцій зі скролом */}
-      <ModalSheet visible={menuOpen} onClose={() => setMenuOpen(false)}>
+      <ModalSheet visible={menuOpen} onClose={() => setMenuOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
           <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Dictionary menu')}</Text>
           <ScrollView style={{ maxHeight: Math.round(a.height * 0.6), overflow: 'visible' }} contentContainerStyle={{ paddingBottom: 8, paddingHorizontal: 4 }} keyboardShouldPersistTaps="handled">
@@ -873,7 +873,7 @@ const importAnkiApkg = async () => {
             </View>
         </View>
       </ModalSheet>
-      <ModalSheet visible={sortPickerOpen} onClose={() => setSortPickerOpen(false)}>
+      <ModalSheet visible={sortPickerOpen} onClose={() => setSortPickerOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
           <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Sort by')}</Text>
           <ScrollView style={{ maxHeight: Math.round(a.height * 0.6), overflow: 'visible' }} contentContainerStyle={{ paddingBottom: 4, paddingHorizontal: 4 }}>
@@ -898,7 +898,7 @@ const importAnkiApkg = async () => {
           </ScrollView>
         </View>
       </ModalSheet>
-      <ModalSheet visible={levelPickerOpen} onClose={() => setLevelPickerOpen(false)}>
+      <ModalSheet visible={levelPickerOpen} onClose={() => setLevelPickerOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
           <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Word type')}</Text>
           <ScrollView style={{ maxHeight: Math.round(a.height * 0.6), overflow: 'visible' }} contentContainerStyle={{ paddingBottom: 4, paddingHorizontal: 4 }}>
@@ -923,7 +923,7 @@ const importAnkiApkg = async () => {
           </ScrollView>
         </View>
       </ModalSheet>
-      <ModalSheet visible={duePickerOpen} onClose={() => setDuePickerOpen(false)}>
+      <ModalSheet visible={duePickerOpen} onClose={() => setDuePickerOpen(false)} backdropLabel={t('Close')}>
         <View style={styles.pickCard}>
           <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{t('Due')}</Text>
           <ScrollView style={{ maxHeight: Math.round(a.height * 0.6), overflow: 'visible' }} contentContainerStyle={{ paddingBottom: 4, paddingHorizontal: 4 }}>

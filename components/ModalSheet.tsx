@@ -29,6 +29,7 @@ export default function ModalSheet({
   maxHeight,
   panelStyle,
   dismissable = true,
+  backdropLabel,
   blurBackdrop = true,
   // dim фону позаду модалки (затемнення). FontSettingsSheet вимикає, щоб юзер бачив текст позаду.
   dimBackdrop = true,
@@ -43,6 +44,14 @@ export default function ModalSheet({
   maxHeight?: number | string;
   panelStyle?: any;
   dismissable?: boolean;
+  /**
+   * Accessible name for the full-screen dismiss area.
+   * Leave it unset (default) when the panel has its own close control: the
+   * backdrop is then hidden from screen readers, so no duplicate "Close".
+   * Pass it only for panels that can be dismissed by tapping outside but have
+   * no close button of their own (otherwise they would get an unnamed button).
+   */
+  backdropLabel?: string;
   // blur фона позади модалки (без затемнения). FontSettingsSheet отключает,
   // чтобы пользователь видел изменения шрифта на заднем фоне в реальном времени.
   blurBackdrop?: boolean;
@@ -56,6 +65,11 @@ export default function ModalSheet({
   const mw = maxWidth ?? Math.min(480, a.contentMaxW - a.pad * 2);
   const mh = maxHeight ?? '88%';
   const isSheet = variant === 'sheet';
+  // Фон-дисмисс — отдельный фокусируемый элемент только при явном имени;
+  // иначе скрываем от скринридеров (иначе был бы безымянный «button»).
+  const backdropA11y: Record<string, any> = backdropLabel
+    ? { accessible: true, accessibilityLabel: backdropLabel, accessibilityRole: 'button' }
+    : { accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' };
   const overlay = (
     <View style={[{ position: 'absolute' as any, left: 0, right: 0, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }, { paddingVertical: a.pad, paddingHorizontal: a.pad }] as any}>
       {blurBackdrop && (
@@ -64,7 +78,14 @@ export default function ModalSheet({
       {dimBackdrop && (
         <View style={{ position: 'absolute' as any, left: 0, right: 0, top: 0, bottom: 0, backgroundColor: theme.backdrop }} />
       )}
-      {dismissable && <TouchableOpacity style={{ position: 'absolute' as any, left: 0, right: 0, top: 0, bottom: 0 }} activeOpacity={1} onPress={onClose} />}
+      {dismissable && (
+        <TouchableOpacity
+          style={{ position: 'absolute' as any, left: 0, right: 0, top: 0, bottom: 0 }}
+          activeOpacity={1}
+          onPress={onClose}
+          {...backdropA11y}
+        />
+      )}
       <View
         style={[
           surface(theme, role, { radius: a.radius + 4, strength: 0.85 }),

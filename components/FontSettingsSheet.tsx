@@ -124,7 +124,7 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
                 const active = reader.fontFamily === f.id;
                 return (
                   <TouchableOpacity
-                    key={f.id}
+                    key={f.id} hitSlop={10}
                     style={[
                       styles.chip,
                       active
@@ -156,7 +156,7 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
                 const active = reader.textAlign === al.id;
                 return (
                   <TouchableOpacity
-                    key={al.id}
+                    key={al.id} hitSlop={10}
                     style={[
                       styles.chip,
                       active
@@ -210,7 +210,7 @@ export default function FontSettingsSheet({ visible, mode = 'dual', onClose }: P
                 const active = appTheme === th.id;
                 return (
                   <TouchableOpacity
-                    key={th.id}
+                    key={th.id} hitSlop={10}
                     style={[
                       styles.chip,
                       active

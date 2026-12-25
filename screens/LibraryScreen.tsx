@@ -469,7 +469,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
       <View style={styles.container}>
       <View style={styles.libHead}>
         {!onSelectBook && (
-          <IconButton icon="settings" onPress={() => setSettingsOpen(true)} accessibilityLabel="Settings" variant="circle" size={a.fab()} hitSlop={8} />
+          <IconButton icon="settings" onPress={() => setSettingsOpen(true)} accessibilityLabel={t('Settings')} variant="circle" size={a.fab()} hitSlop={8} />
         )}
         <TouchableOpacity onPress={() => setSortBy(sortBy === 'title' ? 'recent' : 'title')} style={[surface(theme, 'inset', { radius: a.radius }), { paddingHorizontal: 10, paddingVertical: 6 }]} hitSlop={8}>
           <Text style={{ color: theme.primaryText, fontSize: a.small_fs, fontFamily: FONTS.bold }}>{sortBy === 'title' ? 'A–Z' : t('Newest')}</Text>
@@ -585,7 +585,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
           style={[styles.fab, surface(theme, 'primary', { size: fabSize })]}
           onPress={onAddPress}
           hitSlop={12}
-          accessibilityLabel="Add book"
+          accessibilityLabel={t('Add book')}
           accessibilityRole="button"
         >
           <Icon name="plus" size={a.dim(0.06, 26, 40)} color={theme.onPrimary} />

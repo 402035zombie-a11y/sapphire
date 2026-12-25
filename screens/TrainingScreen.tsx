@@ -762,7 +762,7 @@ export default function TrainingScreen() {
         showsVerticalScrollIndicator={false}
       >
       <View style={styles.topRow}>
-        <IconButton icon="arrow-back" onPress={() => { setStarted(false); setFinished(false); setIndex(0); }} accessibilityLabel="Back" variant="circle" size={a.icon(36)} hitSlop={8} />
+        <IconButton icon="arrow-back" onPress={() => { setStarted(false); setFinished(false); setIndex(0); }} accessibilityLabel={t('Back')} variant="circle" size={a.icon(36)} hitSlop={8} />
         <View style={styles.counterBadges}>
           {/* Профіль 2: зовнішньо випуклий / внутрішньо вдавлений */}
           <View style={[styles.counterBadge, surface(theme, 'convexConcave', { radius: a.radius, strength: 0.85 }), { backgroundColor: theme.success }]}>
@@ -803,7 +803,7 @@ export default function TrainingScreen() {
           <View style={styles.wordRow}>
             <Text style={styles.typeWord}>{reverse ? current.translation : (current.surfaceForm || current.word)}</Text>
             {!reverse && (
-              <TouchableOpacity style={[styles.speakBtn, surface(theme, 'speakBtn', { size: a.icon(32) })]} onPress={() => { if (current.word) { Speech.stop(); Speech.speak(current.word, { language: current.lang || 'en', rate: 0.95 }); } }} hitSlop={8} accessibilityLabel="Speak word">
+              <TouchableOpacity style={[styles.speakBtn, surface(theme, 'speakBtn', { size: a.icon(32) })]} onPress={() => { if (current.word) { Speech.stop(); Speech.speak(current.word, { language: current.lang || 'en', rate: 0.95 }); } }} hitSlop={8} accessibilityLabel={t('Speak word')}>
                 <Icon name="play" size={a.icon(16)} color={theme.primaryText} />
               </TouchableOpacity>
             )}
@@ -999,7 +999,7 @@ export default function TrainingScreen() {
       )}
       </ScrollView>
       {/* Модалка вибору цільової мови перекладу */}
-      <ModalSheet visible={langPickerOpen} onClose={() => setLangPickerOpen(false)}>
+      <ModalSheet visible={langPickerOpen} onClose={() => setLangPickerOpen(false)} backdropLabel={t('Close')}>
         <View style={[styles.typeCard, surface(theme, 'raised', { radius: a.radius, strength: 0.6 }), { padding: a.pad }]}>
           <Text style={[styles.typeWord, { fontSize: a.h2, color: theme.primaryText }]}>{t('Translate to')}</Text>
           <ScrollView style={{ maxHeight: Math.round(a.height * 0.55) }} contentContainerStyle={{ paddingBottom: 8 }}>
