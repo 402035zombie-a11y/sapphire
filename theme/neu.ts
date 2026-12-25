@@ -15,8 +15,6 @@
 import { Platform } from 'react-native';
 import { ThemePalette } from './themes';
 
-export type NeuStyle = any;
-
 // ГЛОБАЛЬНЫЙ КОЭФФИЦИЕНТ ВНЕШНЕЙ (падающей) ТЕНИ.
 // 1 = исходно (сильно размытая, большой разлёт). Юзер (24.08): зовнішні тіні ПОВЕРНУТИ,
 // але маленькі — великі виглядали ореолом, нуль = плоско. 0.35 = компактний об'єм.
@@ -97,20 +95,20 @@ export function neuInset(t: ThemePalette, radius: number, strength = 1): any {
   const y = off * 0.5;
   const blur1 = Math.round(off * 1.2); // зменшено
   const blur2 = Math.round(off * 2.2); // зменшено в 2x
-  const { shadowDark: d, soft: s, hi, light: l } = t.neu;
-  const rx = Math.max(1, Math.round(off * 0.3));
-  const ry = Math.max(1, Math.round(off * 0.34));
-  return {
-    backgroundColor: t.neu.base,
-    backgroundImage: `linear-gradient(145deg, ${t.neu.dark} 0%, ${t.neu.base} 55%, ${t.neu.light} 100%)`,
-    backgroundClip: 'padding-box',
-    borderRadius: radius,
-    boxShadow: [
-      `inset ${-x}px ${-y}px ${blur1}px ${d}`, // тёмная сверху-слева (углубление)
-      `inset ${x}px ${y}px ${blur1}px ${s}`, // цветной блик снизу-справа
-      `inset ${-x * 1.6}px ${-y * 1.6}px ${blur2}px ${d}`,
-      `${rx}px ${ry}px ${Math.round(off * 1.2)}px ${l}`, // внешний светлый rim (бортик)
-    ].join(', '),
+  const { shadowDark: d, soft: s, light: l } = t.neu;
+    const rx = Math.max(1, Math.round(off * 0.3));
+    const ry = Math.max(1, Math.round(off * 0.34));
+    return {
+      backgroundColor: t.neu.base,
+      backgroundImage: `linear-gradient(145deg, ${t.neu.dark} 0%, ${t.neu.base} 55%, ${t.neu.light} 100%)`,
+          backgroundClip: 'padding-box',
+              borderRadius: radius,
+              boxShadow: [
+                `inset ${-x}px ${-y}px ${blur1}px ${d}`, // тёмная сверху-слева (углубление)
+                `inset ${x}px ${y}px ${blur1}px ${s}`, // цветной блик снизу-справа
+                `inset ${-x * 1.6}px ${-y * 1.6}px ${blur2}px ${d}`,
+                `${rx}px ${ry}px ${Math.round(off * 1.2)}px ${l}`, // внешний светлый rim (бортик)
+              ].join(', '),
     // Юзер N16: поле вводу мало бути вдавленим — на Android inset-тіні не рендеряться,
     // даємо темний бордер зверху/зліва (імітація грані лунки) через повний border.
     // Юзер P10 (24.08): вдавленість на Android = dark-border + світла нижня кромка.
@@ -176,19 +174,12 @@ export function neuPrimary(t: ThemePalette, radius: number): any {
   };
 }
 
-export function neuCard(t: ThemePalette, radius: number): any {
-  return neuRaised(t, radius);
-}
-
 // Запас под тень: ScrollView/FlatList клиппит overflow по своему bounding box,
 // поэтому box-shadow последних neu-карточек режется краем скролла.
 export function neuShadowPad(radius = 12): number {
   const off = Math.max(2, Math.round(radius * 0.12 + 2));
   const blur = Math.round(off * 2.0);
   return Math.max(6, off + blur);
-}
-export function neuInsetCard(t: ThemePalette, radius: number): any {
-  return neuInset(t, radius);
 }
 
 // Градиентный фон экрана (премиум-глубина): сверху-центр светлее → края темнее.
@@ -202,50 +193,6 @@ export function screenBg(t: ThemePalette): any {
     backgroundColor: t.background,
     backgroundImage: `linear-gradient(160deg, ${t.bgTop} 0%, ${t.background} 45%, ${t.bgBot} 100%)`,
     backgroundClip: 'border-box',
-  };
-}
-
-// круглая кнопка (play/fab/icon): raised — для круга равное смещение корректно
-export function neuCircle(t: ThemePalette, size: number, filled = false): any {
-  // FLAT: коло з бордером кольору тексту; filled — заливка primary
-  if ((t as any).flat) {
-    return {
-      width: size,
-      height: size,
-      borderRadius: size / 2,
-      backgroundColor: filled ? t.primary : 'transparent',
-      borderWidth: 1,
-      borderColor: filled ? t.onPrimary : t.primaryText,
-      alignItems: 'center',
-      justifyContent: 'center',
-    };
-  }
-  const off = Math.max(4, Math.round(size * 0.14));
-  const blur1 = Math.round(off * 2.0);
-  const blur2 = Math.round(off * 4.0);
-  const { shadowDark: d, soft: s, hi, light: l } = t.neu;
-  const ix = Math.max(2, Math.round(off * 0.5));
-  const iy = Math.max(2, Math.round(off * 0.5));
-  const iblur = Math.round(off * 1.4);
-  return {
-    width: size,
-    height: size,
-    borderRadius: size / 2,
-    backgroundColor: filled ? t.primary : t.neu.base,
-    // Android: градієнт не рендериться, а elevation з градієнтним фоном = квадратна тінь
-    backgroundImage: Platform.OS === 'web' && !filled ? extrude(t) : undefined,
-    backgroundClip: 'padding-box',
-    alignItems: 'center',
-    justifyContent: 'center',
-    boxShadow: [
-      `${off}px ${off}px ${blur1}px ${d}`,
-      `${off * 1.6}px ${off * 1.6}px ${blur2}px ${d}`,
-      `${-off}px ${-off}px ${blur1}px ${s}`,
-      `${-off * 1.6}px ${-off * 1.6}px ${blur2}px ${l}`,
-      `inset ${ix}px ${iy}px ${iblur}px ${hi}`,
-      `inset ${-ix}px ${-iy}px ${iblur}px ${d}`,
-    ].join(', '),
-    elevation: Math.max(3, Math.round(off)),
   };
 }
 
@@ -551,9 +498,9 @@ export function surface(t: ThemePalette, role: SurfaceRole, opts: SurfaceOpts = 
     case 'tabActive':
       return surfaceTab(t, radius, true);
     case 'tabStamp':
-      return surfaceTabStamp(t, radius, false);
+      return surfaceTabStamp(t, radius);
     case 'tabStampActive':
-      return surfaceTabStamp(t, radius, true);
+      return surfaceTabStamp(t, radius);
     case 'stamp':
       return surfaceStamp(t, opts.size ?? 36);
     case 'speakBtn':
@@ -824,7 +771,6 @@ function surfaceStamp(t: ThemePalette, size: number): any {
 
 // таб в таб-баре: плоский (неактивный) или ВДАВЛЕННЫЙ металл (активный)
 function surfaceTab(t: ThemePalette, radius: number, active: boolean): any {
-  const off = Math.max(3, Math.round(radius * 0.35));
   if (!active) {
     return {
       borderRadius: radius,
@@ -850,12 +796,9 @@ function surfaceTab(t: ThemePalette, radius: number, active: boolean): any {
 }
 
 // штампованный таб: ВНЕШНЕ вдавленная лунка + ВНУТРЕННЕ выпуклый купол (machined surface).
-function surfaceTabStamp(t: ThemePalette, radius: number, active: boolean): any {
+function surfaceTabStamp(t: ThemePalette, radius: number): any {
   const o = Math.max(4, Math.round(radius * 0.4));
-  const { soft: s, light: l } = t.neu;
-  const ix = Math.max(2, Math.round(o * 0.5));
-  const iy = Math.max(2, Math.round(o * 0.5));
-  const iblur = Math.round(o * 1.4);
+  const { soft: s } = t.neu;
   return {
     borderRadius: radius,
     backgroundColor: t.neu.base,

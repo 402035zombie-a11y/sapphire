@@ -14,7 +14,6 @@
 import * as SQLite from 'expo-sqlite';
 import { getBooksDb } from './db';
 import { parseBook, ParsedBook, ParsedChapter } from './bookParser';
-import { useAppStore } from '../store/appStore';
 
 export interface ImportResult {
   bookId: string;
@@ -40,7 +39,7 @@ function makeBookId(filePath: string): string {
  */
 export async function importBook(
   filePath: string,
-  format: string,
+  format: string, // intentionally unused: the parser detects the format itself
   onProgress?: (p: number) => void,
   forcedBookId?: string
 ): Promise<ImportResult> {
@@ -97,30 +96,6 @@ export async function importBook(
   };
 }
 
-/** Зчитати одну главу з БД (ReaderScreen використовує це замість libraryStore.paragraphs). */
-export function getChapter(bookId: string, idx: number): {
-  title: string;
-  contentHtml: string;
-  charCount: number;
-} | null {
-  const db = getBooksDb();
-  const row = db.getFirstSync(
-    `SELECT title, content_html, char_count FROM chapters WHERE book_id = ? AND idx = ?`,
-    [bookId, idx]
-  ) as { title: string; content_html: string; char_count: number } | null;
-  return row ? { title: row.title, contentHtml: row.content_html, charCount: row.char_count } : null;
-}
-
-/** Список глав (для TOC/навігації). */
-export function listChapters(bookId: string): { idx: number; title: string }[] {
-  const db = getBooksDb();
-  const rows = db.getAllSync(
-    `SELECT idx, title FROM chapters WHERE book_id = ? ORDER BY idx`,
-    [bookId]
-  ) as { idx: number; title: string }[];
-  return rows;
-}
-
 /**
  * Повні глави з БД (parse-once). Використовується ReaderScreen як пріоритетне джерело
  * замість libraryStore.paragraphs (швидше повторне відкриття). Якщо БД порожня — повертає [].
@@ -138,16 +113,6 @@ export function getBookChapters(bookId: string): ParsedChapter[] {
     contentHtml: r.content_html,
     charCount: r.char_count,
   }));
-}
-
-/** Зберегти прогрес читання (mirror у appStore для миттєвого відновлення). */
-export function saveReadingProgress(bookId: string, chapterIdx: number, position: number): void {
-  const db = getBooksDb();
-  db.runSync(
-    `UPDATE books SET added_at = added_at WHERE id = ?`,
-    [bookId]
-  );
-  useAppStore.getState().setProgress(bookId, chapterIdx, position);
 }
 
 /**

@@ -124,14 +124,5 @@ export function nextChunkIndices(chunks: Chunk[], currentParagraphIndex: number,
   if (curChunk >= chunks.length) curChunk = chunks.length - 1;
   const out: number[] = [];
   for (let i = curChunk + 1; i < Math.min(chunks.length, curChunk + 1 + ahead); i++) out.push(i);
-  return out;
-}
-
-/** Індекс чанка, що містить даний абзац (для поточної позиції). */
-export function chunkIndexForParagraph(chunks: Chunk[], paragraphIndex: number): number {
-  for (let i = 0; i < chunks.length; i++) {
-    if (paragraphIndex >= chunks[i].start && paragraphIndex <= chunks[i].end) return i;
+    return out;
   }
-  if (paragraphIndex < 0) return 0;
-  return chunks.length - 1;
-}

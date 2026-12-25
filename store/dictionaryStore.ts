@@ -98,12 +98,12 @@ export const useDictionaryStore = persist<DictionaryState>(
         return { entries: s.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)) };
       }),
     importEntries: (list) =>
-      set((s) => {
-        // Батч-INSERT однією транзакцією; знімок перечитується повністю
-        // (при десятках тисяч слів дешевше одного reload-пасу все одно).
-        dictDb.importEntriesBatch(list);
-        return { entries: dictDb.getAllEntries().map(rowToEntry) };
-      }),
+          set(() => {
+            // Батч-INSERT однією транзакцією; знімок перечитується повністю
+            // (при десятках тисяч слів дешевше одного reload-пасу все одно).
+            dictDb.importEntriesBatch(list);
+            return { entries: dictDb.getAllEntries().map(rowToEntry) };
+          }),
     hasWord: (word) => dictDb.hasEntry(word),
     clearAll: () =>
       set(() => {

@@ -48,21 +48,5 @@ export function decodeHtmlEntities(s: string): string {
       }
     }
     return NAMED[ent] ?? m;
-  });
-}
-
-/**
- * HTML → чистий текст: видаляє script/style, блочні теги → \n, решту тегів → пробіл,
- * потім декодує entities. Спільна для epub/mobi/zip/html.
- */
-export function stripHtmlToText(html: string): string {
-  let t = html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<\s*(p|div|br|h[1-6]|li|\/p|\/div|\/h[1-6]|\/li)\s*\/?\s*>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/[ \t]+/g, ' ')
-    .replace(/\n{2,}/g, '\n');
-  t = decodeHtmlEntities(t);
-  return t.trim();
-}
+      });
+    }

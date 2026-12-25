@@ -118,15 +118,6 @@ export function getSentenceTranslations(
   return out;
 }
 
-/** Чи є переклад (для "перекладати чи ні" перевірок без завантаження тексту). */
-export function hasAnyTranslation(bookId: string, key: string, lang: string = '__legacy__'): boolean {
-  const db = withDb();
-  return !!db.getFirstSync(
-    `SELECT 1 FROM sentence_translations WHERE book_id = ? AND skey = ? AND lang = ? AND translation != ''`,
-    [bookId, key, lang]
-  );
-}
-
 /** Отримати всі збережені переклади речень книги (для імпорту словника / тренувань). */
 export function getAllBookSentenceTranslations(bookId: string): { key: string; translation: string }[] {
   const db = withDb();

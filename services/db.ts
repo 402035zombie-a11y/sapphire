@@ -169,13 +169,3 @@ export function getBooksDb(): SQLite.SQLiteDatabase {
  * dictFilePath — шлях до завантаженого .db (з kaikki.org). Якщо null — :memory: заглушка.
  * (Експорт/імпорт словника доводиться в E5.)
  */
-export function openDictDb(lang: string, dictFilePath: string | null): SQLite.SQLiteDatabase {
-  const name = dictFilePath ?? `dict_${lang}.db`;
-  const db = SQLite.openDatabaseSync(name);
-  return db;
-}
-
-export function closeBooksDb(): void {
-  booksDb?.closeSync();
-  booksDb = null;
-}

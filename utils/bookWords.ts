@@ -20,44 +20,6 @@ function splitSentences(text: string): string[] {
 
 const WORD_RE = /[a-zA-Zа-яА-ЯїЇєЄіІґҐёЁ'-]+/g;
 
-export function extractBookWords(paragraphs: { original: string }[]): BookWordFreq[] {
-  const counts = new Map<string, { frequency: number; context: string }>();
-
-  // Попередньо розбиваємо всі абзаци на речення — один прохід для пошуку контексту
-  const sentences: string[] = [];
-  for (const p of paragraphs) sentences.push(...splitSentences(p.original));
-
-  // Індекс: нормалізоване слово → перше речення, де воно є
-  const firstSentence = new Map<string, string>();
-  for (const s of sentences) {
-    const tokens = (s.match(WORD_RE) || []).map((w) => normalizeWord(w));
-    const seenInThisSentence = new Set<string>();
-    for (const w of tokens) {
-      if (w.length < 2 || seenInThisSentence.has(w)) continue;
-      seenInThisSentence.add(w);
-      if (!firstSentence.has(w)) firstSentence.set(w, s.length <= 260 ? s : s.slice(0, 257) + '...');
-    }
-  }
-
-  for (const p of paragraphs) {
-    const tokens = p.original.split(/\s+/);
-    for (const tok of tokens) {
-      const w = normalizeWord(tok);
-      if (w.length < 2) continue;
-      const prev = counts.get(w);
-      if (prev) {
-        prev.frequency += 1;
-      } else {
-        counts.set(w, { frequency: 1, context: firstSentence.get(w) ?? '' });
-      }
-    }
-  }
-
-  return Array.from(counts.entries())
-    .map(([word, v]) => ({ word, frequency: v.frequency, context: v.context }))
-    .sort((a, b) => b.frequency - a.frequency);
-}
-
 /**
  * Асинхронна версія extractBookWords: розбір книги частинами (по chunkParas параграфів)
  * з yield (setTimeout 0) між частинами → UI-потік не блокуються на великій книзі.

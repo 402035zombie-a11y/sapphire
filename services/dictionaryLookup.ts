@@ -17,19 +17,8 @@ export interface DictEntry {
 
 let openDbs: Record<string, SQLite.SQLiteDatabase> = {};
 
-/** Відкрити словник мови (або повернути вже відкритий). dictPath — шлях до .db. */
-export function loadDict(lang: string, dictPath: string): void {
-  if (openDbs[lang]) return;
-  openDbs[lang] = SQLite.openDatabaseSync(dictPath);
-}
-
 export function isDictLoaded(lang: string): boolean {
   return !!openDbs[lang];
-}
-
-export function unloadDict(lang: string): void {
-  openDbs[lang]?.closeSync();
-  delete openDbs[lang];
 }
 
 /** FTS5 lookup по слову (точне + prefix). Повертає до limit записів. */

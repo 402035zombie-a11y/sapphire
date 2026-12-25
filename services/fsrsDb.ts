@@ -48,15 +48,6 @@ const toRow = (r: RowRaw): ProgressRow => ({
   lastSeenAt: r.last_seen_at ?? undefined,
 });
 
-export function getProgress(word: string, lang: string): ProgressRow | null {
-  const db = getBooksDb();
-  const r = db.getFirstSync(
-    `SELECT * FROM fsrs_state WHERE word = ? AND lang = ?`,
-    [word, lang]
-  ) as RowRaw | null;
-  return r ? toRow(r) : null;
-}
-
 export function upsertProgress(p: {
   word: string;
   lang: string;
@@ -89,27 +80,6 @@ export function getAllProgress(): Record<string, ProgressRow> {
   const rows = db.getAllSync(`SELECT * FROM fsrs_state`) as RowRaw[];
   const out: Record<string, ProgressRow> = {};
   for (const r of rows) out[`${r.word}|${r.lang}`] = toRow(r);
-  return out;
-}
-
-/** Стани для конкретного набору слів (екран тренування). */
-export function getProgressBatch(keys: { word: string; lang: string }[]): Record<string, ProgressRow> {
-  const out: Record<string, ProgressRow> = {};
-  if (!keys.length) return out;
-  const db = getBooksDb();
-  const CHUNK = 400;
-  for (let i = 0; i < keys.length; i += CHUNK) {
-    const part = keys.slice(i, i + CHUNK);
-    const wPh = part.map(() => '?').join(',');
-    // (word,lang) IN ((?,?),(?,?)...) — пари
-    const pairs = part.map(() => `(?,?)`).join(',');
-    const flat = part.flatMap((k) => [k.word, k.lang]);
-    const rows = db.getAllSync(
-      `SELECT * FROM fsrs_state WHERE (word, lang) IN (${pairs})`,
-      flat
-    ) as RowRaw[];
-    for (const r of rows) out[`${r.word}|${r.lang}`] = toRow(r);
-  }
   return out;
 }
 

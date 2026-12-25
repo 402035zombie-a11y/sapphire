@@ -93,7 +93,7 @@ async function runJob(job: ImportJob) {
   }
 }
 
-export const useWordImportStore = create<WordImportState>((set, get) => ({
+export const useWordImportStore = create<WordImportState>((_set, get) => ({
   jobs: {},
   activeJobsList: [],
   enqueue: (job) => {

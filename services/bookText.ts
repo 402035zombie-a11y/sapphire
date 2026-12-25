@@ -5,7 +5,6 @@
  */
 import { getBookChapters } from './bookImport';
 import { getBooksDb } from './db';
-import { splitIntoSegments } from '../utils/sentenceSplitter';
 import type { BookParagraph } from '../store/libraryStore';
 
 /** Повне видалення даних книги з books.db (глави + переклади). Викликається з libraryStore.removeBook. */
@@ -55,17 +54,6 @@ export function getBookParagraphs(
       .trim();
     // один paragraph = одна глава-секція; index = ch.idx (глобальний)
     out.push({ index: ch.idx, original: plain });
-  }
-  return out;
-}
-
-/** Речення книги з глобальним ключем paraIndex*1000+si (як у Reader). */
-export function getBookSentences(bookId: string): { original: string; index: number }[] {
-  const dbChapters = getBookChapters(bookId);
-  const out: { original: string; index: number }[] = [];
-  for (const ch of dbChapters) {
-    const plain = stripHtmlToText(ch.contentHtml);
-    splitIntoSegments(plain).forEach((s, si) => out.push({ original: s, index: ch.idx * 1000 + si }));
-  }
-  return out;
-}
+      }
+      return out;
+    }

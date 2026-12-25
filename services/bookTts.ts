@@ -26,20 +26,3 @@ export function onTtsState(cb: (state: string) => void) {
   stateCb = cb;
   ensureRegistered();
 }
-
-export function ttsPlay(paragraphs: string[], lang: string) {
-  ensureRegistered();
-  NativeBookTTS?.speak(paragraphs.filter((p) => p && p.trim().length > 0), lang);
-}
-export function ttsPause() {
-  NativeBookTTS?.pause();
-}
-export function ttsResume() {
-  NativeBookTTS?.resume();
-}
-export function ttsStop() {
-  NativeBookTTS?.stop();
-}
-export function ttsIsSpeaking(): boolean {
-  return NativeBookTTS?.isSpeaking() ?? false;
-}

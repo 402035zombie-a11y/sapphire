@@ -175,7 +175,3 @@ export function clearByBook(bookId: string): void {
 export function clearAll(): void {
   getBooksDb().runSync(`DELETE FROM dict_entries`);
 }
-
-export function countEntries(): number {
-  return (getBooksDb().getFirstSync(`SELECT COUNT(*) AS n FROM dict_entries`) as { n: number }).n;
-}
