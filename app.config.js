@@ -3,14 +3,23 @@ const APP_NAME = process.env.EXPO_PUBLIC_APP_NAME || "Sapphire";
 const ADMOB_APP_ID = "ca-app-pub-5113967448800652~8371247908";
 const ADMOB_BANNER_ID = "ca-app-pub-5113967448800652/4712038644";
 const ADMOB_REWARDED_ID = "ca-app-pub-5113967448800652/1663349260";
+const { execSync } = require("child_process");
+function gitCount() {
+  try { return parseInt(execSync("git rev-list --count HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(), 10); }
+  catch (e) { return 0; }
+}
+const COMMIT_COUNT = gitCount();
+const FALLBACK_VERSION_CODE = 402;
+const VERSION_CODE = COMMIT_COUNT > 0 ? COMMIT_COUNT : FALLBACK_VERSION_CODE;
+const VERSION_NAME = `2.2.${VERSION_CODE}`;
 module.exports = {
-  name: APP_NAME, slug: "sapphire", version: "2.2.402",
+  name: APP_NAME, slug: "sapphire", version: VERSION_NAME,
   orientation: "user", userInterfaceStyle: "automatic", newArchEnabled: true, scheme: "sapphire",
   privacyPolicyUrl: "https://402035zombie-a11y.github.io/sapphire/docs/privacy-policy.html",
   icon: "./assets/icon.png",
   splash: { image: "./assets/splash.png", resizeMode: "contain", backgroundColor: "#1A1D22" },
   assetBundlePatterns: ["**/*"],
-  android: { package: PACKAGE, versionCode: 402, permissions: ["INTERNET", "ACCESS_NETWORK_STATE", "VIBRATE"], adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#000000" }, softwareKeyboardLayoutMode: "pan" },
+  android: { package: PACKAGE, versionCode: VERSION_CODE, permissions: ["INTERNET", "ACCESS_NETWORK_STATE", "VIBRATE"], adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#000000" }, softwareKeyboardLayoutMode: "pan" },
   plugins: [
     ["expo-build-properties", {
       android: {
