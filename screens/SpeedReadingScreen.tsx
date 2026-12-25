@@ -18,6 +18,7 @@ import Icon from '../components/Icon';
 import SupportButton from '../components/SupportButton';
 import { surface } from '../theme/neu';
 import { useT } from '../i18n';
+import { tickerDurationMs, tickerEndX, tickerProgress, tickerStartX } from '../utils/ticker';
 
 const ABBREV = /^(т\.к|т\.е|т\.д|др|пр|им|т\.п|п\.п|с\.р|г\.г|в\.т|ч\.л|т\.н|п\.с|с\.ш|ю\.ш|з\.г|вв|н\.э|пр\.-т|ст)$/i;
 const OPEN_PUNCT = /^[("\u201C\[]/;
@@ -256,42 +257,51 @@ export default function SpeedReadingScreen() {
   const [tickerTranslateX, setTickerTranslateX] = useState(0);
 
   useEffect(() => {
-    if (variant !== 'ticker') return;
-    if (!playing) return;
-    if (tickerWidth <= 0 || tickerTextWidth <= 0) return;
-    const total = Math.max(2000, Math.round((words.length / wpm) * 60000));
-    const startPos = posRef.current >= words.length - 1 ? 0 : posRef.current;
-    const fromT = startPos / Math.max(1, words.length - 1);
-    tickerFrom.current = tickerDir === 'rtl' ? tickerWidth - fromT * (tickerWidth + tickerTextWidth) : -fromT * (tickerWidth + tickerTextWidth);
-    tickerTo.current = tickerDir === 'rtl' ? -tickerTextWidth : tickerWidth;
-    tickerDuration.current = total;
-    tickerStart.current = performance.now();
-    let cancelled = false;
+      if (variant !== 'ticker') return;
+      if (!playing) return;
+      if (tickerWidth <= 0 || tickerTextWidth <= 0) return;
+      const total = tickerDurationMs(words.length, wpm);
+      const startPos = posRef.current >= words.length - 1 ? 0 : posRef.current;
+      const from = tickerStartX({
+        dir: tickerDir,
+        width: tickerWidth,
+        textWidth: tickerTextWidth,
+        startPos,
+        wordCount: words.length,
+      });
+      const to = tickerEndX(tickerDir, tickerTextWidth, tickerWidth);
+      tickerFrom.current = from;
+      tickerTo.current = to;
+      tickerDuration.current = total;
+      tickerStart.current = performance.now();
+      // Одна синхронизация стиля на запуск, а не на каждый кадр: нативный transform
+      // уже анимируется через setNativeProps, лишний setState на кадр пересобирал
+      // весь экран 60 раз/сек. Один апдейт держит style согласованным с нативом
+      // (первый кадр, пауза, поворот экрана) без ре-рендера во время анимации.
+      setTickerTranslateX(from);
+      let cancelled = false;
 
-    const step = () => {
-      if (cancelled) return;
-      const now = performance.now();
-      const t = Math.min(1, (now - tickerStart.current) / tickerDuration.current);
-      const eased = t;
-      const x = tickerFrom.current + (tickerTo.current - tickerFrom.current) * eased;
-      tickerRef.current?.setNativeProps({ style: { transform: [{ translateX: x }] } });
-      setTickerTranslateX(x);
-      if (t >= 1) {
-        if (posRef.current >= words.length - 1) {
-          setPos(words.length - 1);
-          setPlaying(false);
+      const step = (now: number) => {
+        if (cancelled) return;
+        const t = tickerProgress(now, tickerStart.current, tickerDuration.current);
+        const x = tickerFrom.current + (tickerTo.current - tickerFrom.current) * t;
+        tickerRef.current?.setNativeProps({ style: { transform: [{ translateX: x }] } });
+        if (t >= 1) {
+          if (posRef.current >= words.length - 1) {
+            setPos(words.length - 1);
+            setPlaying(false);
+          }
+          return;
         }
-        return;
-      }
+        tickerRAF.current = requestAnimationFrame(step);
+      };
       tickerRAF.current = requestAnimationFrame(step);
-    };
-    tickerRAF.current = requestAnimationFrame(step);
-    return () => {
-      cancelled = true;
-      if (tickerRAF.current != null) cancelAnimationFrame(tickerRAF.current);
-      tickerRAF.current = null;
-    };
-  }, [variant, playing, wpm, words.length, tickerWidth, tickerTextWidth, tickerDir]);
+      return () => {
+        cancelled = true;
+        if (tickerRAF.current != null) cancelAnimationFrame(tickerRAF.current);
+        tickerRAF.current = null;
+      };
+    }, [variant, playing, wpm, words.length, tickerWidth, tickerTextWidth, tickerDir]);
 
   return (
     <View style={{ flex: 1 }}>
