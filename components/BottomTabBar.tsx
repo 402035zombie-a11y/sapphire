@@ -2,12 +2,12 @@
 // Неоморфный плавающий таб-бар (dock): выпуклый контейнер + активный таб ВЫПУКЛЫЙ (raised), неактивные ВДАВЛЕНЫ (inset).
 // Подпись — СПРАВА от значка (горизонтально), чтобы текст не обрезался.
 // Когда места не хватает (узкий экран) — только значки.
-import React from 'react';
+
 import { View, Text, TouchableOpacity } from 'react-native';
 import Icon from './Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 import { FONTS } from '../theme/constants';
 
 type RouteName = 'Library' | 'Dictionary' | 'Training';

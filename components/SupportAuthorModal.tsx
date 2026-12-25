@@ -2,8 +2,8 @@
 // Окно поддержки: показывается при открытии книги (с задержкой, см. ReaderScreen).
 // Варианты: посмотреть рекламу, задонатить (убирает рекламу навсегда), или закрыть.
 // Чтение не блокируется. Адаптивное окно.
-import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+
+import { Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';
 import { useAdaptive } from '../theme/useAdaptive';

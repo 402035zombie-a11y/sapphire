@@ -4,8 +4,8 @@
 // только контент-панель. Список скроллится внутри (flex + ScrollView), чтобы
 // модалка вмещалась в любой экран и не сползала.
 import ModalSheet from '../components/ModalSheet';
-import React, { useState, useMemo } from 'react';
-import { View, Text, TouchableOpacity, TextInput, ScrollView, Pressable, useWindowDimensions } from 'react-native';
+import { useState, useMemo } from 'react';
+import { View, Text, TouchableOpacity, TextInput, ScrollView, useWindowDimensions } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { useT } from '../i18n';

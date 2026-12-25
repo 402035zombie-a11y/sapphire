@@ -7,7 +7,7 @@
  *  - Експорт в Anki — share-intent TSV (word\tdefinition), без прив'язки до БД Anki (spec 3.7).
  *  - Це ізольований модуль; UI-екран колоди (FlashList) робиться в етапі E7-UI.
  */
-import * as SQLite from 'expo-sqlite';
+
 import { getBooksDb } from './db';
 
 interface CardRow {

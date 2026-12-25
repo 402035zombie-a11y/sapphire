@@ -1,10 +1,10 @@
 // components/Toggle.tsx
 // Тумблер (switch) для настроек. Размер масштабируется под экран. Неоморфический.
-import React from 'react';
+
 import { TouchableOpacity, View } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 
 export default function Toggle({ value, onValueChange }: { value: boolean; onValueChange: (v: boolean) => void }) {
   const theme = useTheme();

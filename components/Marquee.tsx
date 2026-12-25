@@ -1,7 +1,7 @@
 // components/Marquee.tsx
 // Бегущая строка для длинных названий. На web — CSS-анимация (дубликат текста для зацикливания),
 // запускается ТОЛЬКО если текст шире контейнера. На native — обычная обрезка с троеточием.
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { View, Text, StyleSheet, Platform, LayoutChangeEvent } from 'react-native';
 
 export default function Marquee({

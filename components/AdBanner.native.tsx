@@ -1,7 +1,7 @@
 // components/AdBanner.native.tsx  (NATIVE version — platform-specific)
 // Реальний AdMob банер (react-native-google-mobile-ads 15.x API).
 // Lazy require: модуль може бути відсутнім у dev-client білді → не падаємо на старті.
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import Constants from 'expo-constants';
 

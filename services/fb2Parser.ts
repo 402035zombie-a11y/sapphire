@@ -1,7 +1,7 @@
 // services/fb2Parser.ts
 // FB2 (FictionBook 2.0) — XML. Извлекаем текст из <body> (пропуская notes),
 // разбиваем на параграфы по <p>/<empty-line>/<title>.
-import * as FileSystem from 'expo-file-system';
+
 import { decodeHtmlEntities } from '../utils/htmlEntities';
 
 export interface Fb2ParseResult {

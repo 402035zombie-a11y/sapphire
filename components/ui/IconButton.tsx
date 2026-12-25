@@ -2,7 +2,7 @@
 // Металлическая кнопка с иконкой. Заменяет дубли
 // <TouchableOpacity style={[surface(theme, 'circle'|'inset'|'primary', {size}), ...]}><Icon .../></TouchableOpacity>.
 // variant: 'circle' (выпуклая круглая) | 'inset' (вдавленная) | 'primary' (залитая accent).
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { TouchableOpacity, ViewStyle } from 'react-native';
 import Icon, { IconName } from '../Icon';
 import { useTheme } from '../../theme/ThemeContext';

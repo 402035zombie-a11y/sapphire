@@ -11,7 +11,7 @@ import { useSettingsStore } from '../store/settingsStore';
 import { ThemeMode } from '../theme/themes';
 import Icon from '../components/Icon';
 import { FONTS } from '../theme/constants';
-import { neuInset, neuRaised, neuCircle , surface } from '../theme/neu';
+import { surface } from '../theme/neu';
 import { useT } from '../i18n';
 
 interface Props {

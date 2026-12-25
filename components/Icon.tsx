@@ -1,7 +1,7 @@
 // components/Icon.tsx
 // Собственные SVG-иконки (без шрифтов) — рендерятся везде (web/native), без «неизвестных значков».
 import React, { memo } from 'react';
-import Svg, { Path, Circle, Line, Rect, Polygon, G } from 'react-native-svg';
+import Svg, { Path, Circle, Line, Rect, Polygon } from 'react-native-svg';
 import { TouchableOpacity } from 'react-native';
 
 export type IconName =

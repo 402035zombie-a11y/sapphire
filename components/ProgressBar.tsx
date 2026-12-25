@@ -1,10 +1,10 @@
 // components/ProgressBar.tsx
 // Шкала загрузки (0..1). Неоморфическая «утопленная дорожка» + заливка primary.
-import React from 'react';
+
 import { View } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 
 export default function ProgressBar({ progress }: { progress: number }) {
   const p = Math.max(0, Math.min(1, progress));

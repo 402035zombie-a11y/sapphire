@@ -1,7 +1,7 @@
 // components/TranslationLimitsModal.tsx
 // Модалка-сповіщення: усі провайдери перекладу вичерпали ліміти.
 // Показує по кожному провайдеру час поновлення ліміту і кнопку «Спробувати знову».
-import React from 'react';
+
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';

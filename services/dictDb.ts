@@ -7,7 +7,7 @@
  * Стратегія рендеру: DictionaryScreen читає ПОВНИЙ список через getAllEntries()
  * один раз на екрані (швидко: ~200k рядків < 300ms з індексом), фільтри/сорт — локально.
  */
-import * as SQLite from 'expo-sqlite';
+
 import { getBooksDb } from './db';
 
 export interface DictRow {

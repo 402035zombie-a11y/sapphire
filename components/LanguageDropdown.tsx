@@ -1,14 +1,14 @@
 // components/LanguageDropdown.tsx
 // Выпадающий список выбора языка перевода (dropdown под кнопкой, без Modal/затемнения).
 // Неоморфизм. Закрывается по выбору или клику вне (через onClose из родителя).
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, Text, TouchableOpacity, TextInput, ScrollView, Modal, Pressable } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { useT } from '../i18n';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 import { LANGUAGES, LangOption } from '../utils/languages';
-import Icon from './Icon';
+
 
 interface Props {
   value: string;

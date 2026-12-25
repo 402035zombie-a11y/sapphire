@@ -3,7 +3,7 @@
 // СТЕКОВИЙ парсер: відстежує групи {...}, повністю ВИДАЛЯЄ службові групи
 // (fonttbl, colortbl, info, stylesheet, generator, \*\*), лишає лише текст тіла.
 // Обробляє: \par → \n, \'hh (hex) і \uN? (unicode) → символи.
-import { tStatic } from '../i18n';
+
 
 export interface RtfParseResult {
   text: string;

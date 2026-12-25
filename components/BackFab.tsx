@@ -1,12 +1,12 @@
 // components/BackFab.tsx
 // Плавающая круглая кнопка «назад»: вместо пустого нативного хедера.
 // Экономит вертикальное место, но возврат остаётся доступен в любом режиме.
-import React from 'react';
+
 import { TouchableOpacity, View, Platform } from 'react-native';
 import Icon from './Icon';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 
 export default function BackFab({
   onPress,

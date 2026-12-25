@@ -1,7 +1,7 @@
 // components/ProviderToast.tsx
 // Плаваючий тост: показує перемикання провайдера перекладу через ліміт
 // та відновлення ліміту з автоматичним поверненням.
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated } from 'react-native';
 import { Text } from 'react-native';
 import { onProviderEvent, ProviderEvent } from '../services/translationProviders';

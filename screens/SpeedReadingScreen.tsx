@@ -1,8 +1,8 @@
 // screens/SpeedReadingScreen.tsx
 // RSVP-скорочтение: слова книги показываются по одному в центре с заданной скоростью (WPM).
 // Управление: play/pause, переход ±1 предложение (стрелки слева/справа), скорость — кнопки +/− и цифровой ввод (справа на уровне play/pause).
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Animated, Easing, ScrollView, useWindowDimensions } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, useWindowDimensions } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import IconButton from '../components/ui/IconButton';
 import Screen from '../components/Screen';
@@ -16,7 +16,7 @@ import { getBookParagraphs } from '../services/bookText';
 import { useSettingsStore } from '../store/settingsStore';
 import Icon from '../components/Icon';
 import SupportButton from '../components/SupportButton';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 import { useT } from '../i18n';
 
 const ABBREV = /^(т\.к|т\.е|т\.д|др|пр|им|т\.п|п\.п|с\.р|г\.г|в\.т|ч\.л|т\.н|п\.с|с\.ш|ю\.ш|з\.г|вв|н\.э|пр\.-т|ст)$/i;

@@ -5,8 +5,8 @@
 // и НЕ увеличивает счётчик слов — счётчик растёт только когда слово выучено.
 // Очередь взвешена по «редкости» (хуже выучено — чаще). Счётчик верных/неверных
 // на каждом слове берётся из trainingStore (correctCount / wrongCount / box).
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Platform, ScrollView } from 'react-native';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import * as Speech from 'expo-speech';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import IconButton from '../components/ui/IconButton';

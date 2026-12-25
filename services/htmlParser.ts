@@ -1,6 +1,6 @@
 // services/htmlParser.ts
 // HTML → чистий текст (strip тегів). Параграфи/блоки → \n.
-import { tStatic } from '../i18n';
+
 import { decodeHtmlEntities } from '../utils/htmlEntities';
 
 export interface HtmlParseResult {

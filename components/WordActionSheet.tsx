@@ -1,7 +1,7 @@
 // components/WordActionSheet.tsx
 // Попап дій по слову у звичайному режимі читання (mode='read').
 // Показує слово, озвучення слова, копіювання, переклад та кнопку збереження у словник.
-import React, { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator, Clipboard } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';

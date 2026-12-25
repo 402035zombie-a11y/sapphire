@@ -2,7 +2,7 @@
 // Донат через ЗОВНІШНЮ платіжну сторінку (без Play Billing — підтримка автора, не цифровий товар).
 // Посилання задається через EXPO_PUBLIC_DONATE_URL (eas.json env / app.config fallback).
 import Constants from 'expo-constants';
-import { Platform, Linking } from 'react-native';
+import { Linking } from 'react-native';
 
 export const DONATE_URL: string =
   (Constants.expoConfig?.extra?.donateUrl as string) ||

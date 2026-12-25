@@ -7,17 +7,7 @@ import Card from '../components/ui/Card';
 import Screen from '../components/Screen';
 import TextField from '../components/ui/TextField';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  FlatList,
-  TouchableOpacity,
-  TextInput,
-  Alert,
-  Platform,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, FlatList, TouchableOpacity, Alert } from 'react-native';
 import * as Sharing from 'expo-sharing';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
@@ -34,10 +24,10 @@ import { getBookParagraphs } from '../services/bookText';
 import { effectiveLang } from '../utils/lang';
 import { enqueueWordImport } from '../services/wordImportQueue';
 import Icon from '../components/Icon';
-import { neuShadowPad, screenBg, surface } from '../theme/neu';
+import { neuShadowPad, surface } from '../theme/neu';
 import SupportButton from '../components/SupportButton';
 import SupportAuthorModal from '../components/SupportAuthorModal';
-import { useSupportAutoOpen } from '../hooks/useSupportAutoOpen';
+
 import { useSupportStore } from '../store/supportStore';
 import { showSupportAdGuarded } from '../services/supportAd';
 import { openDonatePage } from '../services/donate';

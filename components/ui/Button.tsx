@@ -1,7 +1,7 @@
 // components/ui/Button.tsx
 // Металлическая кнопка. variant: 'primary' (выпуклая залитая) | 'inset' (вдавленная).
 // Заменяет style={[styles.x, surface(theme,'primary'|'inset',{...})]} + TouchableOpacity.
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { TouchableOpacity, Text, ViewStyle, TextStyle } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { surface } from '../../theme/neu';

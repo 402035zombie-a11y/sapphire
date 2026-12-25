@@ -1,7 +1,7 @@
 // components/AdThanksPopup.tsx
 // Всплывашка «спасибо за рекламу» после просмотра рекламы (не чаще раза в час).
 // Стиль приложения (neu surface), центрирована, адаптивная (ModalSheet center).
-import React from 'react';
+
 import { View, Text, TouchableOpacity } from 'react-native';
 import ModalSheet from './ModalSheet';
 import { useTheme } from '../theme/ThemeContext';

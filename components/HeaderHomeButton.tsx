@@ -1,11 +1,11 @@
 // components/HeaderHomeButton.tsx
 // Кнопка «на главное меню» в хедере каждого экрана (стрелка влево).
-import React from 'react';
+
 import { TouchableOpacity } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import Icon from './Icon';
-import { surface, neuShadowPad, screenBg, surfaceText } from '../theme/neu';
+import { surface } from '../theme/neu';
 
 export default function HeaderHomeButton({ navigation }: { navigation: any }) {
   const theme = useTheme();

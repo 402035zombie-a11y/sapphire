@@ -12,7 +12,7 @@
 //   panelStyle            — доп. стили панели (bg, radius)
 //   dismissable           — закрытие по тапу вне (дефолт true)
 import React from 'react';
-import { View, TouchableOpacity, Modal as RNModal, Platform } from 'react-native';
+import { View, TouchableOpacity, Modal as RNModal } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';

@@ -1,6 +1,6 @@
 // components/OpenModeModal.tsx
 // Попап при открытии книги: выбор режима чтения.
-import React from 'react';
+
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';

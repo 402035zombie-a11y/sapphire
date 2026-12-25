@@ -2,8 +2,8 @@
 // Модалка настроек ВСЕГО ПРИЛОЖЕНИЯ (не ридера): тема, язык перевода, бэкенд, ключ, бэкап.
 // Шрифты/отступы ридера живут внутри ридера (FontSettingsSheet) — здесь их нет.
 import ModalSheet from '../components/ModalSheet';
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, ScrollView, Platform, Alert } from 'react-native';
+import { useState } from 'react';
+import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';
 import { useAdaptive } from '../theme/useAdaptive';
@@ -13,7 +13,7 @@ import { useDictionaryStore } from '../store/dictionaryStore';
 import { useT } from '../i18n';
 import { THEME_ORDER, THEME_LABELS, ThemeMode } from '../theme/themes';
 import { LANGUAGES } from '../utils/languages';
-import { neuInset, neuPrimary, neuCircle, neuShadowPad , surface } from '../theme/neu';
+import { neuShadowPad, surface } from '../theme/neu';
 import Icon from './Icon';
 import LanguagePicker from './LanguagePicker';
 

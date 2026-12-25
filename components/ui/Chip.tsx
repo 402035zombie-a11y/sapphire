@@ -1,6 +1,6 @@
 // components/ui/Chip.tsx
 // Металлический чип/тег (inset). Для языковых меток, бейджей и т.п.
-import React from 'react';
+
 import { View, Text, ViewStyle, TextStyle } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { surface } from '../../theme/neu';

@@ -1,6 +1,6 @@
 // components/ui/TextField.tsx
 // Металлическое поле ввода (inset). Заменяет TextInput с surface(theme,'inset',{radius}).
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { TextInput, TextInputProps } from 'react-native';
 import { useTheme } from '../../theme/ThemeContext';
 import { surface } from '../../theme/neu';

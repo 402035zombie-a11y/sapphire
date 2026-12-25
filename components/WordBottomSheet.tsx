@@ -1,6 +1,6 @@
 // components/WordBottomSheet.tsx
 // Модальне вікно слова: заголовок + озвучення + копіювання + переклад + контекст + кнопка збереження
-import React, { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator, ScrollView, Clipboard } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';

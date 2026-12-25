@@ -1,6 +1,6 @@
 // components/SpeedVariantModal.tsx
 // Модальне вікно вибору варіанта скорочитання: RSVP (Класичний) або Ticker (Рядок, що біжить)
-import React from 'react';
+
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../theme/ThemeContext';
 import { FONTS } from '../theme/constants';

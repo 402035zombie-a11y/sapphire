@@ -8,28 +8,17 @@ import ModalSheet from '../components/ModalSheet';
 import Screen from '../components/Screen';
 import TextField from '../components/ui/TextField';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  useWindowDimensions,
-  ActivityIndicator,
-  TouchableOpacity,
-ScrollView,
-  TextInput,
-  Alert,
-} from 'react-native';
+import { View, Text, FlatList, StyleSheet, useWindowDimensions, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import Icon from '../components/Icon';
+
 import LanguageDropdown from '../components/LanguageDropdown';
 import { useTheme } from '../theme/ThemeContext';
 import { useT } from '../i18n';
 import { useAdaptive } from '../theme/useAdaptive';
 import { surface } from '../theme/neu';
-import { SIZES, FONTS } from '../theme/constants';
+import { FONTS } from '../theme/constants';
 import { useLibraryStore } from '../store/libraryStore';
-import { BookParagraph } from '../store/libraryStore';
+
 import { useSettingsStore } from '../store/settingsStore';
 import { useSupportStore } from '../store/supportStore';
 import { getReaderSentences, clearReaderSentencesCache, ReaderSentences } from '../services/readerSentences';

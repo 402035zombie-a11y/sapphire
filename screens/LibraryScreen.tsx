@@ -1,15 +1,6 @@
 // screens/LibraryScreen.tsx
 import React, { useState, useLayoutEffect, useMemo, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-  Platform,
-  TextInput,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Icon from '../components/Icon';
 import ModalSheet from '../components/ModalSheet';
@@ -26,17 +17,17 @@ import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { importBook } from '../services/bookImport';
 import { parserClient, ParserFormat } from '../services/parserClient';
-import { parseTxt } from '../services/txtParser';
+
 import { parseFb2Text } from '../services/fb2Parser';
 import { splitIntoSentences } from '../utils/sentenceSplitter';
 import { extractSections } from '../utils/sections';
 import { langName } from '../utils/languages';
-import { buildBookDictionary } from '../services/bookDictionaryService';
+
 import { enqueueWordImport, useWordImportStore } from '../services/wordImportQueue';
 import LanguagePicker from '../components/LanguagePicker';
 import ProgressBar from '../components/ProgressBar';
 import IconButton from '../components/ui/IconButton';
-import { neuShadowPad, screenBg, surface } from '../theme/neu';
+import { surface } from '../theme/neu';
 import OpenModeModal from '../components/OpenModeModal';
 import SpeedVariantModal from '../components/SpeedVariantModal';
 import AppSettingsModal from '../components/AppSettingsModal';
