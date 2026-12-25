@@ -33,11 +33,4 @@ export default function Screen({
   );
 }
 
-const styles = StyleSheet.create({
-  content: {
-    flex: 1,
-    width: '100%',
-    maxWidth: undefined, // переопределяется через contentStyle (a.contentMaxW)
-    alignSelf: 'center',
-  },
-});
+

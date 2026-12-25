@@ -35,7 +35,7 @@ import { openDonatePage } from '../services/donate';
 import { surface, neuShadowPad } from '../theme/neu';
 import { FONTS } from '../theme/constants';
 
-const TARGET_STREAK = 5;
+
 
 function normalize(s: string): string {
   return s.trim().toLowerCase().replace(/[.,!?;:]/g, '');

@@ -133,7 +133,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
 };
 
 // Контуры (stroke) для гравировки (engrave) — ВИДАЛЕНО (користувач: контрастна обводка неприємна)
-const PATHS_D: Partial<Record<IconName, string>> = {};
+
 
 function Icon({ name, size = 24, color = '#000', onPress }: { name: IconName; size?: number; color?: string; onPress?: () => void }) {
   const svg = (

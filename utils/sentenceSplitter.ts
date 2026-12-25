@@ -15,11 +15,7 @@ export function isListItem(s: string): boolean {
 }
 
 // пункт списка может идти не с начала строки (перед ним вводной текст + перенос строки)
-function hasListMarker(s: string): boolean {
-  const t = s.trim();
-  if (isListItem(t)) return true;
-  return /\n\s*(?:(?:\d+|[a-zA-Z]|[ivxlcdm]+|[IVXLCDM]+)[.)]|[-*•‣▪·◦▪])\s/.test(s);
-}
+
 
 // Перевірка, чи починається сегмент text[start..] з маркера списку (БЕЗ slice).
 function hasListMarkerAt(text: string, start: number): boolean {

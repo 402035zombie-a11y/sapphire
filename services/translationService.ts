@@ -42,45 +42,7 @@ export function translationErrorMessage(error: unknown): string {
   return 'Translation failed. Check connection and retry.';
 }
 
-async function viaGoogleGtx(text: string, from: LangCode, to: LangCode): Promise<TranslateResult> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TRANSLATE_TIMEOUT_MS);
-  const url =
-    `https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=${from}&tl=${to}&q=${encodeURIComponent(text)}`;
 
-  try {
-    const res = await fetch(url, { signal: controller.signal });
-    if (!res.ok) {
-      throw new TranslationError(errorKindFromStatus(res.status), `Google GTX translation failed: ${res.status}`, res.status);
-    }
-
-    let data: any;
-    try {
-      data = await res.json();
-    } catch (e) {
-      throw new TranslationError('parse', 'Could not parse translation response');
-    }
-
-    const translated = Array.isArray(data?.[0])
-      ? (data[0] as Array<[string]>).map((seg) => (seg && seg[0] ? seg[0] : '')).join('').trim()
-      : '';
-
-    if (!translated) {
-      throw new TranslationError('empty', 'Translation response was empty');
-    }
-
-    const detected = (data[2] as LangCode) ?? undefined;
-    return { text: translated, detectedSourceLang: detected };
-  } catch (e: any) {
-    if (e?.name === 'AbortError') {
-      throw new TranslationError('timeout', 'Translation request timed out');
-    }
-    if (e instanceof TranslationError) throw e;
-    throw new TranslationError('network', e?.message || 'Translation network failure');
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 export async function translate(text: string, from: LangCode, to: LangCode): Promise<TranslateResult> {
   if (!text.trim()) return { text: '' };

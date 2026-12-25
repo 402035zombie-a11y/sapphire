@@ -72,9 +72,7 @@ const WIN1252_MAP: Record<number, number> = {
   0x9F: 0x0178, // Ÿ
 };
 
-function win1252ToUnicode(code: number): number {
-  return WIN1252_MAP[code] ?? code;
-}
+
 
 // ---- Windows-1251 (кирилиця) → Unicode ----
 const WIN1251_MAP: Record<number, number> = (() => {

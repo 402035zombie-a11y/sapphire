@@ -56,29 +56,7 @@ function isWordToken(tok: string): boolean {
 
 // Підсвітка збігів пошуку ОДНИМ Text (без токенізації → пробіли зберігаються).
 // Повертає масив React-елементів: звичайний текст + <Text> з highlight для збігів.
-function highlightMatches(text: string, query: string, theme: any): React.ReactNode[] {
-  if (!query) return [text];
-  const lower = text.toLowerCase();
-  const q = query.toLowerCase();
-  const parts: React.ReactNode[] = [];
-  let i = 0;
-  let key = 0;
-  while (i < text.length) {
-    const idx = lower.indexOf(q, i);
-    if (idx === -1) {
-      parts.push(text.slice(i));
-      break;
-    }
-    if (idx > i) parts.push(text.slice(i, idx));
-    parts.push(
-      <Text key={key++} style={{ backgroundColor: theme.highlight, color: theme.readerText }}>
-        {text.slice(idx, idx + q.length)}
-      </Text>,
-    );
-    i = idx + q.length;
-  }
-  return parts;
-}
+
 
 function SentenceRow({
   index,
