@@ -278,4 +278,5 @@ export const srDict: Record<string, string> = {
   "Thanks for watching an ad": "Хвала на гледању рекламе",
   "You will not see this message for one hour.": "Нећете видити ову поруку следеће сата.",
   "OK": "OK",
+  '6 hours without ads': '6 сати без рекламе',
 };

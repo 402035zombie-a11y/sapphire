@@ -278,4 +278,5 @@ export const svDict: Record<string, string> = {
   "Thanks for watching an ad": "Tack för att du tittade på en annons",
   "You will not see this message for one hour.": "Du kommer inte att se det meddelandet i en timme.",
   "OK": "OK",
+  '6 hours without ads': '6 timmar utan annonser',
 };

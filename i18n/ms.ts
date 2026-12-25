@@ -278,4 +278,5 @@ export const msDict: Record<string, string> = {
   "Thanks for watching an ad": "Terima kasih telah menonton iklan",
   "You will not see this message for one hour.": "Anda tidak akan melihat mesej ini selama sejam.",
   "OK": "OK",
+  '6 hours without ads': '6 jam tanpa iklan',
 };

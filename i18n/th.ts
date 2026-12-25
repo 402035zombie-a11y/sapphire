@@ -282,4 +282,5 @@ export const thDict: Record<string, string> = {
   "Thanks for watching an ad": "ขอบคุณที่ดูโฆษณา",
   "You will not see this message for one hour.": "คุณจะไม่เห็นข้อความนี้เป็นเวลาหนึ่งชั่วโมง",
   "OK": "OK",
+  '6 hours without ads': '6 ชั่วโมงไม่มีโฆษณา',
 };

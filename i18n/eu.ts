@@ -278,4 +278,5 @@ export const euDict: Record<string, string> = {
   "Thanks for watching an ad": "Eskerrik asko ikusi bat iragudi",
   "You will not see this message for one hour.": "Ez du mezu hau ikusiko ordubete zuretan.",
   "OK": "OK",
+  '6 hours without ads': '6 ordu adsinkapin',
 };

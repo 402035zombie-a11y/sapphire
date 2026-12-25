@@ -278,4 +278,5 @@ export const arDict: Record<string, string> = {
   "Thanks for watching an ad": "شكراً على مشاهدة الإعلان",
   "You will not see this message for one hour.": "لن ترى هذه الرسالة لمدة ساعة.",
   "OK": "موافق",
+  '6 hours without ads': '6 ساعات دون إعلانات',
 };

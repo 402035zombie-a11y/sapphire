@@ -278,4 +278,5 @@ export const heDict: Record<string, string> = {
   "Thanks for watching an ad": "תודה שראיתם פרסום",
   "You will not see this message for one hour.": "לא תראו את ההודעה הזאת במשך שעה.",
   "OK": "סביר",
+  '6 hours without ads': '6 שעות בלי פרסומות',
 };

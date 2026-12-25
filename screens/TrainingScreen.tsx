@@ -31,7 +31,7 @@ import SupportButton from '../components/SupportButton';
 import SupportAuthorModal from '../components/SupportAuthorModal';
 import { useSupportAutoOpen } from '../hooks/useSupportAutoOpen';
 import { useSupportStore } from '../store/supportStore';
-import { showSupportAd } from '../services/monetization';
+import { showSupportAdGuarded } from '../services/supportAd';
 import { openDonatePage } from '../services/donate';
 import { surface, neuShadowPad } from '../theme/neu';
 import { FONTS } from '../theme/constants';
@@ -154,7 +154,7 @@ export default function TrainingScreen() {
   }), [a, theme]);
 
   const [started, setStarted] = useState(false);
-  const [mode, setMode] = useState<'quiz' | 'type' | 'tf' | 'cloze'>('quiz');
+  const [mode, setMode] = useState<'quiz' | 'type' | 'tf' | 'cloze'>('tf');
   // Напрямок тренування — ОКРЕМО для кожного режиму:
   // forward = слово → переклад, reverse = переклад → слово
   const [directions, setDirections] = useState<Record<string, boolean>>({
@@ -179,11 +179,12 @@ export default function TrainingScreen() {
   useSupportAutoOpen(() => setSupportOpen(true), { surface: 'training', sessionAnswers: stats.correct + stats.wrong });
   const onSupportConfirm = async () => {
     setSupportOpen(false);
-    const ok = await showSupportAd();
+    const ok = await showSupportAdGuarded();
     if (ok) useSupportStore.getState().markAdWatched();
   };
   const onDonate = () => {
     setSupportOpen(false);
+    useSupportStore.getState().setDontShowSupport(true);
     openDonatePage();
   };
   const onSupportDismiss = () => {
@@ -640,12 +641,12 @@ export default function TrainingScreen() {
         {/* Режими тренувань */}
         <View style={{ gap: a.gap }}>
           {([
+            { mode: 'tf' as const, label: finished ? t("Again: true or false") : t("True or false"),
+              sub: t("Is this the right translation?") },
             { mode: 'quiz' as const, label: finished ? t("Again: multiple choice") : t("Multiple choice"),
               sub: t("Find the translation among 4 cards") },
             { mode: 'type' as const, label: finished ? t("Again: typing") : t("Type the translation"),
               sub: t("Type the translation manually") },
-            { mode: 'tf' as const, label: finished ? t("Again: true or false") : t("True or false"),
-              sub: t("Is this the right translation?") },
             { mode: 'cloze' as const, label: finished ? t("Again: fill the blank") : t("Fill the blank"),
               sub: t("Pick translation from sentence context") },
           ] as const).map(({ mode: m, label, sub }) => (

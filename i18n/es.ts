@@ -278,4 +278,5 @@ export const esDict: Record<string, string> = {
   "Thanks for watching an ad": "Gracias por ver un anuncio",
   "You will not see this message for one hour.": "No verás este mensaje durante una hora.",
   "OK": "Aceptar",
+  '6 hours without ads': '6 horas sin anuncios',
 };

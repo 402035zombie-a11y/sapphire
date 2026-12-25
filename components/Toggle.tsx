@@ -15,7 +15,7 @@ export default function Toggle({ value, onValueChange }: { value: boolean; onVal
 
   return (
     <TouchableOpacity
-      activeOpacity={0.9}
+      activeOpacity={1}
       onPress={() => onValueChange(!value)}
       hitSlop={8}
       style={[

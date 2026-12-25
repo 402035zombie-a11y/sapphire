@@ -278,4 +278,5 @@ export const hrDict: Record<string, string> = {
   "Thanks for watching an ad": "Hvala za gledanje reklame",
   "You will not see this message for one hour.": "Ovaj poruku nećete vidjeti sljedeći sat.",
   "OK": "OK",
+  '6 hours without ads': '6 satima bez oglasa',
 };

@@ -278,4 +278,5 @@ export const viDict: Record<string, string> = {
   "Thanks for watching an ad": "Cảm ơn bạn đã xem quảng cáo",
   "You will not see this message for one hour.": "Bạn sẽ không thấy thông báo này trong một giờ.",
   "OK": "OK",
+  '6 hours without ads': '6 giờ không quảng cáo',
 };

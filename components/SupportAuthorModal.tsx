@@ -54,7 +54,7 @@ export default function SupportAuthorModal({
         {/* На очень низком landscape иконку прячем — экономим вертикаль */}
         {!(a.landscape && a.height < 420) && <Icon name="heart" size={a.fab()} color={theme.primaryText} />}
         <Text style={{ fontSize: a.h2, fontFamily: FONTS.bold, color: theme.primaryText, marginTop: 10, textAlign: 'center' }}>
-          {t("Support the author")}
+          {t("6 hours without ads")}
         </Text>
         <Text
           style={{

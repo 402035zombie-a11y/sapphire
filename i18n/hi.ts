@@ -278,4 +278,5 @@ export const hiDict: Record<string, string> = {
   "Thanks for watching an ad": "विज्ञापन देखने के लिए धन्यवाद",
   "You will not see this message for one hour.": "आप एक घंटे तक यह संदेश नहीं देखेंगे।",
   "OK": "ठीक है",
+  '6 hours without ads': '6 घंटे बिना विज्ञापन',
 };

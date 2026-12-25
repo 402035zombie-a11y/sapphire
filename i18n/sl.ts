@@ -278,4 +278,5 @@ export const slDict: Record<string, string> = {
   "Thanks for watching an ad": "Hvala za gledanje oglasov",
   "You will not see this message for one hour.": "Te sporo ne boš več videlo te sporo.",
   "OK": "OK",
+  '6 hours without ads': '6 ur brez oglasov',
 };

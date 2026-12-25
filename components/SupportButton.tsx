@@ -43,8 +43,8 @@ export default function SupportButton({
         <SupportAuthorModal
           visible={open}
           onSupport={async () => {
-            const { showSupportAd } = await import('../services/monetization');
-            await showSupportAd();
+            const { showSupportAdGuarded } = await import('../services/supportAd');
+            await showSupportAdGuarded();
             setOpen(false);
           }}
           onDonate={() => {

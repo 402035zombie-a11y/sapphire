@@ -288,4 +288,5 @@ export const deDict: Record<string, string> = {
   "Thanks for watching an ad": "Danke für das Ansehen einer Anzeige",
   "You will not see this message for one hour.": "Diese Meldung siehst du für eine Stunde nicht wieder.",
   "OK": "OK",
+  '6 hours without ads': '6 Stunden ohne Werbung',
 };

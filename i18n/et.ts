@@ -278,4 +278,5 @@ export const etDict: Record<string, string> = {
   "Thanks for watching an ad": "Täname reklaami vaatamise eest",
   "You will not see this message for one hour.": "Seda teed ei näe kunst ikka tund.",
   "OK": "OK",
+  '6 hours without ads': '6 tundi reklamita',
 };

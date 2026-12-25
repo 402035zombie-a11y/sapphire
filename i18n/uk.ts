@@ -291,4 +291,5 @@ export const ukDict: Record<string, string> = {
   "Thanks for watching an ad": "Дякуємо за перегляд реклами",
   "You will not see this message for one hour.": "Ви не побачите це повідомлення протягом години.",
   "OK": "OK",
+  '6 hours without ads': '6 годин без реклами',
 };

@@ -39,7 +39,7 @@ import SupportButton from '../components/SupportButton';
 import SupportAuthorModal from '../components/SupportAuthorModal';
 import { useSupportAutoOpen } from '../hooks/useSupportAutoOpen';
 import { useSupportStore } from '../store/supportStore';
-import { showSupportAd } from '../services/monetization';
+import { showSupportAdGuarded } from '../services/supportAd';
 import { openDonatePage } from '../services/donate';
 import { useSettingsStore } from '../store/settingsStore';
 import { useT } from '../i18n';
@@ -269,11 +269,12 @@ export default function DictionaryScreen() {
 
   const onSupportConfirm = async () => {
     setSupportOpen(false);
-    const ok = await showSupportAd();
+    const ok = await showSupportAdGuarded();
     if (ok) useSupportStore.getState().markAdWatched();
   };
   const onDonate = () => {
     setSupportOpen(false);
+    useSupportStore.getState().setDontShowSupport(true);
     openDonatePage();
   };
 

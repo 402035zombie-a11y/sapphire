@@ -35,7 +35,7 @@ import { useSupportStore } from '../store/supportStore';
 import { getReaderSentences, clearReaderSentencesCache, ReaderSentences } from '../services/readerSentences';
 import { translateMany } from '../services/translationService';
 import { saveSentenceTranslations, getSentenceTranslations, clearSentenceTranslations } from '../services/sentenceTranslationsDb';
-import { showSupportAd } from '../services/monetization';
+import { showSupportAdGuarded } from '../services/supportAd';
 import { openDonatePage } from '../services/donate';
 import { translationErrorMessage } from '../services/translationService';
 import SupportAuthorModal from '../components/SupportAuthorModal';
@@ -456,7 +456,7 @@ export default function ReaderScreen({ route }: { route: any }) {
 
   const onSupportConfirm = async () => {
     setSupportOpen(false);
-    const ok = await showSupportAd();
+    const ok = await showSupportAdGuarded();
     if (ok) useSupportStore.getState().markAdWatched();
   };
 
@@ -469,6 +469,7 @@ export default function ReaderScreen({ route }: { route: any }) {
   // Донат/підтримка: відкриваємо ЗОВНІШНЮ платіжну сторінку (без Play Billing).
   const onDonate = () => {
     setSupportOpen(false);
+    useSupportStore.getState().setDontShowSupport(true);
     openDonatePage();
   };
 

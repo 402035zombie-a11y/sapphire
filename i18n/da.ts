@@ -279,4 +279,5 @@ export const daDict: Record<string, string> = {
   "Thanks for watching an ad": "Tak for at se en reklame",
   "You will not see this message for one hour.": "Du vil ikke se denne besked i en time.",
   "OK": "OK",
+  '6 hours without ads': '6 timer uden annoncer',
 };

@@ -21,7 +21,7 @@ export default function BookmarksScreen() {
   const theme = useTheme();
   const t = useT();
   const a = useAdaptive();
-  const styles = React.useMemo(() => makeStyles(a), [a]);
+  const styles = React.useMemo(() => makeStyles(a, theme), [a, theme]);
   const book = useLibraryStore((s) => s.books.find((b) => b.id === bookId));
 
   const items = React.useMemo(() => {
@@ -85,7 +85,7 @@ export default function BookmarksScreen() {
   );
 }
 
-function makeStyles(a: ReturnType<typeof useAdaptive>) {
+function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof useTheme>) {
   return StyleSheet.create({
     title: { fontSize: a.title, fontFamily: FONTS.bold, marginBottom: 12, paddingLeft: a.fab() },
     row: { flexDirection: 'row', alignItems: 'center', paddingVertical: a.tiny ? 9 : 12, borderBottomWidth: 0.5, gap: 8 },

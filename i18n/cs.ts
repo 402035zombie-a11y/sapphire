@@ -278,4 +278,5 @@ export const csDict: Record<string, string> = {
   "Thanks for watching an ad": "Děkujeme za zhlédnutí reklamy",
   "You will not see this message for one hour.": "Tuto zprávu už nebudete vidět hodinu.",
   "OK": "OK",
+  '6 hours without ads': '6 hodin bez reklam',
 };

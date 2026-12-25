@@ -1,11 +1,10 @@
 // store/supportStore.ts
 // Флаги окна поддержки автора (попап «Watch an ad / Donate / Not now»).
-// - dontShowSupport: донат/отписка → больше не показывать (навсегда)
-// - adWatchedAt: timestamp последнего просмотра рекламы → 6 год кулдаун (после 6 год можно снова, а не навсегда/на день)
-// - lastShownTime: когда последний раз показывали → мін 6 год между показами
-// - dismissCount: отказы («Not now») → растущее затискание 6→12→24 год (cap)
-// - showsToday/lastShowDay: максимум 2 показа в сутки
-// persist → AsyncStorage (как остальные сторы).
+// - dontShowSupport: ТІЛЬКИ після донату → назавгда без реклами
+// - adFreeUntil: timestamp кінця 6-годинного ad-free нагороди після перегляду реклами
+// - dismissCount/lastDismissedAt: відмова → backoff 3,15,30,45,60 хв (ростуть)
+// - showsToday/lastShowDay: максимум 2 покази на добу
+// persist → AsyncStorage.
 import { persist } from './createStore';
 
 const todayKey = () => {
@@ -16,36 +15,33 @@ const todayKey = () => {
 interface SupportState {
   dontShowSupport: boolean;
   setDontShowSupport: (v: boolean) => void;
-  adWatchedAt: number;
+  adFreeUntil: number;
   markAdWatched: () => void;
-  lastShownTime: number;
-  markShown: () => void;
   dismissCount: number;
+  lastDismissedAt: number;
   incrementDismiss: () => void;
   showsToday: number;
   lastShowDay: string;
+  markShown: () => void;
 }
 
 export const useSupportStore = persist<SupportState>(
   (set) => ({
     dontShowSupport: false,
     setDontShowSupport: (v) => set({ dontShowSupport: v }),
-    adWatchedAt: 0,
-    markAdWatched: () => set({ adWatchedAt: Date.now() }),
-    lastShownTime: 0,
+    adFreeUntil: 0,
+    markAdWatched: () => set({ adFreeUntil: Date.now() + 6 * 60 * 60 * 1000 }),
+    dismissCount: 0,
+    lastDismissedAt: 0,
+    incrementDismiss: () =>
+      set((s) => ({ dismissCount: (s.dismissCount ?? 0) + 1, lastDismissedAt: Date.now() })),
+    showsToday: 0,
+    lastShowDay: '',
     markShown: () =>
       set((s) => {
         const t = todayKey();
-        return {
-          lastShownTime: Date.now(),
-          lastShowDay: t,
-          showsToday: s.lastShowDay === t ? (s.showsToday ?? 0) + 1 : 1,
-        };
+        return { lastShowDay: t, showsToday: s.lastShowDay === t ? (s.showsToday ?? 0) + 1 : 1 };
       }),
-    dismissCount: 0,
-    incrementDismiss: () => set((s) => ({ dismissCount: (s.dismissCount ?? 0) + 1 })),
-    showsToday: 0,
-    lastShowDay: '',
   }),
   { name: 'sapphire-support', legacyName: 'bookreader-support' },
 );

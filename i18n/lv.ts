@@ -278,4 +278,5 @@ export const lvDict: Record<string, string> = {
   "Thanks for watching an ad": "Paldies par reklmas skatīšanu",
   "You will not see this message for one hour.": "Šo ziņu vēlēsies redzēt vienu stundu.",
   "OK": "OK",
+  '6 hours without ads': '6 stundas bez reklām',
 };

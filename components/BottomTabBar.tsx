@@ -69,7 +69,7 @@ export default function BottomTabBar({ state, descriptors, navigation }: any) {
         return (
           <TouchableOpacity
             key={route.key}
-            activeOpacity={0.85}
+            activeOpacity={1}
             onPress={() => navigation.navigate(route.name)}
             style={{
               flex: 1,

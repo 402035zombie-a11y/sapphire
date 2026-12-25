@@ -278,4 +278,5 @@ export const skDict: Record<string, string> = {
   "Thanks for watching an ad": "Ďakujeme za pozretie reklamy",
   "You will not see this message for one hour.": "Túto správu už nebudete vidieť hodinu.",
   "OK": "OK",
+  '6 hours without ads': '6 hodín bez reklám',
 };
