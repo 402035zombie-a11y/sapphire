@@ -144,7 +144,8 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
     // E3: текст → books.db.chapters (інакше Reader/SpeedReading/Bookmarks не побачать книгу).
     if (sourceUri && draftIdRef.current) {
       importBook(sourceUri, 'txt', undefined, draftIdRef.current).catch((e) => {
-        console.warn('[bookImport] failed (non-fatal):', e);
+        console.warn('[bookImport] failed:', e);
+        failBookImport(draftIdRef.current, String(e?.message || e));
       });
     }
   };
@@ -310,7 +311,8 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
       // E3: parse-once → books.db.chapters (для миттєвого повторного відкриття).
       // id той самий, що піде в store (draftBookId) — інакше Reader не знайде глави в БД.
       if (realId) importBook(asset.uri, format, undefined, realId).catch((e) => {
-        console.warn('[bookImport] failed (non-fatal):', e);
+        console.warn('[bookImport] failed:', e);
+        failBookImport(realId, String(e?.message || e));
       });
     } catch (e: any) {
       Alert.alert(t('Error reading file'), e?.message ?? String(e));
