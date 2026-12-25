@@ -298,6 +298,7 @@ export async function translateWithFailover(
 
   const errors: string[] = [];
   let fromLabel = '';
+  let echoFallback: ProviderResult | null = null;
   for (const p of PROVIDERS) {
     const s = getState(p.id, p.limit);
 
@@ -317,13 +318,14 @@ export async function translateWithFailover(
 
     try {
       const r = await p.fn(payload, from, to);
-      // Сповіщення: якщо основний провайдер був у cooldown і ми дійшли сюди —
-      // це фактичне переключення на резервний канал.
-      if (fromLabel) {
-        emit({ type: 'switched', fromLabel, toLabel: p.label, resetAtMs: Date.now() });
-      }
       markSuccess(p.id);
-      return { text: r.text, detectedSourceLang: r.detected, provider: p.id };
+      // Результат == вхід (екхо / невідоме слово) — НЕ приймаємо як переклад,
+      // йдемо далі по провайдерам; перше ехо запам'ятовуємо як fallback.
+      const trimmed = r.text.trim();
+      const isEcho = trimmed.length > 0 && trimmed.toLowerCase() === text.trim().toLowerCase();
+      if (fromLabel) emit({ type: 'switched', fromLabel, toLabel: p.label, resetAtMs: Date.now() });
+      if (!isEcho) return { text: r.text, detectedSourceLang: r.detected, provider: p.id };
+      if (!echoFallback) echoFallback = { text: r.text, detectedSourceLang: r.detected, provider: p.id };
     } catch (e: any) {
       const kind = e instanceof TranslationError ? e.kind : 'network';
       if (kind === 'rate-limit' || kind === 'forbidden') {
@@ -334,6 +336,9 @@ export async function translateWithFailover(
       // йдемо до наступного
     }
   }
+
+  // Усі провайдери повернули лише ехо (та сама мова / совірше невідоме) — повертаємо перше.
+  if (echoFallback) return echoFallback;
 
   // Всі провайдери недоступні
   const err = new TranslationError('rate-limit', `All providers exhausted: ${errors.join('; ')}`);
