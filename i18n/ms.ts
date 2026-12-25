@@ -290,4 +290,7 @@ export const msDict: Record<string, string> = {
   'now': 'sekarang',
   'min': 'minit',
   'h': 'jam',
+  'Limit reached': 'Had tercapai',
+  'switched to': 'pindah ke',
+  'limit reset — available again': 'batas diset semula — tersedia lagi',
 };

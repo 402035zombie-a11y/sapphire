@@ -290,4 +290,7 @@ export const esDict: Record<string, string> = {
   'now': 'ahora',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Límite alcanzado',
+  'switched to': 'cambiado a',
+  'limit reset — available again': 'límite reiniciado — disponible otra vez',
 };

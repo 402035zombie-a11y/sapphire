@@ -290,4 +290,7 @@ export const plDict: Record<string, string> = {
   'now': 'teraz',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limit osiągnięty',
+  'switched to': 'przełączono na',
+  'limit reset — available again': 'limit zresetowany — dostępny ponownie',
 };

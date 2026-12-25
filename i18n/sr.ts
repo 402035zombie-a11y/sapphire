@@ -290,4 +290,7 @@ export const srDict: Record<string, string> = {
   'now': 'сада',
   'min': 'мин',
   'h': 'ч',
+  'Limit reached': 'Лимит достигнут',
+  'switched to': 'пребачено на',
+  'limit reset — available again': 'лимит ресетован — доступно поново',
 };

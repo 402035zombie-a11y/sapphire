@@ -294,4 +294,7 @@ export const jaDict: Record<string, string> = {
   'now': '今',
   'min': '分',
   'h': '時間',
+  'Limit reached': '上限に到達',
+  'switched to': '切り替え',
+  'limit reset — available again': 'リセット — 再び利用可能',
 };

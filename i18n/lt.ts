@@ -290,4 +290,7 @@ export const ltDict: Record<string, string> = {
   'now': 'dabar',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Ribga pasieka',
+  'switched to': 'perkelta į',
+  'limit reset — available again': 'riba nusinustinta — vėl prieinama',
 };

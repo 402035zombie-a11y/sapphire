@@ -294,4 +294,7 @@ export const trDict: Record<string, string> = {
   'now': 'şimdi',
   'min': 'dk',
   'h': 'sa',
+  'Limit reached': 'Sınır aşıldı',
+  'switched to': '\'de geçildi',
+  'limit reset — available again': 'sınır sıfırlandı — yeniden kullanılabilir',
 };

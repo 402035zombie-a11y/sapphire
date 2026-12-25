@@ -290,4 +290,7 @@ export const roDict: Record<string, string> = {
   'now': 'acum',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limita atinsă',
+  'switched to': 'redat la',
+  'limit reset — available again': 'limita resetată — disponibilă din nou',
 };

@@ -290,4 +290,7 @@ export const idDict: Record<string, string> = {
   'now': 'sekarang',
   'min': 'menit',
   'h': 'jam',
+  'Limit reached': 'Batas tercapai',
+  'switched to': 'beralih ke',
+  'limit reset — available again': 'batas direset — tersedia lagi',
 };

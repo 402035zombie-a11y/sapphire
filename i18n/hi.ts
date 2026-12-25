@@ -290,4 +290,7 @@ export const hiDict: Record<string, string> = {
   'now': 'अभी',
   'min': 'मिनट',
   'h': 'घंटा',
+  'Limit reached': 'सीमा पहुँच गई',
+  'switched to': 'स्विच किया',
+  'limit reset — available again': 'सीमा रीसेट — फिर उपलब्ध',
 };

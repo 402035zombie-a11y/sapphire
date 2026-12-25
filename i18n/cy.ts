@@ -290,4 +290,7 @@ export const cyDict: Record<string, string> = {
   'now': 'naw',
   'min': 'mun',
   'h': 'or',
+  'Limit reached': 'cyfyngiad cyferbyniad',
+  'switched to': 'wedi newid i',
+  'limit reset — available again': 'cyfyngiad wedi ailosod — ar gael eto',
 };

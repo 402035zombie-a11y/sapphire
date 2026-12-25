@@ -290,4 +290,7 @@ export const nlDict: Record<string, string> = {
   'now': 'nu',
   'min': 'min',
   'h': 'u',
+  'Limit reached': 'Limiet bereikt',
+  'switched to': 'gewijzigd naar',
+  'limit reset — available again': 'limiet gereset — weer beschikbaar',
 };

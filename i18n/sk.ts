@@ -290,4 +290,7 @@ export const skDict: Record<string, string> = {
   'now': 'teraz',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limit dosiahnutý',
+  'switched to': 'preložené na',
+  'limit reset — available again': 'limit resetovaný — späť dostupný',
 };

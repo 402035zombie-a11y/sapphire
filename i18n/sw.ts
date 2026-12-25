@@ -290,4 +290,7 @@ export const swDict: Record<string, string> = {
   'now': 'sasa',
   'min': 'dakika',
   'h': 'saa',
+  'Limit reached': 'Mpaka imefikiwa',
+  'switched to': 'badilika ku',
+  'limit reset — available again': 'mpaka ufutwa — tena inapatikana',
 };

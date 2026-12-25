@@ -290,4 +290,7 @@ export const glDict: Record<string, string> = {
   'now': 'ara',
   'min': 'minutos',
   'h': 'horas',
+  'Limit reached': 'Limite atado',
+  'switched to': 'cambiado a',
+  'limit reset — available again': 'limite restablecido — dispoñible outra vez',
 };

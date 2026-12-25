@@ -290,4 +290,7 @@ export const viDict: Record<string, string> = {
   'now': 'bây giờ',
   'min': 'phút',
   'h': 'giờ',
+  'Limit reached': 'Đã đạt giới hạn',
+  'switched to': 'chuyển sang',
+  'limit reset — available again': 'giới hạn đã đặt lại — khả dụng lại',
 };

@@ -290,4 +290,7 @@ export const elDict: Record<string, string> = {
   'now': 'τώρα',
   'min': 'λ',
   'h': 'ω',
+  'Limit reached': 'Εφτάστηκε όριο',
+  'switched to': 'μεταφέρθηκε σε',
+  'limit reset — available again': 'όριο μηδενίστηκε — διαθέσιμο ξανά',
 };

@@ -294,4 +294,7 @@ export const zhDict: Record<string, string> = {
   'now': '现在',
   'min': '分',
   'h': '小时',
+  'Limit reached': '已达上限',
+  'switched to': '已切换到',
+  'limit reset — available again': '已重置 — 可用',
 };

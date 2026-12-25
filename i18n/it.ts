@@ -290,4 +290,7 @@ export const itDict: Record<string, string> = {
   'now': 'adesso',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limite raggiunto',
+  'switched to': 'passato a',
+  'limit reset — available again': 'limite reimpostato — di nuovo disponibile',
 };

@@ -290,4 +290,7 @@ export const faDict: Record<string, string> = {
   'now': 'اکنون',
   'min': 'دقیقه',
   'h': 'ساعت',
+  'Limit reached': 'حد رسید',
+  'switched to': 'تغییر کرد به',
+  'limit reset — available again': 'حد بازنشانی شد — دوباره موجود',
 };

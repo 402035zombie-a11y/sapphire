@@ -290,4 +290,7 @@ export const huDict: Record<string, string> = {
   'now': 'most',
   'min': 'perc',
   'h': 'óra',
+  'Limit reached': 'Legyen elérve',
+  'switched to': 'váltva',
+  'limit reset — available again': 'limite visszaállítva — újra elérhető',
 };

@@ -290,4 +290,7 @@ export const csDict: Record<string, string> = {
   'now': 'teď',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limit dosažen',
+  'switched to': 'přepnuto na',
+  'limit reset — available again': 'limit resetován — znovu dostupný',
 };

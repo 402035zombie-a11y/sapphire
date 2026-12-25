@@ -290,4 +290,7 @@ export const fiDict: Record<string, string> = {
   'now': 'nyt',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Rajaa täyttynyt',
+  'switched to': 'vaihtoon',
+  'limit reset — available again': 'raja nollattu — taas käytettävissä',
 };

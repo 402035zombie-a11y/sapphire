@@ -300,4 +300,7 @@ export const deDict: Record<string, string> = {
   'now': 'jetzt',
   'min': 'Min',
   'h': 'Std',
+  'Limit reached': 'Limit erreicht',
+  'switched to': 'gewechselt auf',
+  'limit reset — available again': 'Limit zurückgesetzt — wieder verfügbar',
 };

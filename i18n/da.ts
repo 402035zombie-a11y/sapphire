@@ -291,4 +291,7 @@ export const daDict: Record<string, string> = {
   'now': 'nu',
   'min': 'min',
   'h': 't',
+  'Limit reached': 'Grænse nået',
+  'switched to': 'skiftet til',
+  'limit reset — available again': 'grænse nulgrave — tilgængelig igen',
 };

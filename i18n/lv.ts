@@ -290,4 +290,7 @@ export const lvDict: Record<string, string> = {
   'now': 'šodien',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Robeza sasniegta',
+  'switched to': 'mainīta uz',
+  'limit reset — available again': 'robeza atkārtota — pieejama vēlreiz',
 };

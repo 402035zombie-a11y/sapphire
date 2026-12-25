@@ -290,4 +290,7 @@ export const caDict: Record<string, string> = {
   'now': 'ara',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Límite assolit',
+  'switched to': 'canviat a',
+  'limit reset — available again': 'límit restablit — disponible de nou',
 };

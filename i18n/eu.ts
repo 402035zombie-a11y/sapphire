@@ -290,4 +290,7 @@ export const euDict: Record<string, string> = {
   'now': 'orain',
   'min': 'minutu',
   'h': 'ordu',
+  'Limit reached': 'Muga ikusi',
+  'switched to': 'aldatu zu',
+  'limit reset — available again': 'mua berreskuratu — berriz eskuragarri',
 };

@@ -299,4 +299,7 @@ export const ukDict: Record<string, string> = {
   'now': 'зараз',
   'min': 'хв',
   'h': 'год',
+  'Limit reached': 'Досягнуто ліміт',
+  'switched to': 'переключено на',
+  'limit reset — available again': 'ліміт скинуто — знову доступно',
 };

@@ -291,4 +291,7 @@ export const frDict: Record<string, string> = {
   'now': 'maintenant',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limite atteinte',
+  'switched to': 'basculé vers',
+  'limit reset — available again': 'limite réinitialisée — de nouveau disponible',
 };

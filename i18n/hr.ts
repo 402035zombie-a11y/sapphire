@@ -290,4 +290,7 @@ export const hrDict: Record<string, string> = {
   'now': 'sada',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Dosegni liječenje',
+  'switched to': 'prebačeno na',
+  'limit reset — available again': 'liječenje resetirano — dostupno ponovno',
 };

@@ -294,4 +294,7 @@ export const ptDict: Record<string, string> = {
   'now': 'agora',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Limite atingido',
+  'switched to': 'alterado para',
+  'limit reset — available again': 'limite reiniciado — disponível novamente',
 };

@@ -294,4 +294,7 @@ export const thDict: Record<string, string> = {
   'now': 'ตอนนี้',
   'min': 'นาที',
   'h': 'ชั่วโมง',
+  'Limit reached': 'ถึงขีดจำกัดแล้ว',
+  'switched to': 'สลับไปที่',
+  'limit reset — available again': 'ตั้งค่าใหม่ — ใช้ได้อีกครั้ง',
 };

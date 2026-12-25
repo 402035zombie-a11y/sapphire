@@ -290,4 +290,7 @@ export const afDict: Record<string, string> = {
   'now': 'nou',
   'min': 'min',
   'h': 'uur',
+  'Limit reached': 'Beperking bereik',
+  'switched to': 'gewes na',
+  'limit reset — available again': 'limiet herstel — beschikbaar weer',
 };

@@ -290,4 +290,7 @@ export const etDict: Record<string, string> = {
   'now': 'nüüd',
   'min': 'min',
   'h': 't',
+  'Limit reached': 'Piir jõudnud',
+  'switched to': 'vahetati',
+  'limit reset — available again': 'piir ressetitud — saadaval uuesti',
 };

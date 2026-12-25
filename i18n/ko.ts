@@ -294,4 +294,7 @@ export const koDict: Record<string, string> = {
   'now': '지금',
   'min': '분',
   'h': '시간',
+  'Limit reached': '한도 도달',
+  'switched to': '전환',
+  'limit reset — available again': '한도 재설정 — 다시 사용 가능',
 };

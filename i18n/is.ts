@@ -290,4 +290,7 @@ export const isDict: Record<string, string> = {
   'now': 'nú',
   'min': 'min',
   'h': 'klst',
+  'Limit reached': 'Marki náð',
+  'switched to': 'fluttð til',
+  'limit reset — available again': 'marki nimhæð — aðgangur að nýggj',
 };

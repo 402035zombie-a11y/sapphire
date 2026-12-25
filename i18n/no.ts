@@ -290,4 +290,7 @@ export const noDict: Record<string, string> = {
   'now': 'nå',
   'min': 'min',
   'h': 't',
+  'Limit reached': 'Grense nådd',
+  'switched to': 'bytt til',
+  'limit reset — available again': 'grense nullagt — tilgjengelig igjen',
 };

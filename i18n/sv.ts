@@ -290,4 +290,7 @@ export const svDict: Record<string, string> = {
   'now': 'nu',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Gräns nådd',
+  'switched to': 'byter till',
+  'limit reset — available again': 'gräns återställd — tillgänglig igen',
 };

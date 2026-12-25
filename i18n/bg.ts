@@ -290,4 +290,7 @@ export const bgDict: Record<string, string> = {
   'now': 'сега',
   'min': 'мин',
   'h': 'ч',
+  'Limit reached': 'Достъп до лимита',
+  'switched to': 'прекина към',
+  'limit reset — available again': 'лимитът е нулиран — наличен отново',
 };

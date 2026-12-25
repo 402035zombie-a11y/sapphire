@@ -290,4 +290,7 @@ export const heDict: Record<string, string> = {
   'now': 'עכשיו',
   'min': 'דקה',
   'h': 'שעה',
+  'Limit reached': 'הגענו למגבלה',
+  'switched to': 'הוחלף ל',
+  'limit reset — available again': 'המגבלה אופסה — זמין שוב',
 };

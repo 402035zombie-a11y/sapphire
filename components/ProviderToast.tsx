@@ -5,8 +5,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated } from 'react-native';
 import { Text } from 'react-native';
 import { onProviderEvent, ProviderEvent } from '../services/translationProviders';
+import { useT } from '../i18n';
 
 export default function ProviderToast() {
+  const t = useT();
   const [msg, setMsg] = useState<string | null>(null);
   const opacity = useRef(new Animated.Value(0)).current;
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -15,9 +17,9 @@ export default function ProviderToast() {
     const off = onProviderEvent((e: ProviderEvent) => {
       let text = '';
       if (e.type === 'switched') {
-        text = `${e.fromLabel} limit reached — switched to ${e.toLabel}`;
+        text = `${t('Limit reached')} — ${t('switched to')} ${e.toLabel}`;
       } else if (e.type === 'recovered') {
-        text = `${e.label} limit reset — provider available again`;
+        text = `${e.label} ${t('limit reset — available again')}`;
       }
       if (!text) return;
       setMsg(text);
@@ -41,7 +43,7 @@ export default function ProviderToast() {
         position: 'absolute',
         left: 16,
         right: 16,
-        bottom: 96,
+        bottom: 148,
         backgroundColor: 'rgba(20,22,28,0.92)',
         borderRadius: 12,
         paddingVertical: 10,

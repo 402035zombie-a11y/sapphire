@@ -290,4 +290,7 @@ export const slDict: Record<string, string> = {
   'now': 'zdaj',
   'min': 'min',
   'h': 'h',
+  'Limit reached': 'Omejitev dosežena',
+  'switched to': 'preklopjeno na',
+  'limit reset — available again': 'omejitev nastavljena — spet na voljo',
 };

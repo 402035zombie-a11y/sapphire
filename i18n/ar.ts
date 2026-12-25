@@ -290,4 +290,7 @@ export const arDict: Record<string, string> = {
   'now': 'الآن',
   'min': 'دقيقة',
   'h': 'ساعة',
+  'Limit reached': 'تم الوصول إلى الحد',
+  'switched to': 'تم التحويل إلى',
+  'limit reset — available again': 'تم إعادة تعيين الحد — متاح مرة أخرى',
 };
