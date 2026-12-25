@@ -47,7 +47,6 @@ export default function SupportButton({
               const ok = await showSupportAdGuarded();
               if (ok) {
                 useSupportStore.getState().markAdWatched();
-                useSupportStore.getState().markShown();
               }
               setOpen(false);
             }}

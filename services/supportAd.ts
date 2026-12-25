@@ -11,5 +11,12 @@ export async function showSupportAdGuarded(): Promise<boolean> {
     Alert.alert(tStatic('6 hours without ads'));
     return false;
   }
-  return showRawAd();
+  // Frequency cap: max 2 rewarded views/day (per documented intent + AdMob/UX guidance).
+  if (useSupportStore.getState().showsToday >= 2) {
+    Alert.alert(tStatic('No more ads today'));
+    return false;
+  }
+  const ok = await showRawAd();
+  if (ok) useSupportStore.getState().markShown(); // count the successful show once, app-wide (all callers)
+  return ok;
 }
