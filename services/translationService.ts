@@ -22,13 +22,9 @@ export interface TranslateResult {
   detectedSourceLang?: LangCode;
 }
 
-const TRANSLATE_TIMEOUT_MS = 12000;
 
-function errorKindFromStatus(status: number): TranslationErrorKind {
-  if (status === 429) return 'rate-limit';
-  if (status === 403) return 'forbidden';
-  return 'http';
-}
+
+
 
 export function translationErrorMessage(error: unknown): string {
   if (error instanceof TranslationError) {
