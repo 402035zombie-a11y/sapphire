@@ -51,7 +51,6 @@ import { normalizeWord } from '../utils/wordTokenizer';
 import { effectiveLang } from '../utils/lang';
 import Marquee from '../components/Marquee';
 import IconButton from '../components/ui/IconButton';
-import AppSettingsModal from '../components/AppSettingsModal';
 import FontSettingsSheet from '../components/FontSettingsSheet';
 import { getBookChapters, ensureBookChapters } from '../services/bookImport';
 import { translateBatch as translateBatchV2 } from '../services/translationServiceV2';
@@ -164,7 +163,6 @@ export default function ReaderScreen({ route }: { route: any }) {
 
   const [loadingSet, setLoadingSet] = useState<Set<number>>(new Set());
   const [langOpen, setLangOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [fontOpen, setFontOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -724,7 +722,6 @@ export default function ReaderScreen({ route }: { route: any }) {
           onClose={() => setAction(null)}
         />
       )}
-      <AppSettingsModal visible={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <FontSettingsSheet visible={fontOpen} mode={mode} onClose={() => setFontOpen(false)} />
       <SupportAuthorModal
         visible={supportOpen}
