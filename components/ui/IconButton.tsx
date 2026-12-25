@@ -26,7 +26,7 @@ export default function IconButton({
   color?: string;
   hitSlop?: number;
   style?: ViewStyle;
-  accessibilityLabel?: string;
+  accessibilityLabel: string;
 }) {
   const theme = useTheme();
   const a = useAdaptive();

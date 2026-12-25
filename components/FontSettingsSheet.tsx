@@ -62,7 +62,7 @@ function NumberStepper({
           {Math.round(v * 10) / 10}
           {suffix}
         </Text>
-        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v + step))} hitSlop={4}>
+        <TouchableOpacity style={styles.stepBtn} onPress={() => onChange(clamp(v + step))} hitSlop={8} accessibilityLabel="Increase font size">
           <Icon name="plus" size={a.icon(18)} color={theme.primaryText} />
         </TouchableOpacity>
       </View>

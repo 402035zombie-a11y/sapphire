@@ -35,8 +35,9 @@ export function retrievability(st: FsrsState, now = Date.now()): number {
 }
 
 /** Наступний інтервал (днів), щоб R на момент показу була ~0.9. */
-export function nextIntervalDays(st: FsrsState, grade: Grade): number {
-  const s = nextStability(st, grade);
+export function nextIntervalDays(st: FsrsState, _grade?: Grade, now = Date.now()): number {
+  // Інтервал визначається лише оновленою стабільністю (grade уже застосовано в review).
+  const s = Math.max(0.1, st.stability);
   // інтервал, при якому R(t) = 0.9: t = S * ((0.9)^(1/DECAY) - 1) / FACTOR
   const t = s * (Math.pow(0.9, 1 / DECAY) - 1) / FACTOR;
   // округлення: <1дн → години-подвійки, далі — людські числа
@@ -46,7 +47,7 @@ export function nextIntervalDays(st: FsrsState, grade: Grade): number {
   return Math.round(t / 15) * 15;
 }
 
-function nextStability(st: FsrsState, grade: Grade): number {
+function nextStability(st: FsrsState, grade: Grade, now = Date.now()): number {
   const s = Math.max(0.1, st.stability);
   const d = clamp(st.difficulty, 1, 10);
   if (st.lastReview === 0 || s <= 0.1) {
@@ -54,7 +55,7 @@ function nextStability(st: FsrsState, grade: Grade): number {
     const base = grade === 1 ? W[0] : W[grade - 1]; // again → короткий
     return Math.max(0.1, base);
   }
-  const r = retrievability(st);
+  const r = retrievability(st, now);
   if (grade === 1) {
     // забув: stability скидається, але не повністю (враховуємо минулий досвід)
     const newS = W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[12]) - 1) * Math.exp(W[10] * (1 - r));
@@ -86,7 +87,7 @@ export function review(st: FsrsState, grade: Grade, now = Date.now()): { state: 
     stability: nextStability(st, grade),
     lastReview: now,
   };
-  return { state, intervalDays: nextIntervalDays({ ...state, stability: state.stability }, grade) };
+  return { state, intervalDays: nextIntervalDays(state, grade, now) };
 }
 
 /** Міграція старих Leitner-боксів → початковий FSRS-стан. */

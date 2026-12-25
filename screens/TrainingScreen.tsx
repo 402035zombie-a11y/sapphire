@@ -743,7 +743,7 @@ export default function TrainingScreen() {
         showsVerticalScrollIndicator={false}
       >
       <View style={styles.topRow}>
-        <IconButton icon="arrow-back" onPress={() => { setStarted(false); setFinished(false); setIndex(0); }} variant="circle" size={a.icon(36)} hitSlop={8} />
+        <IconButton icon="arrow-back" onPress={() => { setStarted(false); setFinished(false); setIndex(0); }} accessibilityLabel="Back" variant="circle" size={a.icon(36)} hitSlop={8} />
         <View style={styles.counterBadges}>
           {/* Профіль 2: зовнішньо випуклий / внутрішньо вдавлений */}
           <View style={[styles.counterBadge, surface(theme, 'convexConcave', { radius: a.radius, strength: 0.85 }), { backgroundColor: theme.success }]}>

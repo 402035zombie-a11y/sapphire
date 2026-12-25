@@ -120,13 +120,13 @@ export default function WordActionSheet({ visible, word, sentence, lang = 'en', 
             {word}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <TouchableOpacity onPress={() => speakWord(word, fromLang)} hitSlop={8} style={btnBase}>
+            <TouchableOpacity onPress={() => speakWord(word, fromLang)} hitSlop={8} accessibilityLabel="Play word" style={btnBase}>
               <Icon name="play" size={a.icon(16)} color={theme.primaryText} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={onCopy} hitSlop={8} style={btnBase}>
+            <TouchableOpacity onPress={onCopy} hitSlop={8} accessibilityLabel="Copy" style={btnBase}>
               <Icon name={copied ? "check" : "copy"} size={a.icon(16)} color={copied ? theme.success : theme.primaryText} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={onClose} hitSlop={8} style={btnBase}>
+            <TouchableOpacity onPress={onClose} hitSlop={8} accessibilityLabel="Close" style={btnBase}>
               <Icon name="close" size={a.icon(18)} color={theme.secondaryText} />
             </TouchableOpacity>
           </View>

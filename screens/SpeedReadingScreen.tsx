@@ -442,7 +442,7 @@ export default function SpeedReadingScreen() {
 
     </ScrollView>
       <View style={[styles.topRow, { position: 'absolute', top: a.tabBarH + a.gap, left: a.pad, right: a.pad, zIndex: 100 }]}>
-        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} variant="circle" size={a.fab()} hitSlop={8} />
+        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} accessibilityLabel="Back" variant="circle" size={a.fab()} hitSlop={8} />
         <View style={[styles.counterBar, { paddingVertical: a.small ? 4 : 8, flex: 1, marginLeft: a.tiny ? 4 : 8 }]}>
           <Text style={[styles.bookTitle, { color: theme.primaryText }]} numberOfLines={1}>{book.title}</Text>
           <Text style={[styles.counter, { color: theme.secondaryText }]}>{t('Word {n} of {m}').replace(/\{n\}/g, String(pos + 1)).replace(/\{m\}/g, String(words.length))}</Text>

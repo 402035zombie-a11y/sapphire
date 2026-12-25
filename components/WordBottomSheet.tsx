@@ -132,13 +132,13 @@ export default function WordBottomSheet({ word, sentence, lang, targetLang, book
             {word}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <TouchableOpacity style={actionBtnStyle} onPress={() => speakWord(word, fromLang)} hitSlop={8}>
+            <TouchableOpacity style={actionBtnStyle} onPress={() => speakWord(word, fromLang)} hitSlop={8} accessibilityLabel="Play word">
               <Icon name="play" size={a.icon(16)} color={theme.primaryText} />
             </TouchableOpacity>
-            <TouchableOpacity style={actionBtnStyle} onPress={onCopy} hitSlop={8}>
+            <TouchableOpacity style={actionBtnStyle} onPress={onCopy} hitSlop={8} accessibilityLabel="Copy">
               <Icon name={copied ? "check" : "copy"} size={a.icon(16)} color={copied ? theme.success : theme.primaryText} />
             </TouchableOpacity>
-            <TouchableOpacity style={actionBtnStyle} onPress={onClose} hitSlop={8}>
+            <TouchableOpacity style={actionBtnStyle} onPress={onClose} hitSlop={8} accessibilityLabel="Close">
               <Icon name="close" size={a.icon(18)} color={theme.secondaryText} />
             </TouchableOpacity>
           </View>

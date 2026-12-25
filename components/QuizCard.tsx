@@ -72,7 +72,7 @@ function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {
           </View>
         )}
         <Text style={styles.word}>{item.word}</Text>
-        <TouchableOpacity style={[styles.speakBtn, surface(theme, 'speakBtn', { size: a.icon(32) })]} onPress={() => speak(item.word, item.fromLang || 'en')} hitSlop={6}>
+        <TouchableOpacity style={[styles.speakBtn, surface(theme, 'speakBtn', { size: a.icon(32) })]} onPress={() => speak(item.word, item.fromLang || 'en')} hitSlop={8} accessibilityLabel={`Play '${item.word}'`}>
           <Icon name="play" size={a.icon(16)} color={theme.primaryText} />
         </TouchableOpacity>
       </View>
@@ -109,7 +109,7 @@ function QuizCard({ item, onAnswer, onNext, progress, resetKey }: Props) {
               >
                 {opt}
               </Text>
-              <TouchableOpacity style={[styles.speakSmall, surface(theme, 'speakBtn', { size: a.icon(28) })]} onPress={() => speak(opt, item.toLang || 'en')} hitSlop={6}>
+              <TouchableOpacity style={[styles.speakSmall, surface(theme, 'speakBtn', { size: a.icon(28) })]} onPress={() => speak(opt, item.toLang || 'en')} hitSlop={10} accessibilityLabel="Play pronunciation">
                 <Icon name="play" size={a.icon(13)} color={theme.primaryText} />
               </TouchableOpacity>
             </TouchableOpacity>
