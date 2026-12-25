@@ -50,7 +50,7 @@ export default function SectionsScreen() {
   return (
     <Screen contentStyle={{}}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: a.tiny ? 4 : 8, paddingHorizontal: a.pad, paddingTop: a.pad, paddingBottom: a.small ? 4 : 8 }}>
-        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} variant="circle" size={a.fab()} hitSlop={8} />
+        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} variant="circle" size={a.fab()} hitSlop={8} accessibilityLabel="Back" />
         <Text style={[styles.title, { color: theme.primaryText, flex: 1 }]}>{t('Table of Contents')}</Text>
       </View>
       <ScrollView

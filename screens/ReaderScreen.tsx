@@ -600,17 +600,17 @@ export default function ReaderScreen({ route }: { route: any }) {
   const header = (
     <View style={[styles.header, surface(theme, 'raised', { radius: a.radius, strength: 0.6 })]}>
       <View style={[styles.headerRow, { paddingLeft: a.pad, paddingRight: a.pad, paddingTop: a.small ? 4 : 6, paddingBottom: a.small ? 4 : 6, maxHeight: a.small ? 56 : 68 }]}>
-        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} variant="circle" size={a.fab()} hitSlop={8} style={{ flexShrink: 0 }} />
+        <IconButton icon="arrow-back" onPress={() => navigation.goBack()} variant="circle" size={a.fab()} hitSlop={8} style={{ flexShrink: 0 }} accessibilityLabel="Back" />
         <View style={styles.titleGroup}>
           <Marquee text={book.title} textStyle={[styles.title, { color: theme.primaryText }]} />
         </View>
         <View style={[styles.headerRight, { position: 'relative' }]}>
           {mode === 'dual' && (
-            <IconButton icon="language" onPress={() => setLangOpen((v) => !v)} variant="circle" size={a.fab()} hitSlop={8} />
+            <IconButton icon="language" onPress={() => setLangOpen((v) => !v)} variant="circle" size={a.fab()} hitSlop={8} accessibilityLabel="Language" />
           )}
-          <IconButton icon="settings" onPress={() => setFontOpen(true)} variant="circle" size={a.fab()} hitSlop={8} />
-          <IconButton icon="refresh" onPress={() => setLimitsOpen(true)} variant="circle" size={a.fab()} hitSlop={8} />
-          <IconButton icon="heart" onPress={() => setSupportOpen(true)} variant="circle" size={a.fab()} hitSlop={8} />
+          <IconButton icon="settings" onPress={() => setFontOpen(true)} variant="circle" size={a.fab()} hitSlop={8} accessibilityLabel="Font settings" />
+          <IconButton icon="refresh" onPress={() => setLimitsOpen(true)} variant="circle" size={a.fab()} hitSlop={8} accessibilityLabel="Limits" />
+          <IconButton icon="heart" onPress={() => setSupportOpen(true)} variant="circle" size={a.fab()} hitSlop={8} accessibilityLabel="Support" />
           {langOpen && (
             <LanguageDropdown
               value={targetLang}
