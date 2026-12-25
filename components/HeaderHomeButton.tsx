@@ -15,6 +15,8 @@ export default function HeaderHomeButton({ navigation }: { navigation: any }) {
       style={[surface(theme, 'circle', { size: a.icon(38) }), { marginLeft: 14, padding: 0 }]}
       onPress={() => navigation.navigate('Home')}
       hitSlop={10}
+      accessibilityLabel="Home"
+      accessibilityRole="button"
     >
       <Icon name="arrow-back" size={a.icon(22)} color={theme.primaryText} />
     </TouchableOpacity>

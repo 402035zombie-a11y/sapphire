@@ -71,6 +71,8 @@ export default function BottomTabBar({ state, descriptors, navigation }: any) {
             key={route.key}
             activeOpacity={1}
             onPress={() => navigation.navigate(route.name)}
+            accessibilityLabel={label}
+            accessibilityRole="button"
             style={{
               flex: 1,
               flexDirection: 'row',

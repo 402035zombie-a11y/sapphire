@@ -28,6 +28,8 @@ export default function BackFab({
     <TouchableOpacity
       onPress={onPress}
       hitSlop={10}
+      accessibilityLabel="Back"
+      accessibilityRole="button"
       style={[
         surface(theme, 'circle', { size: s }),
         {
