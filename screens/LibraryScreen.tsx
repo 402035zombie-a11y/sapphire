@@ -83,6 +83,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   const updateImportProgress = useLibraryStore((s) => s.updateImportProgress);
   const finishBookImport = useLibraryStore((s) => s.finishBookImport);
   const failBookImport = useLibraryStore((s) => s.failBookImport);
+  const getBook = useLibraryStore((s) => s.getBook);
   const cancelBookImport = useLibraryStore((s) => s.cancelBookImport);
   const importEntries = useDictionaryStore((s) => s.importEntries);
 
@@ -577,6 +578,13 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         books={visibleBooks}
         onOpen={openReader}
         onRemove={(id) => Alert.alert(t("Delete book?"), t("Remove this book and its progress?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeBook(id) }])}
+        onRetry={(id) => {
+          const book = getBook(id);
+          if (!book?.uri) return;
+          importBook(book.uri, book.format, undefined, book.id)
+            .then(() => finishBookImport(book.id, {}))
+            .catch((e) => failBookImport(book.id, String(e?.message || e)));
+        }}
       />
 
       {!onSelectBook && <NativeAdBanner />}

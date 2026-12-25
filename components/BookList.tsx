@@ -23,6 +23,7 @@ interface Props {
   books: Book[];
   onOpen: (bookId: string) => void;
   onRemove: (bookId: string) => void;
+  onRetry?: (bookId: string) => void;
 }
 
 function coverColor(title: string): string {
@@ -32,8 +33,8 @@ function coverColor(title: string): string {
   return palette[Math.abs(h) % palette.length];
 }
 
-function BookCard({ item, onOpen, onRemove }: {
-  item: Book; onOpen: (id: string) => void; onRemove: (id: string) => void;
+function BookCard({ item, onOpen, onRemove, onRetry }: {
+  item: Book; onOpen: (id: string) => void; onRemove: (id: string) => void; onRetry?: (id: string) => void;
 }) {
   const theme = useTheme();
   const a = useAdaptive();
@@ -57,6 +58,13 @@ function BookCard({ item, onOpen, onRemove }: {
     if (hasError) {
       return (
         <View style={styles.errorActions}>
+          <TouchableOpacity
+            onPress={(e: any) => { e?.stopPropagation?.(); onRetry?.(item.id); }}
+            hitSlop={10}
+            style={[surface(theme, 'circleInset', { size: a.dim(0.05, 30, 40) }), { paddingHorizontal: 10 }]}
+          >
+            <Text style={[styles.retryText, { color: theme.primary }]}>{t('Try again')}</Text>
+          </TouchableOpacity>
           <TouchableOpacity
             onPress={(e: any) => { e?.stopPropagation?.(); onRemove(item.id); }}
             hitSlop={10}
@@ -93,7 +101,7 @@ function BookCard({ item, onOpen, onRemove }: {
   return (
     <TouchableOpacity
       style={[styles.bookRow, raisedStyle]}
-      onPress={() => !isImporting && onOpen(item.id)}
+      onPress={() => !isImporting && !hasError && onOpen(item.id)}
     >
       <View style={[styles.cover, item.coverImage ? {} : { backgroundColor: coverColor(item.title) }]}>
         {item.coverImage ? (
@@ -124,7 +132,7 @@ function BookCard({ item, onOpen, onRemove }: {
   );
 }
 
-export function BookList({ books, onOpen, onRemove }: Props) {
+export function BookList({ books, onOpen, onRemove, onRetry }: Props) {
   const a = useAdaptive();
   const theme = useTheme();
   const t = useT();
@@ -139,6 +147,7 @@ export function BookList({ books, onOpen, onRemove }: Props) {
             item={item}
             onOpen={onOpen}
             onRemove={onRemove}
+            onRetry={onRetry}
           />
         </View>
       )}
@@ -160,4 +169,5 @@ const styles = StyleSheet.create({
   progressContainer: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 3, backgroundColor: 'transparent' },
   progressBar: { height: 3, borderRadius: 2 },
   errorActions: { flexDirection: 'row', gap: 8 },
+  retryText: { fontSize: 13, fontWeight: '600' },
 });
