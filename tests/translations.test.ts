@@ -65,4 +65,24 @@ describe('matchAnyTranslation', () => {
     // exact-match policy: no stemming/plural tolerance
     expect(matchAnyTranslation('dogs', 'dog')).toBe(false);
   });
+
+  it('normalizes unicode dashes/hyphens (non-breaking, en, em) to "-"', () => {
+    expect(matchAnyTranslation('well\u2011known', 'well-known')).toBe(true);
+    expect(matchAnyTranslation('word\u2013word', 'word-word')).toBe(true);
+    expect(matchAnyTranslation('word\u2014word', 'word-word')).toBe(true);
+  });
+
+  it('normalizes curly quotes/apostrophes to straight', () => {
+    expect(matchAnyTranslation('don\u2019t', "don't")).toBe(true);
+    expect(matchAnyTranslation('\u201Ccat\u201D', 'cat')).toBe(true);
+  });
+
+  it('collapses whitespace', () => {
+    expect(matchAnyTranslation('  cat   dog  ', 'cat dog')).toBe(true);
+  });
+
+  it('STILL does NOT partial-match or stem after normalization', () => {
+    expect(matchAnyTranslation('the cat', 'cat')).toBe(false);
+    expect(matchAnyTranslation('dogs', 'dog')).toBe(false);
+  });
 });
