@@ -154,7 +154,6 @@ export const isDict: Record<string, string> = {
   'Settings': 'Stillingar',
   'Dictionary': 'Orðabók',
   'Library': 'Bókasafn',
-  'Search': 'Leita',
   'Train': 'Æfa',
   'Multiple choice': 'Margfeldisval',
   'Again: multiple choice': 'Aftur: margfaldsval',
@@ -311,5 +310,5 @@ export const isDict: Record<string, string> = {
   'Total': 'Samtals',
   'sessions': 'sigur',
   'Previous month': 'Fyrri mánuður',
-  'Next month': 'Næsta mánuður'
+  'Next month': 'Næsta mánuður',
 };

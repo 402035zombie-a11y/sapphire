@@ -154,7 +154,6 @@ export const idDict: Record<string, string> = {
   'Settings': 'Pengaturan',
   'Dictionary': 'Kamus',
   'Library': 'Pustaka',
-  'Search': 'Cari',
   'Train': 'Latih',
   'Multiple choice': 'Pilihan ganda',
   'Again: multiple choice': 'Lagi: pilihan ganda',
@@ -311,5 +310,5 @@ export const idDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'sesi',
   'Previous month': 'Bulan lalu',
-  'Next month': 'Bulan depan'
+  'Next month': 'Bulan depan',
 };

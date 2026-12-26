@@ -154,7 +154,6 @@ export const svDict: Record<string, string> = {
   'Settings': 'Inställningar',
   'Dictionary': 'Lexikon',
   'Library': 'Bibliotek',
-  'Search': 'Sök',
   'Train': 'Träna',
   'Multiple choice': 'Flerval',
   'Again: multiple choice': 'Igen: flerval',
@@ -311,5 +310,5 @@ export const svDict: Record<string, string> = {
   'Total': 'Totalt',
   'sessions': 'sessioner',
   'Previous month': 'Förra månaden',
-  'Next month': 'Nästa månad'
+  'Next month': 'Nästa månad',
 };

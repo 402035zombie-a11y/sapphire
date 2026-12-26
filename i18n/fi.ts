@@ -154,7 +154,6 @@ export const fiDict: Record<string, string> = {
   'Settings': 'Asetukset',
   'Dictionary': 'Sanakirja',
   'Library': 'Kirjasto',
-  'Search': 'Haku',
   'Train': 'Harjoittele',
   'Multiple choice': 'Monivalinta',
   'Again: multiple choice': 'Uudelleen: monivalinta',
@@ -311,5 +310,5 @@ export const fiDict: Record<string, string> = {
   'Total': 'Yhteensä',
   'sessions': 'sessioita',
   'Previous month': 'Edellinen kuukausi',
-  'Next month': 'Seuraava kuukausi'
+  'Next month': 'Seuraava kuukausi',
 };

@@ -154,7 +154,6 @@ export const hrDict: Record<string, string> = {
   'Settings': 'Postavke',
   'Dictionary': 'Rječnik',
   'Library': 'Knjižnica',
-  'Search': 'Traži',
   'Train': 'Vježbaj',
   'Multiple choice': 'Višestruki izbor',
   'Again: multiple choice': 'Ponovo: višestruki izbor',
@@ -311,5 +310,5 @@ export const hrDict: Record<string, string> = {
   'Total': 'Ukupno',
   'sessions': 'sjemenki',
   'Previous month': 'Prethodni mjesec',
-  'Next month': 'Sljedeći mjesec'
+  'Next month': 'Sljedeći mjesec',
 };

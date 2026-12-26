@@ -154,7 +154,6 @@ export const itDict: Record<string, string> = {
   'Settings': 'Impostazioni',
   'Dictionary': 'Dizionario',
   'Library': 'Biblioteca',
-  'Search': 'Cerca',
   'Train': 'Allena',
   'Multiple choice': 'Scelta multipla',
   'Again: multiple choice': 'Ancora: scelta multipla',
@@ -311,5 +310,5 @@ export const itDict: Record<string, string> = {
   'Total': 'Totale',
   'sessions': 'sessioni',
   'Previous month': 'Mese precedente',
-  'Next month': 'Mese successivo'
+  'Next month': 'Mese successivo',
 };

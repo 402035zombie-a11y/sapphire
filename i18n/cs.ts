@@ -154,7 +154,6 @@ export const csDict: Record<string, string> = {
   'Settings': 'Nastavení',
   'Dictionary': 'Slovník',
   'Library': 'Knihovna',
-  'Search': 'Hledat',
   'Train': 'Trénovat',
   'Multiple choice': 'Vícenásobný výběr',
   'Again: multiple choice': 'Znovu: vícenásobný výběr',
@@ -311,5 +310,5 @@ export const csDict: Record<string, string> = {
   'Total': 'Celkem',
   'sessions': 'sezení',
   'Previous month': 'Předchozí měsíc',
-  'Next month': 'Další měsíc'
+  'Next month': 'Další měsíc',
 };

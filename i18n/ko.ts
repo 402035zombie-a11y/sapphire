@@ -158,7 +158,6 @@ export const koDict: Record<string, string> = {
   'Settings': '설정',
   'Dictionary': '사전',
   'Library': '도서관',
-  'Search': '검색',
   'Train': '학습',
   'Multiple choice': '객관식',
   'Again: multiple choice': '다시: 객관식',
@@ -315,5 +314,5 @@ export const koDict: Record<string, string> = {
   'Total': '합계',
   'sessions': '회',
   'Previous month': '이전 달',
-  'Next month': '다음 달'
+  'Next month': '다음 달',
 };

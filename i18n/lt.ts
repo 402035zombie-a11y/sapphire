@@ -154,7 +154,6 @@ export const ltDict: Record<string, string> = {
   'Settings': 'Nustatymai',
   'Dictionary': 'Žodynas',
   'Library': 'Biblioteka',
-  'Search': 'Ieškoti',
   'Train': 'Treniruotis',
   'Multiple choice': 'Daugiakis pasirinkimas',
   'Again: multiple choice': 'Vėl: daugiakis pasirinkimas',
@@ -311,5 +310,5 @@ export const ltDict: Record<string, string> = {
   'Total': 'Iš viso',
   'sessions': 'sesijos',
   'Previous month': 'Ankstesnis mėnuo',
-  'Next month': 'Kitas mėnuo'
+  'Next month': 'Kitas mėnuo',
 };

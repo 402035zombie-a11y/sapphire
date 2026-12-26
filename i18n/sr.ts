@@ -154,7 +154,6 @@ export const srDict: Record<string, string> = {
   'Settings': 'Подешавања',
   'Dictionary': 'Речник',
   'Library': 'Библиотека',
-  'Search': 'Претрага',
   'Train': 'Вежбај',
   'Multiple choice': 'Вишеструки избор',
   'Again: multiple choice': 'Поново: вишеструки избор',
@@ -311,5 +310,5 @@ export const srDict: Record<string, string> = {
   'Total': 'Укупно',
   'sessions': 'сесија',
   'Previous month': 'Претходни месец',
-  'Next month': 'Следећи месец'
+  'Next month': 'Следећи месец',
 };

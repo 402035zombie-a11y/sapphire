@@ -229,7 +229,6 @@ export const ukDict: Record<string, string> = {
   'Settings': 'Налаштування',
   'Dictionary': 'Словник',
   'Library': 'Бібліотека',
-  'Search': 'Пошук',
   'Train': 'Тренувати',
   'Multiple choice': 'Вибір з варіантів',
   'Again: multiple choice': 'Знову: вибір з варіантів',
@@ -319,5 +318,5 @@ export const ukDict: Record<string, string> = {
   'Total': 'Разом',
   'sessions': 'сесій',
   'Previous month': 'Попередній місяць',
-  'Next month': 'Наступний місяць'
+  'Next month': 'Наступний місяць',
 };

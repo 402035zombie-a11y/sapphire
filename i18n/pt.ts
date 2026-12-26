@@ -158,7 +158,6 @@ export const ptDict: Record<string, string> = {
   'Settings': 'Configurações',
   'Dictionary': 'Dicionário',
   'Library': 'Biblioteca',
-  'Search': 'Buscar',
   'Train': 'Treinar',
   'Multiple choice': 'Múltipla escolha',
   'Again: multiple choice': 'De novo: múltipla escolha',
@@ -315,5 +314,5 @@ export const ptDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'sessões',
   'Previous month': 'Mês anterior',
-  'Next month': 'Próximo mês'
+  'Next month': 'Próximo mês',
 };

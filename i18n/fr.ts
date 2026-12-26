@@ -154,7 +154,6 @@ export const frDict: Record<string, string> = {
   'Settings': 'Paramètres',
   'Dictionary': 'Dictionnaire',
   'Library': 'Bibliothèque',
-  'Search': 'Rechercher',
   'Train': 'Entraîner',
   'Multiple choice': 'Choix multiple',
   'Again: multiple choice': 'Encore : choix multiple',
@@ -312,5 +311,5 @@ export const frDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'séances',
   'Previous month': 'Mois précédent',
-  'Next month': 'Mois suivant'
+  'Next month': 'Mois suivant',
 };

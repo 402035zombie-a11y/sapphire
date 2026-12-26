@@ -163,7 +163,6 @@ export const deDict: Record<string, string> = {
   'Settings': 'Einstellungen',
   'Dictionary': 'Wörterbuch',
   'Library': 'Bibliothek',
-  'Search': 'Suche',
   'Train': 'Trainieren',
   'Multiple choice': 'Multiple-Choice',
   'Again: multiple choice': 'Nochmal: Multiple-Choice',
@@ -321,5 +320,5 @@ export const deDict: Record<string, string> = {
   'Total': 'Gesamt',
   'sessions': 'Sitzungen',
   'Previous month': 'Vorheriger Monat',
-  'Next month': 'Nächster Monat'
+  'Next month': 'Nächster Monat',
 };

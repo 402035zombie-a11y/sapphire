@@ -158,7 +158,6 @@ export const trDict: Record<string, string> = {
   'Settings': 'Ayarlar',
   'Dictionary': 'Sözlük',
   'Library': 'Kütüphane',
-  'Search': 'Ara',
   'Train': 'Eğit',
   'Multiple choice': 'Çoktan seçme',
   'Again: multiple choice': 'Tekrar: çoktan seçme',
@@ -315,5 +314,5 @@ export const trDict: Record<string, string> = {
   'Total': 'Toplam',
   'sessions': 'oturum',
   'Previous month': 'Önceki ay',
-  'Next month': 'Gelecek ay'
+  'Next month': 'Gelecek ay',
 };

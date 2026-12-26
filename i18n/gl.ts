@@ -154,7 +154,6 @@ export const glDict: Record<string, string> = {
   'Settings': 'Axustes',
   'Dictionary': 'Dicionario',
   'Library': 'Biblioteca',
-  'Search': 'Buscar',
   'Train': 'Adestrar',
   'Multiple choice': 'Opción múltiple',
   'Again: multiple choice': 'Outra vez: opción múltiple',
@@ -311,5 +310,5 @@ export const glDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'series',
   'Previous month': 'Mes anterior',
-  'Next month': 'Mes siguiente'
+  'Next month': 'Mes siguiente',
 };

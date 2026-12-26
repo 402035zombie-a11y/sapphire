@@ -154,7 +154,6 @@ export const roDict: Record<string, string> = {
   'Settings': 'Setări',
   'Dictionary': 'Dicționar',
   'Library': 'Bibliotecă',
-  'Search': 'Caută',
   'Train': 'Antrenează',
   'Multiple choice': 'Alegere multiplă',
   'Again: multiple choice': 'Din nou: alegere multiplă',
@@ -311,5 +310,5 @@ export const roDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'sesiuni',
   'Previous month': 'Lună anterioară',
-  'Next month': 'Lună următoare'
+  'Next month': 'Lună următoare',
 };

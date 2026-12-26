@@ -154,7 +154,6 @@ export const huDict: Record<string, string> = {
   'Settings': 'Beállítások',
   'Dictionary': 'Szótár',
   'Library': 'Könyvtár',
-  'Search': 'Keresés',
   'Train': 'Gyakorlás',
   'Multiple choice': 'Több választás',
   'Again: multiple choice': 'Újra: több választás',
@@ -311,5 +310,5 @@ export const huDict: Record<string, string> = {
   'Total': 'Összesen',
   'sessions': 'sessionek',
   'Previous month': 'Előző hónap',
-  'Next month': 'Következő hónap'
+  'Next month': 'Következő hónap',
 };

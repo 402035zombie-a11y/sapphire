@@ -154,7 +154,6 @@ export const hiDict: Record<string, string> = {
   'Settings': 'सेटिंग्स',
   'Dictionary': 'शब्दकोश',
   'Library': 'पुस्तकालय',
-  'Search': 'खोजें',
   'Train': 'प्रशिक्षण',
   'Multiple choice': 'बहुविकल्पी',
   'Again: multiple choice': 'फिर: बहुविकल्पी',
@@ -311,5 +310,5 @@ export const hiDict: Record<string, string> = {
   'Total': 'कुल',
   'sessions': 'सत्र',
   'Previous month': 'पिछला महीना',
-  'Next month': 'अगला महीना'
+  'Next month': 'अगला महीना',
 };

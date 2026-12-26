@@ -154,7 +154,6 @@ export const msDict: Record<string, string> = {
   'Settings': 'Tetapan',
   'Dictionary': 'Kamus',
   'Library': 'Perpustakaan',
-  'Search': 'Cari',
   'Train': 'Latih',
   'Multiple choice': 'Pilihan berganda',
   'Again: multiple choice': 'Lagi: pilihan berganda',
@@ -311,5 +310,5 @@ export const msDict: Record<string, string> = {
   'Total': 'Jumlah',
   'sessions': 'sesi',
   'Previous month': 'Bulan lepas',
-  'Next month': 'Bulan depan'
+  'Next month': 'Bulan depan',
 };

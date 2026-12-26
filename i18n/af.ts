@@ -154,7 +154,6 @@ export const afDict: Record<string, string> = {
   'Settings': 'Instellings',
   'Dictionary': 'Woordeboek',
   'Library': 'Biblioteek',
-  'Search': 'Soek',
   'Train': 'Oefen',
   'Multiple choice': 'Meervoudige keuse',
   'Again: multiple choice': 'Weer: meervoudige keuse',
@@ -311,5 +310,5 @@ export const afDict: Record<string, string> = {
   'Total': 'Totaal',
   'sessions': 'sessies',
   'Previous month': 'Vorige maand',
-  'Next month': 'Volgende maand'
+  'Next month': 'Volgende maand',
 };

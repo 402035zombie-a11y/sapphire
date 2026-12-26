@@ -154,7 +154,6 @@ export const cyDict: Record<string, string> = {
   'Settings': 'Gosodiadau',
   'Dictionary': 'Geiriadur',
   'Library': 'Llyfrgell',
-  'Search': 'Chwilio',
   'Train': 'Hyfforddi',
   'Multiple choice': 'Dewis aml',
   'Again: multiple choice': 'Eto: dewis aml',
@@ -312,5 +311,5 @@ export const cyDict: Record<string, string> = {
   'Total': 'Cyfanswm',
   'sessions': 'sesiynau',
   'Previous month': 'Mlwydd flaenor',
-  'Next month': 'I\'r mlwydd nesaf'
+  'Next month': 'I\'r mlwydd nesaf',
 };

@@ -154,7 +154,6 @@ export const arDict: Record<string, string> = {
   'Settings': 'الإعدادات',
   'Dictionary': 'القاموس',
   'Library': 'المكتبة',
-  'Search': 'بحث',
   'Train': 'تدريب',
   'Multiple choice': 'اختيار متعدد',
   'Again: multiple choice': 'مرة أخرى: اختيار متعدد',
@@ -311,5 +310,5 @@ export const arDict: Record<string, string> = {
   'Total': 'الإجمالي',
   'sessions': 'جلسات',
   'Previous month': 'الشهر السابق',
-  'Next month': 'الشهر القادم'
+  'Next month': 'الشهر القادم',
 };

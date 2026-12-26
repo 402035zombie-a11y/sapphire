@@ -158,7 +158,6 @@ export const jaDict: Record<string, string> = {
   'Settings': '設定',
   'Dictionary': '辞書',
   'Library': 'ライブラリ',
-  'Search': '検索',
   'Train': 'トレーニング',
   'Multiple choice': '多肢選択',
   'Again: multiple choice': 'もう一度：多肢選択',
@@ -315,5 +314,5 @@ export const jaDict: Record<string, string> = {
   'Total': '合計',
   'sessions': '回',
   'Previous month': '前の月',
-  'Next month': '次の月'
+  'Next month': '次の月',
 };

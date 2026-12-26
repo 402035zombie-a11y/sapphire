@@ -154,7 +154,6 @@ export const elDict: Record<string, string> = {
   'Settings': 'Ρυθμίσεις',
   'Dictionary': 'Λεξικό',
   'Library': 'Βιβλιοθήκη',
-  'Search': 'Αναζήτηση',
   'Train': 'Εκπαίδευση',
   'Multiple choice': 'Πολλαπλής επιλογής',
   'Again: multiple choice': 'Ξανά: πολλαπλής επιλογής',
@@ -311,5 +310,5 @@ export const elDict: Record<string, string> = {
   'Total': 'Σύνολο',
   'sessions': 'σέσιοι',
   'Previous month': 'Προηγούμενος μήνας',
-  'Next month': 'Επόμενος μήνας'
+  'Next month': 'Επόμενος μήνας',
 };

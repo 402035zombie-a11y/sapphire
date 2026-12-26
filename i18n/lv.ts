@@ -154,7 +154,6 @@ export const lvDict: Record<string, string> = {
   'Settings': 'Iestatījumi',
   'Dictionary': 'Vārdnīca',
   'Library': 'Bibliotēka',
-  'Search': 'Meklēt',
   'Train': 'Trenēties',
   'Multiple choice': 'Vairāku izvēļu',
   'Again: multiple choice': 'Atkal: vairāku izvēļu',
@@ -311,5 +310,5 @@ export const lvDict: Record<string, string> = {
   'Total': 'Kopā',
   'sessions': 'sesijas',
   'Previous month': 'Iepriekšējais mēnes',
-  'Next month': 'Nākamais mēnes'
+  'Next month': 'Nākamais mēnes',
 };

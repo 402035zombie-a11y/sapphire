@@ -154,7 +154,6 @@ export const daDict: Record<string, string> = {
   'Settings': 'Indstillinger',
   'Dictionary': 'Ordbog',
   'Library': 'Bibliotek',
-  'Search': 'Søg',
   'Train': 'Træn',
   'Multiple choice': 'Flervalg',
   'Again: multiple choice': 'Igen: multiple choice',
@@ -311,5 +310,5 @@ export const daDict: Record<string, string> = {
   'Total': 'I alt',
   'sessions': 'sessioner',
   'Previous month': 'Foregående måned',
-  'Next month': 'Næste måned'
+  'Next month': 'Næste måned',
 };

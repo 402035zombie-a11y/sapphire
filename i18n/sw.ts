@@ -154,7 +154,6 @@ export const swDict: Record<string, string> = {
   'Settings': 'Mipangilio',
   'Dictionary': 'Kamusi',
   'Library': 'Maktaba',
-  'Search': 'Tafuta',
   'Train': 'Fanya mazoezi',
   'Multiple choice': 'Chaguo nyingi',
   'Again: multiple choice': 'Tena: chaguo nyingi',
@@ -311,5 +310,5 @@ export const swDict: Record<string, string> = {
   'Total': 'Jumla',
   'sessions': 'vipizi',
   'Previous month': 'Mwezi wa awali',
-  'Next month': 'Mwezi wa jana'
+  'Next month': 'Mwezi wa jana',
 };

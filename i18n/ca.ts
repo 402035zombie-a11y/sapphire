@@ -154,7 +154,6 @@ export const caDict: Record<string, string> = {
   'Settings': 'Configuració',
   'Dictionary': 'Diccionari',
   'Library': 'Biblioteca',
-  'Search': 'Cerca',
   'Train': 'Entrena',
   'Multiple choice': 'Opció múltiple',
   'Again: multiple choice': 'Una altra vegada: opció múltiple',
@@ -311,5 +310,5 @@ export const caDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'sessions',
   'Previous month': 'Mes anterior',
-  'Next month': 'Següent mes'
+  'Next month': 'Següent mes',
 };

@@ -158,7 +158,6 @@ export const thDict: Record<string, string> = {
   'Settings': 'การตั้งค่า',
   'Dictionary': 'พจนานุกรม',
   'Library': 'คลังหนังสือ',
-  'Search': 'ค้นหา',
   'Train': 'ฝึก',
   'Multiple choice': 'ตัวเลือกหลายข้อ',
   'Again: multiple choice': 'อีกครั้ง: ตัวเลือกหลายข้อ',
@@ -315,5 +314,5 @@ export const thDict: Record<string, string> = {
   'Total': 'รวม',
   'sessions': 'ครั้ง',
   'Previous month': 'เดือนก่อน',
-  'Next month': 'เดือนถัดไป'
+  'Next month': 'เดือนถัดไป',
 };

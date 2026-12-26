@@ -154,7 +154,6 @@ export const plDict: Record<string, string> = {
   'Settings': 'Ustawienia',
   'Dictionary': 'Słownik',
   'Library': 'Biblioteka',
-  'Search': 'Szukaj',
   'Train': 'Ćwicz',
   'Multiple choice': 'Wielokrotny wybór',
   'Again: multiple choice': 'Znów: wielokrotny wybór',
@@ -311,5 +310,5 @@ export const plDict: Record<string, string> = {
   'Total': 'Razem',
   'sessions': 'sesji',
   'Previous month': 'Poprzedni miesiąc',
-  'Next month': 'Następny miesiąc'
+  'Next month': 'Następny miesiąc',
 };

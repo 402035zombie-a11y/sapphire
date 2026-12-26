@@ -154,7 +154,6 @@ export const noDict: Record<string, string> = {
   'Settings': 'Innstillinger',
   'Dictionary': 'Ordbok',
   'Library': 'Bibliotek',
-  'Search': 'Søk',
   'Train': 'Trene',
   'Multiple choice': 'Flervalg',
   'Again: multiple choice': 'Igjen: flervalg',
@@ -311,5 +310,5 @@ export const noDict: Record<string, string> = {
   'Total': 'Totalt',
   'sessions': 'økter',
   'Previous month': 'Forrige måned',
-  'Next month': 'Neste måned'
+  'Next month': 'Neste måned',
 };

@@ -154,7 +154,6 @@ export const euDict: Record<string, string> = {
   'Settings': 'Ezarpenak',
   'Dictionary': 'Hiztegia',
   'Library': 'Liburutegia',
-  'Search': 'Bilatu',
   'Train': 'Entrenatu',
   'Multiple choice': 'Aukera anitzak',
   'Again: multiple choice': 'Berriro: aukera anitzak',
@@ -311,5 +310,5 @@ export const euDict: Record<string, string> = {
   'Total': 'Guztira',
   'sessions': 'sessioak',
   'Previous month': 'Hil aurretik',
-  'Next month': 'Hurrengo hil'
+  'Next month': 'Hurrengo hil',
 };

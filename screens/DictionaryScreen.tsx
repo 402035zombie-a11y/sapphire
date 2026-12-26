@@ -26,6 +26,7 @@ import { enqueueWordImport } from '../services/wordImportQueue';
 import Icon from '../components/Icon';
 import { neuShadowPad, surface } from '../theme/neu';
 import SupportButton from '../components/SupportButton';
+import IconButton from '../components/ui/IconButton';
 import SupportAuthorModal from '../components/SupportAuthorModal';
 import BulkImportSheet from '../components/BulkImportSheet';
 
@@ -86,9 +87,10 @@ type WordCardProps = {
   speakWord: (text: string, lang: string) => void;
   ensureTranslation: (e: DictionaryEntry) => void;
   t: (key: string) => string;
+  onWordPress: (item: DictionaryEntry) => void;
 };
 
-function WordCard({ item, theme, a, styles, progress, editing, setEditing, updateEntry, removeEntry, speakWord, ensureTranslation, t }: WordCardProps) {
+function WordCard({ item, theme, a, styles, progress, editing, setEditing, updateEntry, removeEntry, speakWord, ensureTranslation, t, onWordPress }: WordCardProps) {
   const isEditing = editing?.id === item.id;
   const tp = progress[`${item.word}|${item.lang}`];
   const box = tp?.box ?? 1;
@@ -112,9 +114,11 @@ function WordCard({ item, theme, a, styles, progress, editing, setEditing, updat
       </TouchableOpacity>
       <View style={{ flex: 1, marginLeft: a.gap }}>
         <View style={styles.wordLine}>
-          <Text style={[styles.word, { color: theme.primaryText }]}>
-            {item.surfaceForm} <Text style={[styles.lang, { color: theme.secondaryText }]}>{langName(item.lang)}</Text>
-          </Text>
+          <TouchableOpacity onPress={() => onWordPress(item)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`${item.word} — ${t('Word stats')}`}>
+            <Text style={[styles.word, { color: theme.primaryText }]}>
+              {item.surfaceForm} <Text style={[styles.lang, { color: theme.secondaryText }]}>{langName(item.lang)}</Text>
+            </Text>
+          </TouchableOpacity>
           {(c > 0 || w > 0) && (
             <View style={[styles.badge, badgeStyle]}>
               <Text style={[styles.badgeBox, { color: theme.primary }]}>{t('Lvl')} {box}</Text>
@@ -256,6 +260,7 @@ export default function DictionaryScreen() {
   }, [scopedEntries, query, sortBy, levelFilter, dueFilter, levelOf, trainingProgress]);
 
   const [supportOpen, setSupportOpen] = useState(false);
+  const [wordStat, setWordStat] = useState<DictionaryEntry | null>(null);
   // Support-модалка в словнику НЕ показується автоматично (найвищий interruption cost).
   // Лише ручна кнопка серця в тулбарі.
 
@@ -543,7 +548,8 @@ const importAnkiApkg = async () => {
             </Text>
             <Icon name="chevron-down" size={a.fs(12)} color={theme.secondaryText} />
           </TouchableOpacity>
-          <View style={{ marginLeft: 'auto' }}>
+          <View style={{ marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: a.tiny ? 6 : 10 }}>
+            <IconButton icon="search" onPress={() => setSearchOpen(true)} accessibilityLabel={t('Search')} variant="primary" size={a.icon(28)} hitSlop={8} />
             <SupportButton size={a.icon(28)} iconSize={a.icon(14)} variant="stamp" />
           </View>
         </View>
@@ -588,6 +594,7 @@ const importAnkiApkg = async () => {
             removeEntry={removeEntry}
             speakWord={speakWord}
             ensureTranslation={ensureTranslation}
+            onWordPress={(it) => setWordStat(it)}
             t={t}
           />
         )}
@@ -969,6 +976,22 @@ const importAnkiApkg = async () => {
         </View>
       </ModalSheet>
       <BulkImportSheet visible={bulkImportOpen} onClose={() => setBulkImportOpen(false)} />
+      <ModalSheet visible={!!wordStat} onClose={() => setWordStat(null)} backdropLabel={t('Close')}>
+        {wordStat && (() => {
+          const tp = progress[`${wordStat.word}|${wordStat.lang}`];
+          return (
+            <View style={styles.pickCard}>
+              <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{wordStat.word}</Text>
+              <Text style={[styles.pickText, { color: theme.secondaryText }]}>{wordStat.translation || t('No translation')}</Text>
+              <View style={{ marginTop: a.gap, gap: 6 }}>
+                <Text style={[styles.pickText, { color: theme.success }]}>✓ {t('Correct')}: {tp?.correctCount ?? 0}</Text>
+                <Text style={[styles.pickText, { color: theme.danger }]}>✗ {t('Wrong')}: {tp?.wrongCount ?? 0}</Text>
+                <Text style={[styles.pickText, { color: theme.primaryText }]}>↻ {t('Repeats')}: {tp?.repetitions ?? 0}</Text>
+              </View>
+            </View>
+          );
+        })()}
+      </ModalSheet>
       <SupportAuthorModal
         visible={supportOpen}
         onSupport={onSupportConfirm}

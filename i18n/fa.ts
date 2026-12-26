@@ -154,7 +154,6 @@ export const faDict: Record<string, string> = {
   'Settings': 'تنظیمات',
   'Dictionary': 'فرهنگ لغت',
   'Library': 'کتابخانه',
-  'Search': 'جستجو',
   'Train': 'تمرین',
   'Multiple choice': 'چند گزینه‌ای',
   'Again: multiple choice': 'دوباره: چند گزینه‌ای',
@@ -311,5 +310,5 @@ export const faDict: Record<string, string> = {
   'Total': 'مجموع',
   'sessions': 'جلسه',
   'Previous month': 'ماه قبل',
-  'Next month': 'ماه بعد'
+  'Next month': 'ماه بعد',
 };

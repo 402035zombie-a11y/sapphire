@@ -153,7 +153,6 @@ export const esDict: Record<string, string> = {
   'Settings': 'Ajustes',
   'Dictionary': 'Diccionario',
   'Library': 'Biblioteca',
-  'Search': 'Buscar',
   'Train': 'Entrenar',
   'Multiple choice': 'Opción múltiple',
   'Again: multiple choice': 'Otra vez: opción múltiple',
@@ -311,5 +310,5 @@ export const esDict: Record<string, string> = {
   'Total': 'Total',
   'sessions': 'sesiones',
   'Previous month': 'Mes anterior',
-  'Next month': 'Mes siguiente'
+  'Next month': 'Mes siguiente',
 };

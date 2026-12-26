@@ -157,7 +157,6 @@ export const zhDict: Record<string, string> = {
   'Settings': '设置',
   'Dictionary': '词典',
   'Library': '书库',
-  'Search': '搜索',
   'Train': '训练',
   'Multiple choice': '多选',
   'Again: multiple choice': '再次：多选',
@@ -315,5 +314,5 @@ export const zhDict: Record<string, string> = {
   'Total': '总计',
   'sessions': '次',
   'Previous month': '上个月',
-  'Next month': '下个月'
+  'Next month': '下个月',
 };

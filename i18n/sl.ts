@@ -154,7 +154,6 @@ export const slDict: Record<string, string> = {
   'Settings': 'Nastavitve',
   'Dictionary': 'Slovar',
   'Library': 'Knjižnica',
-  'Search': 'Išči',
   'Train': 'Treniraj',
   'Multiple choice': 'Večkratni izbor',
   'Again: multiple choice': 'Znova: večkratni izbor',
@@ -311,5 +310,5 @@ export const slDict: Record<string, string> = {
   'Total': 'Skupaj',
   'sessions': 'sevancev',
   'Previous month': 'Prejšnji mesec',
-  'Next month': 'Naslednji mesec'
+  'Next month': 'Naslednji mesec',
 };

@@ -154,7 +154,6 @@ export const viDict: Record<string, string> = {
   'Settings': 'Cài đặt',
   'Dictionary': 'Từ điển',
   'Library': 'Thư viện',
-  'Search': 'Tìm',
   'Train': 'Luyện tập',
   'Multiple choice': 'Trắc nghiệm',
   'Again: multiple choice': 'Lại: trắc nghiệm',
@@ -311,5 +310,5 @@ export const viDict: Record<string, string> = {
   'Total': 'Tổng',
   'sessions': 'buổi',
   'Previous month': 'Tháng trước',
-  'Next month': 'Tháng sau'
+  'Next month': 'Tháng sau',
 };

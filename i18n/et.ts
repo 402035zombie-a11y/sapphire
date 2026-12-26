@@ -154,7 +154,6 @@ export const etDict: Record<string, string> = {
   'Settings': 'Seaded',
   'Dictionary': 'Sõnaraamat',
   'Library': 'Raamatukogu',
-  'Search': 'Otsi',
   'Train': 'Treeni',
   'Multiple choice': 'Mitmese valik',
   'Again: multiple choice': 'Uuesti: mitmese valik',
@@ -311,5 +310,5 @@ export const etDict: Record<string, string> = {
   'Total': 'Kokku',
   'sessions': 'seansid',
   'Previous month': 'Eelmine kuu',
-  'Next month': 'Järgmine kuu'
+  'Next month': 'Järgmine kuu',
 };

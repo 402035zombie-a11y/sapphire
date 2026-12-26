@@ -154,7 +154,6 @@ export const nlDict: Record<string, string> = {
   'Settings': 'Instellingen',
   'Dictionary': 'Woordenboek',
   'Library': 'Bibliotheek',
-  'Search': 'Zoeken',
   'Train': 'Trainen',
   'Multiple choice': 'Meerkeuze',
   'Again: multiple choice': 'Opnieuw: meerkeuze',
@@ -311,5 +310,5 @@ export const nlDict: Record<string, string> = {
   'Total': 'Totaal',
   'sessions': 'sessies',
   'Previous month': 'Vorige maand',
-  'Next month': 'Volgende maand'
+  'Next month': 'Volgende maand',
 };

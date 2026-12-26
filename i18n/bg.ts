@@ -154,7 +154,6 @@ export const bgDict: Record<string, string> = {
   'Settings': 'Настройки',
   'Dictionary': 'Речник',
   'Library': 'Библиотека',
-  'Search': 'Търси',
   'Train': 'Тренирай',
   'Multiple choice': 'Множествен избор',
   'Again: multiple choice': 'Пак: множествен избор',
@@ -311,5 +310,5 @@ export const bgDict: Record<string, string> = {
   'Total': 'Общо',
   'sessions': 'сесии',
   'Previous month': 'Предем месец',
-  'Next month': 'Следващият месец'
+  'Next month': 'Следващият месец',
 };

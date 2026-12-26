@@ -154,7 +154,6 @@ export const heDict: Record<string, string> = {
   'Settings': 'הגדרות',
   'Dictionary': 'מילון',
   'Library': 'ספרייה',
-  'Search': 'חיפוש',
   'Train': 'אמן',
   'Multiple choice': 'בחירה מרובה',
   'Again: multiple choice': 'שוב: בחירה מרובה',
@@ -311,5 +310,5 @@ export const heDict: Record<string, string> = {
   'Total': 'סה״כ',
   'sessions': 'הילוכים',
   'Previous month': 'החודש הקודם',
-  'Next month': 'החודש הבא'
+  'Next month': 'החודש הבא',
 };
