@@ -25,6 +25,7 @@ export default function CalendarScreen() {
   const readingLog = useLibraryStore((s) => s.readingLog);
   const [year, setYear] = useState(() => new Date().getFullYear());
   const [month, setMonth] = useState(() => new Date().getMonth());
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
 
   const weeks = useMemo(() => {
     const first = new Date(year, month, 1);
@@ -50,7 +51,7 @@ export default function CalendarScreen() {
 
   return (
     <Screen contentStyle={{ padding: a.pad }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: a.gap }}>
+      <View style={[surface(theme, 'raised', { radius: a.radius + 6 }), { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: a.pad, marginBottom: a.gap }]}>
         <TouchableOpacity onPress={() => shift(-1)} hitSlop={12} accessibilityLabel={t('Previous month')} accessibilityRole="button">
           <Text style={{ fontSize: a.h2, color: theme.primaryText }}>‹</Text>
         </TouchableOpacity>
@@ -80,12 +81,13 @@ export default function CalendarScreen() {
                 ? surface(theme, 'inset', { radius: a.radius - 4 })
                 : surface(theme, 'primary', { size: Math.round(4 + intensity * 12) });
               const isToday = k === todayKey;
+              const isSelected = k === selectedDay;
               return (
                 <TouchableOpacity
                   key={k}
-                  style={[bg, { flex: 1, aspectRatio: 1, margin: 2, alignItems: 'center', justifyContent: 'center', borderRadius: a.radius - 4, borderWidth: isToday ? 1 : 0, borderColor: theme.primaryText }]}
-                  onPress={() => { /* day detail could open a modal; keep simple */ }}
-                  accessibilityLabel={`${d.getDate()} ${MONTHS[month]}: ${act} ${t('sessions')}`}
+                  style={[bg, { flex: 1, aspectRatio: 1, margin: 2, alignItems: 'center', justifyContent: 'center', borderRadius: a.radius - 4, borderWidth: isSelected ? 2 : 1, borderColor: isSelected ? theme.danger : theme.border }]}
+                  onPress={() => setSelectedDay(k)}
+                  accessibilityLabel={`${d.getDate()} ${MONTHS[month]}: ${act} ${t('sessions')}${isSelected ? ' (selected)' : ''}`}
                   accessibilityRole="button"
                 >
                   <Text style={{ fontSize: a.small_fs, color: act > 0 ? theme.onPrimary : theme.secondaryText }}>{d.getDate()}</Text>
