@@ -596,10 +596,13 @@ export default function TrainingScreen() {
         contentContainerStyle={[styles.startScroll, { paddingHorizontal: neuShadowPad(a.radius + 4), paddingBottom: a.tabBarH + a.pad }]}
         showsVerticalScrollIndicator={false}
       >
-        {/* SupportButton — absolute, той самий рівень що BackFab (правий верхній кут) */}
-        <View style={{ position: 'absolute', top: Math.max(28, a.pad * 2.5), right: Math.max(28, a.pad * 2.5), zIndex: 50 }}>
-          <SupportButton size={a.fab()} iconSize={Math.round(a.fab() * 0.5)} />
-        </View>
+        {/* Calendar + Support — правий верхній кут; Support трохи нижче (тінь не до status bar) */}
+                <View style={{ position: 'absolute', top: Math.max(28, a.pad * 2.5), right: Math.max(28, a.pad * 2.5), zIndex: 50, flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
+                  <IconButton icon="calendar" onPress={() => navigation.navigate('Calendar')} accessibilityLabel={t('Calendar')} variant="circle" size={a.fab()} hitSlop={8} />
+                  <View style={{ marginTop: a.pad * 0.6 }}>
+                    <SupportButton size={a.fab()} iconSize={Math.round(a.fab() * 0.5)} />
+                  </View>
+                </View>
         {finished && (
           <View style={[styles.finishBanner, surface(theme, 'raised', { radius: a.radius + 4, strength: 0.6 }), { borderColor: theme.success }]}>
             <Text style={[styles.finishTitle, { color: theme.success }]}>{t("Keep it up! 🎉")}</Text>

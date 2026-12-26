@@ -63,18 +63,7 @@ function Tabs() {
                   <TrainingScreen />
                 )}
               </Tab.Screen>
-              <Tab.Screen
-                name="Calendar"
-                options={{
-                  tabBarLabel: t('Calendar'),
-                  tabBarIcon: ({ color }) => <Icon name="stats" size={a.icon(26)} color={color} />,
-                }}
-              >
-                {() => (
-                  <CalendarScreen />
-                )}
-              </Tab.Screen>
-            </Tab.Navigator>
+              </Tab.Navigator>
   );
 }
 
@@ -116,6 +105,7 @@ export default function AppNavigator() {
         <Stack.Screen name="SpeedReading" component={SpeedReadingScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Dictionary" component={DictionaryScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Training" component={TrainingScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Calendar" component={CalendarScreen} options={{ headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

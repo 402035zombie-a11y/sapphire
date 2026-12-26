@@ -37,7 +37,8 @@ export type IconName =
   | 'chevron-forward-2'
   | 'refresh'
   | 'swap'
-  | 'anki';
+  | 'anki'
+  | 'calendar';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   'arrow-back': <Path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z" />,
@@ -125,12 +126,20 @@ const PATHS: Record<IconName, React.ReactNode> = {
   anki: (
     <>
       {/* картка з загнутим кутом + зірочка: асоціація з Anki-карткою */}
-      <Path d="M6 3h9l5 5v13H6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <Path d="M15 3v5h5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <Path d="M12 11.5l1.2 2.4 2.6.4-1.9 1.8.45 2.6L12 17.5l-2.35 1.2.45-2.6-1.9-1.8 2.6-.4z" fill="currentColor" stroke="none" />
-    </>
-  ),
-};
+            <Path d="M6 3h9l5 5v13H6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <Path d="M15 3v5h5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <Path d="M12 11.5l1.2 2.4 2.6.4-1.9 1.8.45 2.6L12 17.5l-2.35 1.2.45-2.6-1.9-1.8 2.6-.4z" fill="currentColor" stroke="none" />
+          </>
+        ),
+        calendar: (
+          <>
+            <Rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+            <Line x1="8" y1="3" x2="8" y2="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <Line x1="16" y1="3" x2="16" y2="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <Line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2" />
+          </>
+        ),
+      };
 
 // Контуры (stroke) для гравировки (engrave) — ВИДАЛЕНО (користувач: контрастна обводка неприємна)
 
