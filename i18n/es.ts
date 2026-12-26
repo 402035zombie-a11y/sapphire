@@ -306,9 +306,9 @@ export const esDict: Record<string, string> = {
   'No books match your search': 'No hay libros que coincidan con su búsqueda',
   'Welcome': 'Bienvenido',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
+  'Calendar': 'Calendario',
+  'No reading yet': 'Aún no has leído nada',
   'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'sessions': 'sesiones',
+  'Previous month': 'Mes anterior',
+  'Next month': 'Mes siguiente',};

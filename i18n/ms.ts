@@ -304,11 +304,11 @@ export const msDict: Record<string, string> = {
   'Remove this word from the dictionary?': 'Buang perkataan ini dari kamus?',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': 'Selamat datang',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'Kalendar',
+  'No reading yet': 'Belum ada bacaan',
+  'Total': 'Jumlah',
+  'sessions': 'sesi',
+  'Previous month': 'Bulan lepas',
+  'Next month': 'Bulan depan',};

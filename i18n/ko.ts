@@ -308,11 +308,11 @@ export const koDict: Record<string, string> = {
   'Remove this word from the dictionary?': '이 단어를 사전에서 삭제할까요?',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': '환영합니다',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': '달력',
+  'No reading yet': '아직 읽은 책이 없습니다',
+  'Total': '합계',
+  'sessions': '회',
+  'Previous month': '이전 달',
+  'Next month': '다음 달',};

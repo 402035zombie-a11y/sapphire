@@ -308,11 +308,11 @@ export const zhDict: Record<string, string> = {
   'Remove this word from the dictionary?': '从词典中删除这个词？',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': '欢迎',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': '日历',
+  'No reading yet': '还没有阅读',
+  'Total': '总计',
+  'sessions': '次',
+  'Previous month': '上个月',
+  'Next month': '下个月',};

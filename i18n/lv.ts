@@ -304,11 +304,11 @@ export const lvDict: Record<string, string> = {
   'Remove this word from the dictionary?': 'Noņemt šo vārdu no vārdnīcas?',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': 'Labdien',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'Kalendārs',
+  'No reading yet': 'Vēl nēkas nav lasīts',
+  'Total': 'Kopā',
+  'sessions': 'sesijas',
+  'Previous month': 'Iepriekšējais mēnes',
+  'Next month': 'Nākamais mēnes',};

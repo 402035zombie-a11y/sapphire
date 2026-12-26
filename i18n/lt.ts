@@ -304,11 +304,11 @@ export const ltDict: Record<string, string> = {
   'Remove this word from the dictionary?': 'Pašalinti šį žodį žodyną?',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': 'Sveikiname',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'Kalendorius',
+  'No reading yet': 'Dar niekas neperskaityta',
+  'Total': 'Iš viso',
+  'sessions': 'sesijos',
+  'Previous month': 'Ankstesnis mėnuo',
+  'Next month': 'Kitas mėnuo',};

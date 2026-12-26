@@ -304,11 +304,11 @@ export const viDict: Record<string, string> = {
   'Remove this word from the dictionary?': 'Xóa từ này từ từ điển?',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': 'Chào mừng',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'Lịch',
+  'No reading yet': 'Chưa đọc gì',
+  'Total': 'Tổng',
+  'sessions': 'buổi',
+  'Previous month': 'Tháng trước',
+  'Next month': 'Tháng sau',};

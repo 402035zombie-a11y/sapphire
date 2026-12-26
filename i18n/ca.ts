@@ -306,9 +306,9 @@ export const caDict: Record<string, string> = {
   'No books match your search': 'No hi ha llibres que coincideixin amb la cerca',
   'Welcome': 'Benvingut',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
+  'Calendar': 'Calendari',
+  'No reading yet': 'Encara no has llegit res',
   'Total': 'Total',
   'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Previous month': 'Mes anterior',
+  'Next month': 'Següent mes',};

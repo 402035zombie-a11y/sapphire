@@ -306,9 +306,9 @@ export const hrDict: Record<string, string> = {
   'No books match your search': 'Nema knjiga koje odgovaraju pretrazi',
   'Welcome': 'Dobrodošli',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'Kalendar',
+  'No reading yet': 'Još nisi ništa pročitao',
+  'Total': 'Ukupno',
+  'sessions': 'sjemenki',
+  'Previous month': 'Prethodni mjesec',
+  'Next month': 'Sljedeći mjesec',};

@@ -306,9 +306,9 @@ export const faDict: Record<string, string> = {
   'No books match your search': 'کشی کتابی با جستجو مطابقت ندارد',
   'Welcome': 'خوش آمدید',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'تقویم',
+  'No reading yet': 'هنوز چیزی نخوانده شده',
+  'Total': 'مجموع',
+  'sessions': 'جلسه',
+  'Previous month': 'ماه قبل',
+  'Next month': 'ماه بعد',};

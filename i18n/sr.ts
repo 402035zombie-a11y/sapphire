@@ -306,9 +306,9 @@ export const srDict: Record<string, string> = {
   'No books match your search': 'Нема књига које одговарају претрази',
   'Welcome': 'Добро дошли',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'Календар',
+  'No reading yet': 'Још ништа не прочитано',
+  'Total': 'Укупно',
+  'sessions': 'сесија',
+  'Previous month': 'Претходни месец',
+  'Next month': 'Следећи месец',};

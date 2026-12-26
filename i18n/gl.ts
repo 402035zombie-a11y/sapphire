@@ -306,9 +306,9 @@ export const glDict: Record<string, string> = {
   'No books match your search': 'Non hai libros que coincidan coa busca',
   'Welcome': 'Benvidós',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
+  'Calendar': 'Calendario',
+  'No reading yet': 'Aínda non leaches nada',
   'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'sessions': 'series',
+  'Previous month': 'Mes anterior',
+  'Next month': 'Mes siguiente',};

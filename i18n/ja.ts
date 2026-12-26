@@ -308,11 +308,11 @@ export const jaDict: Record<string, string> = {
   'Remove this word from the dictionary?': 'この単語を辞書から削除しますか？',
 
   'No books match your search': 'No books match your search',
-  'Welcome': 'Welcome',
+  'Welcome': 'ようこそ',
   'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
-  'Calendar': 'Calendar',
-  'No reading yet': 'No reading yet',
-  'Total': 'Total',
-  'sessions': 'sessions',
-  'Previous month': 'Previous month',
-  'Next month': 'Next month',};
+  'Calendar': 'カレンダー',
+  'No reading yet': 'まだ何も読んでいません',
+  'Total': '合計',
+  'sessions': '回',
+  'Previous month': '前の月',
+  'Next month': '次の月',};
