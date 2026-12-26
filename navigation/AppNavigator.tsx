@@ -10,6 +10,7 @@ import { useAdaptive } from '../theme/useAdaptive';
 import LibraryScreen from '../screens/LibraryScreen';
 import DictionaryScreen from '../screens/DictionaryScreen';
 import TrainingScreen from '../screens/TrainingScreen';
+import CalendarScreen from '../screens/CalendarScreen';
 import { useT } from '../i18n';
 import BottomTabBar from '../components/BottomTabBar';
 import ReaderScreen from '../screens/ReaderScreen';
@@ -59,10 +60,21 @@ function Tabs() {
         }}
       >
         {() => (
-          <TrainingScreen />
-        )}
-      </Tab.Screen>
-    </Tab.Navigator>
+                  <TrainingScreen />
+                )}
+              </Tab.Screen>
+              <Tab.Screen
+                name="Calendar"
+                options={{
+                  tabBarLabel: t('Calendar'),
+                  tabBarIcon: ({ color }) => <Icon name="stats" size={a.icon(26)} color={color} />,
+                }}
+              >
+                {() => (
+                  <CalendarScreen />
+                )}
+              </Tab.Screen>
+            </Tab.Navigator>
   );
 }
 

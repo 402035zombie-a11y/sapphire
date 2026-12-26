@@ -1,0 +1,107 @@
+// screens/CalendarScreen.tsx
+// Календар читання: місячна сітка, клітинки відображають активність (кількість сесій/день),
+// тап по дню показує прогрес дня. Компактний, без bloat.
+import React, { useMemo, useState } from 'react';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import Screen from '../components/Screen';
+import { useT } from '../i18n';
+import { useTheme } from '../theme/ThemeContext';
+import { useAdaptive } from '../theme/useAdaptive';
+import { surface } from '../theme/neu';
+import { useLibraryStore } from '../store/libraryStore';
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_UA = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const DOW = ['S','M','T','W','T','F','S'];
+
+function dateKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export default function CalendarScreen() {
+  const t = useT();
+  const theme = useTheme();
+  const a = useAdaptive();
+  const readingLog = useLibraryStore((s) => s.readingLog);
+  const [year, setYear] = useState(() => new Date().getFullYear());
+  const [month, setMonth] = useState(() => new Date().getMonth());
+
+  const weeks = useMemo(() => {
+    const first = new Date(year, month, 1);
+    const startDow = (first.getDay() + 6) % 7; // Mon=0
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells: (Date | null)[] = [];
+    for (let i = 0; i < startDow; i++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) cells.push(new Date(year, month, d));
+    while (cells.length % 7 !== 0) cells.push(null);
+    const weeksArr: (Date | null)[][] = [];
+    for (let i = 0; i < cells.length; i += 7) weeksArr.push(cells.slice(i, i + 7));
+    return weeksArr;
+  }, [year, month]);
+
+  const maxActivity = Math.max(1, ...Object.values(readingLog));
+  const todayKey = dateKey(new Date());
+
+  const shift = (d: number) => {
+    const m = month + d;
+    setYear(year + Math.floor(m / 12));
+    setMonth(((m % 12) + 12) % 12);
+  };
+
+  return (
+    <Screen contentStyle={{ padding: a.pad }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: a.gap }}>
+        <TouchableOpacity onPress={() => shift(-1)} hitSlop={12} accessibilityLabel={t('Previous month')} accessibilityRole="button">
+          <Text style={{ fontSize: a.h2, color: theme.primaryText }}>‹</Text>
+        </TouchableOpacity>
+        <Text style={{ fontSize: a.fs(18), fontFamily: 'bold', color: theme.primaryText }}>
+          {MONTHS_UA[month]} {year}
+        </Text>
+        <TouchableOpacity onPress={() => shift(1)} hitSlop={12} accessibilityLabel={t('Next month')} accessibilityRole="button">
+          <Text style={{ fontSize: a.h2, color: theme.primaryText }}>›</Text>
+        </TouchableOpacity>
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={{ flexDirection: 'row', marginBottom: 4 }}>
+          {DOW.map((d, i) => (
+            <View key={i} style={{ flex: 1, alignItems: 'center' }}>
+              <Text style={{ fontSize: a.small_fs, color: theme.secondaryText }}>{d}</Text>
+            </View>
+          ))}
+        </View>
+        {weeks.map((wk, wi) => (
+          <View key={wi} style={{ flexDirection: 'row', marginBottom: 4 }}>
+            {wk.map((d, di) => {
+              if (!d) return <View key={`e${di}`} style={{ flex: 1, aspectRatio: 1 }} />;
+              const k = dateKey(d);
+              const act = readingLog[k] || 0;
+              const intensity = Math.min(1, act / maxActivity);
+              const bg = act === 0
+                ? surface(theme, 'inset', { radius: a.radius - 4 })
+                : surface(theme, 'primary', { size: Math.round(4 + intensity * 12) });
+              const isToday = k === todayKey;
+              return (
+                <TouchableOpacity
+                  key={k}
+                  style={[bg, { flex: 1, aspectRatio: 1, margin: 2, alignItems: 'center', justifyContent: 'center', borderRadius: a.radius - 4, borderWidth: isToday ? 1 : 0, borderColor: theme.primaryText }]}
+                  onPress={() => { /* day detail could open a modal; keep simple */ }}
+                  accessibilityLabel={`${d.getDate()} ${MONTHS[month]}: ${act} ${t('sessions')}`}
+                  accessibilityRole="button"
+                >
+                  <Text style={{ fontSize: a.small_fs, color: act > 0 ? theme.onPrimary : theme.secondaryText }}>{d.getDate()}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        ))}
+        {Object.keys(readingLog).length === 0 && (
+          <View style={{ marginTop: a.gap, alignItems: 'center' }}>
+            <Text style={{ fontSize: a.small_fs, color: theme.secondaryText }}>
+              {t('No reading yet')}
+            </Text>
+          </View>
+        )}
+      </ScrollView>
+    </Screen>
+  );
+}

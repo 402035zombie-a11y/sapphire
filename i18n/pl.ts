@@ -305,4 +305,10 @@ export const plDict: Record<string, string> = {
 
   'No books match your search': 'Brak książek pasujących do wyszukiwania',
   'Welcome': 'Witaj',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Calendar': 'Calendar',
+  'No reading yet': 'No reading yet',
+  'Total': 'Total',
+  'sessions': 'sessions',
+  'Previous month': 'Previous month',
+  'Next month': 'Next month',};

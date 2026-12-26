@@ -74,6 +74,7 @@ export default function ReaderScreen({ route }: { route: any }) {
 
   const book = useLibraryStore((s) => s.books.find((b) => b.id === bookId));
   const setProgress = useLibraryStore((s) => s.setProgress);
+  const logReading = useLibraryStore((s) => s.logReading);
   const toggleBookmark = useLibraryStore((s) => s.toggleBookmark);
   const settingsTarget = useSettingsStore((s) => s.targetLang);
   const reader = useSettingsStore((s) => s.reader);
@@ -443,6 +444,7 @@ export default function ReaderScreen({ route }: { route: any }) {
       const atEnd = first >= total - 2;
       const pct = atEnd ? 1 : Math.min(1, Math.max(0, first / total));
       setProgress(bookId, pct, Math.max(0, first));
+      logReading();
       // R3: префетч перекладу для наступних 5 чанків уперед
       prefetchAhead(first);
     },
