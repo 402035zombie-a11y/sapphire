@@ -307,4 +307,6 @@ export const thDict: Record<string, string> = {
   'Remove this book and its progress?': 'ลบหนังสือและความคืบหน้านี้หรือไม่?',
   'Remove this word from the dictionary?': 'ลบคำนี้จากพจนานุกรมหรือไม่?',
 
-  'No books match your search': 'No books match your search',};
+  'No books match your search': 'No books match your search',
+  'Welcome': 'Welcome',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

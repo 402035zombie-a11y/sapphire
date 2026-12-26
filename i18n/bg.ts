@@ -303,4 +303,6 @@ export const bgDict: Record<string, string> = {
   'Remove this book and its progress?': 'Премахване на тази книга и прогреса ѝ?',
   'Remove this word from the dictionary?': 'Премахване на това слово от речника?',
 
-  'No books match your search': 'Няма книги, които съответстват на търсенето',};
+  'No books match your search': 'Няма книги, които съответстват на търсенето',
+  'Welcome': 'Добре дошъл',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

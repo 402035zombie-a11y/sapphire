@@ -303,4 +303,6 @@ export const svDict: Record<string, string> = {
   'Remove this book and its progress?': 'Ta bort den här boken och framstegen?',
   'Remove this word from the dictionary?': 'Ta bort det här ordet från ordboken?',
 
-  'No books match your search': 'Inga böcker matchar sökningen',};
+  'No books match your search': 'Inga böcker matchar sökningen',
+  'Welcome': 'Välkommen',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

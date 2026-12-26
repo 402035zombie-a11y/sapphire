@@ -303,4 +303,6 @@ export const afDict: Record<string, string> = {
   'Remove this book and its progress?': 'Wil jy hierdie boek en die voortgang daarvan verwyder?',
   'Remove this word from the dictionary?': 'Verwyder hierdie woord uit die woordeboek?',
 
-  'No books match your search': 'Geen boeke wat die soektree voldoen',};
+  'No books match your search': 'Geen boeke wat die soektree voldoen',
+  'Welcome': 'Welkom',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

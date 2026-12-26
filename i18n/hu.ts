@@ -303,4 +303,6 @@ export const huDict: Record<string, string> = {
   'Remove this book and its progress?': 'Ezt a könyvet és az előrehaladását eltávolítja?',
   'Remove this word from the dictionary?': 'Ezt a szót el kell távolítani a szótárból?',
 
-  'No books match your search': 'Nincs olyan könyv, amely a keresésnek megfelel',};
+  'No books match your search': 'Nincs olyan könyv, amely a keresésnek megfelel',
+  'Welcome': 'Üdvözlünk',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

@@ -311,4 +311,6 @@ export const ukDict: Record<string, string> = {
   // i18n gap fill (missing keys / systemic untranslated strings)
   'Could not extract text from this FB2-file.': 'Не вдалося видобути текст із цього FB2.',
 
-  'No books match your search': 'Немає книг, що відповідають пошуку',};
+  'No books match your search': 'Немає книг, що відповідають пошуку',
+  'Welcome': 'Вітаю',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Вітаю, дякую що завантажили мій додаток. Тут ви можете читати й одночасно перекладати, тренувати слова, та створювати власний словник слів, які знаєте або хочете вивчити. Додаток підтримує 43 мови та переклад з них. Успіхів!',};

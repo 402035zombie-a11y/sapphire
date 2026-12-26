@@ -303,4 +303,6 @@ export const nlDict: Record<string, string> = {
   'Remove this book and its progress?': 'Dit boek en de voortgang ervan verwijderen?',
   'Remove this word from the dictionary?': 'Dit woord uit de woordenlijst verwijderen?',
 
-  'No books match your search': 'Geen boeken gevonden voor deze zoekopdracht',};
+  'No books match your search': 'Geen boeken gevonden voor deze zoekopdracht',
+  'Welcome': 'Welkom',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

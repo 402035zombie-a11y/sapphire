@@ -303,4 +303,6 @@ export const hiDict: Record<string, string> = {
   'Remove this book and its progress?': 'इस किताब और उसकी प्रगति हटा दें?',
   'Remove this word from the dictionary?': 'इस शब्द को शब्दकोश से हटा दें?',
 
-  'No books match your search': 'खोज से मिलती कोई किताब नहीं',};
+  'No books match your search': 'खोज से मिलती कोई किताब नहीं',
+  'Welcome': 'स्वागत है',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

@@ -8,6 +8,8 @@ import AppNavigator from './navigation/AppNavigator';
 import { screenBg } from './theme/neu';
 import { initAds } from './services/monetization';
 import AdThanksPopup from './components/AdThanksPopup';
+import WelcomeModal from './components/WelcomeModal';
+import { useAppStore } from './store/appStore';
 
 // Инициализируем рекламный SDK при старте (натив только; на web — no-op).
 initAds();
@@ -42,6 +44,8 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { err
 // быть transparent и пропускать плоский фон body на oversize-экранах.
 function Root() {
   const theme = useTheme();
+  const hasSeenWelcome = useAppStore((s) => s.hasSeenWelcome);
+  const markWelcomeSeen = useAppStore((s) => s.markWelcomeSeen);
   React.useEffect(() => {
     // Градиент фона ставим на document.body только для web-сборки.
     // В нативном Android/iOS `document` не существует -> краш при старте.
@@ -54,7 +58,8 @@ function Root() {
   return (
     <View style={{ flex: 1, ...screenBg(theme) }}>
       <AppNavigator />
-      <AdThanksPopup />
+            <WelcomeModal visible={!hasSeenWelcome} onClose={markWelcomeSeen} />
+            <AdThanksPopup />
     </View>
   );
 }

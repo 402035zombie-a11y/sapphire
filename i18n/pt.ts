@@ -307,4 +307,6 @@ export const ptDict: Record<string, string> = {
   'Remove this book and its progress?': 'Remover este livro e o seu progresso?',
   'Remove this word from the dictionary?': 'Remover esta palavra do dicionário?',
 
-  'No books match your search': 'Não há livros que correspondam à sua pesquisa',};
+  'No books match your search': 'Não há livros que correspondam à sua pesquisa',
+  'Welcome': 'Bem-vindo',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

@@ -303,4 +303,6 @@ export const roDict: Record<string, string> = {
   'Remove this book and its progress?': 'Elimină cartea aceasta și progresul ei?',
   'Remove this word from the dictionary?': 'Elimină acest cuvânt din dicționar?',
 
-  'No books match your search': 'Nu există cărți care să corespundă căutării',};
+  'No books match your search': 'Nu există cărți care să corespundă căutării',
+  'Welcome': 'Bun venit',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

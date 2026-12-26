@@ -303,4 +303,6 @@ export const noDict: Record<string, string> = {
   'Remove this book and its progress?': 'Fjern denne boken og fremgangen?',
   'Remove this word from the dictionary?': 'Fjern dette ordet fra ordboken?',
 
-  'No books match your search': 'Ingen bøker matcher søket',};
+  'No books match your search': 'Ingen bøker matcher søket',
+  'Welcome': 'Velkommen',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

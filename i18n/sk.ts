@@ -303,4 +303,6 @@ export const skDict: Record<string, string> = {
   'Remove this book and its progress?': 'Odstrániť tú knihu a jej pokrok?',
   'Remove this word from the dictionary?': 'Odstrániť toto slovo zo slovníka?',
 
-  'No books match your search': 'Žiadna kniha nezodpovedá hľadaniu',};
+  'No books match your search': 'Žiadna kniha nezodpovedá hľadaniu',
+  'Welcome': 'Vitajte',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

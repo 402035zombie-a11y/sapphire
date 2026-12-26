@@ -303,4 +303,6 @@ export const hrDict: Record<string, string> = {
   'Remove this book and its progress?': 'Makni ovu knjigu i njezin napredak?',
   'Remove this word from the dictionary?': 'Makni ovu riječ iz rječnika?',
 
-  'No books match your search': 'Nema knjiga koje odgovaraju pretrazi',};
+  'No books match your search': 'Nema knjiga koje odgovaraju pretrazi',
+  'Welcome': 'Dobrodošli',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

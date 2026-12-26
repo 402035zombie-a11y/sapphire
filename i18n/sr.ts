@@ -303,4 +303,6 @@ export const srDict: Record<string, string> = {
   'Remove this book and its progress?': 'Обриши ову књигу и јен прогрес?',
   'Remove this word from the dictionary?': 'Обриши ову реч из речника?',
 
-  'No books match your search': 'Нема књига које одговарају претрази',};
+  'No books match your search': 'Нема књига које одговарају претрази',
+  'Welcome': 'Добро дошли',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

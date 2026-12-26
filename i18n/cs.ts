@@ -303,4 +303,6 @@ export const csDict: Record<string, string> = {
   'Remove this book and its progress?': 'Odstranit tuto knihu a jej pokrok?',
   'Remove this word from the dictionary?': 'Odstranit toto slovo ze slovníku?',
 
-  'No books match your search': 'Žádná kniha neodpovídá hledání',};
+  'No books match your search': 'Žádná kniha neodpovídá hledání',
+  'Welcome': 'Vítejte',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

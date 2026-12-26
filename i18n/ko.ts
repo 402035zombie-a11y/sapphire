@@ -307,4 +307,6 @@ export const koDict: Record<string, string> = {
   'Remove this book and its progress?': '이 책과 진행 상황을 삭제할까요?',
   'Remove this word from the dictionary?': '이 단어를 사전에서 삭제할까요?',
 
-  'No books match your search': 'No books match your search',};
+  'No books match your search': 'No books match your search',
+  'Welcome': 'Welcome',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

@@ -303,4 +303,6 @@ export const fiDict: Record<string, string> = {
   'Remove this book and its progress?': 'Poista tämä kirja ja sen edistymä?',
   'Remove this word from the dictionary?': 'Poista tämä sanakirjasta?',
 
-  'No books match your search': 'Ei kirjoja vastaa hakua',};
+  'No books match your search': 'Ei kirjoja vastaa hakua',
+  'Welcome': 'Tervetuloa',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

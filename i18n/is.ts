@@ -303,4 +303,6 @@ export const isDict: Record<string, string> = {
   'Remove this book and its progress?': 'Fjarlægð þessa bók og framhald?',
   'Remove this word from the dictionary?': 'Fjarlægð þessi orð í ORðabók?',
 
-  'No books match your search': 'Engin bók passist við leitina',};
+  'No books match your search': 'Engin bók passist við leitina',
+  'Welcome': 'Sætillögum',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};

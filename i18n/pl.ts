@@ -303,4 +303,6 @@ export const plDict: Record<string, string> = {
   'Remove this book and its progress?': 'Usunąć tę książkę i jej postęp?',
   'Remove this word from the dictionary?': 'Usunąć to słowo ze słownika?',
 
-  'No books match your search': 'Brak książek pasujących do wyszukiwania',};
+  'No books match your search': 'Brak książek pasujących do wyszukiwania',
+  'Welcome': 'Witaj',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',};
