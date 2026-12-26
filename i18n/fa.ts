@@ -305,10 +305,11 @@ export const faDict: Record<string, string> = {
 
   'No books match your search': 'کشی کتابی با جستجو مطابقت ندارد',
   'Welcome': 'خوش آمدید',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'خوش آمدید، ممنون که اپلیکیشن من را دانلود کردید. اینجا میتوانید بخوانید و همزمان ترجمه کنید، واژهها را تمرین دهید و دیکشنری خودتان را از واژههایی که میدانید یا میخواهید یاد بگیرید بسازید. اپ ۴۳ زبان و ترجمه از آنها را پشتیبانی میکند. موفق باشید!',
+  'WelcomeBody': 'خوش آمدید، ممنون که اپلیکیشن من را دانلود کردید. اینجا میتوانید بخوانید و همزمان ترجمه کنید، واژهها را تمرین دهید و دیکشنری خودتان را از واژههایی که میدانید یا میخواهید یاد بگیرید بسازید. اپ ۴۳ زبان و ترجمه از آنها را پشتیبانی میکند. موفق باشید!',
   'Calendar': 'تقویم',
   'No reading yet': 'هنوز چیزی نخوانده شده',
   'Total': 'مجموع',
   'sessions': 'جلسه',
   'Previous month': 'ماه قبل',
-  'Next month': 'ماه بعد',};
+  'Next month': 'ماه بعد'
+};

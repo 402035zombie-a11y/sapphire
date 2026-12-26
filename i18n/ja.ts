@@ -309,10 +309,11 @@ export const jaDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'ようこそ',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'ようこそ、私のアプリをダウンロードしてくださりありがとうございます。ここでは同時に読み書き・翻訳ができ、単語を練習し、知っているまたは学びたい単語で自分の辞書を作れます。アプリは43言語とそれらからの翻訳をサポートします。幸運を！',
+  'WelcomeBody': 'ようこそ、私のアプリをダウンロードしてくださりありがとうございます。ここでは同時に読み書き・翻訳ができ、単語を練習し、知っているまたは学びたい単語で自分の辞書を作れます。アプリは43言語とそれらからの翻訳をサポートします。幸運を！',
   'Calendar': 'カレンダー',
   'No reading yet': 'まだ何も読んでいません',
   'Total': '合計',
   'sessions': '回',
   'Previous month': '前の月',
-  'Next month': '次の月',};
+  'Next month': '次の月'
+};

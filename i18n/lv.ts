@@ -305,10 +305,11 @@ export const lvDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'Labdien',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Labdien, paldies, ka lejupielādēju manu lietotni. Šeit jūs varat lasīt un vienlaikus tulkot, jogurtot vārdus un izveidot savu vārdnīku no vārdiem, kurus zināt vai vēlaties uzzināt. Lietotne atbalsta 43 valodas un tulkošanu no tām. Veiksmi!',
+  'WelcomeBody': 'Labdien, paldies, ka lejupielādēju manu lietotni. Šeit jūs varat lasīt un vienlaikus tulkot, jogurtot vārdus un izveidot savu vārdnīku no vārdiem, kurus zināt vai vēlaties uzzināt. Lietotne atbalsta 43 valodas un tulkošanu no tām. Veiksmi!',
   'Calendar': 'Kalendārs',
   'No reading yet': 'Vēl nēkas nav lasīts',
   'Total': 'Kopā',
   'sessions': 'sesijas',
   'Previous month': 'Iepriekšējais mēnes',
-  'Next month': 'Nākamais mēnes',};
+  'Next month': 'Nākamais mēnes'
+};

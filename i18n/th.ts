@@ -309,10 +309,11 @@ export const thDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'ยินดีต้อนรับ',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'ยินดีต้อนรับ ขอบคุณที่ดาวน์โหลดแอปของฉัน ที่นี่คุณสามารถอ่านและแปลพร้อมกัน ฝึกคำ และสร้างพจนานุกรมของคุณเองจากคำที่รู้หรือต้องการเรียนรู้ แอปสนับสนุน 43 ภาษาและการแปลจากภาษาเหล่านี้ โชคดี!',
+  'WelcomeBody': 'ยินดีต้อนรับ ขอบคุณที่ดาวน์โหลดแอปของฉัน ที่นี่คุณสามารถอ่านและแปลพร้อมกัน ฝึกคำ และสร้างพจนานุกรมของคุณเองจากคำที่รู้หรือต้องการเรียนรู้ แอปสนับสนุน 43 ภาษาและการแปลจากภาษาเหล่านี้ โชคดี!',
   'Calendar': 'ปฏิทิน',
   'No reading yet': 'ยังไม่ได้อ่านอะไร',
   'Total': 'รวม',
   'sessions': 'ครั้ง',
   'Previous month': 'เดือนก่อน',
-  'Next month': 'เดือนถัดไป',};
+  'Next month': 'เดือนถัดไป'
+};

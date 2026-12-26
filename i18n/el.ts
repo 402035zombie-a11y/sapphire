@@ -305,10 +305,11 @@ export const elDict: Record<string, string> = {
 
   'No books match your search': 'Δεν βρέθηκαν βιβλία που ταιριάζουν στην αναζήτηση',
   'Welcome': 'Καλώς ήρθατε',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Καλώς ήρθατε, ευχαριστώ που κατέβαλε την εφαρμογή μου. Εδώ μπορείτε να διαβάζετε και να μεταφράζειτε ταυτόχρονα, να εξασκείτε λέξεις και να δημιουργείτε το δικό σας λεξικό λέξεων που γνωρίζετε ή θέλετε να μάθετε. Η εφαρμογή υποστηρίζει 43 γλώσσες και μετάφραση από αυτές. Καλή επιτυχία!',
+  'WelcomeBody': 'Καλώς ήρθατε, ευχαριστώ που κατέβαλε την εφαρμογή μου. Εδώ μπορείτε να διαβάζετε και να μεταφράζειτε ταυτόχρονα, να εξασκείτε λέξεις και να δημιουργείτε το δικό σας λεξικό λέξεων που γνωρίζετε ή θέλετε να μάθετε. Η εφαρμογή υποστηρίζει 43 γλώσσες και μετάφραση από αυτές. Καλή επιτυχία!',
   'Calendar': 'Καлендар',
   'No reading yet': 'Δεν έχεις διαβάσει ακόμα',
   'Total': 'Σύνολο',
   'sessions': 'σέσιοι',
   'Previous month': 'Προηγούμενος μήνας',
-  'Next month': 'Επόμενος μήνας',};
+  'Next month': 'Επόμενος μήνας'
+};

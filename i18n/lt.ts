@@ -305,10 +305,11 @@ export const ltDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'Sveikiname',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Sveikiname, ačiū, kad atsinaufinavo mano programėlę. Šiame puslapyje galite skaityti ir išversti vienu metu, treniruoti žodžius ir sukurti savo žodyną žodžiams, kurie žinote ar norite išmokti. Programėlė palaiko 43 kalbas ir vertimą iš jų. Sėkmingo!',
+  'WelcomeBody': 'Sveikiname, ačiū, kad atsinaufinavo mano programėlę. Šiame puslapyje galite skaityti ir išversti vienu metu, treniruoti žodžius ir sukurti savo žodyną žodžiams, kurie žinote ar norite išmokti. Programėlė palaiko 43 kalbas ir vertimą iš jų. Sėkmingo!',
   'Calendar': 'Kalendorius',
   'No reading yet': 'Dar niekas neperskaityta',
   'Total': 'Iš viso',
   'sessions': 'sesijos',
   'Previous month': 'Ankstesnis mėnuo',
-  'Next month': 'Kitas mėnuo',};
+  'Next month': 'Kitas mėnuo'
+};

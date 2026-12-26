@@ -309,10 +309,11 @@ export const ptDict: Record<string, string> = {
 
   'No books match your search': 'Não há livros que correspondam à sua pesquisa',
   'Welcome': 'Bem-vindo',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Bem-vindo, obrigado por baixar meu aplicativo. Aqui você pode ler e traduzir ao mesmo tempo, praticar palavras e criar seu próprio dicionário de palavras que conhece ou quer aprender. O app suporta 43 idiomas e tradução deles. Boa sorte!',
+  'WelcomeBody': 'Bem-vindo, obrigado por baixar meu aplicativo. Aqui você pode ler e traduzir ao mesmo tempo, praticar palavras e criar seu próprio dicionário de palavras que conhece ou quer aprender. O app suporta 43 idiomas e tradução deles. Boa sorte!',
   'Calendar': 'Calendário',
   'No reading yet': 'Ainda não leu nada',
   'Total': 'Total',
   'sessions': 'sessões',
   'Previous month': 'Mês anterior',
-  'Next month': 'Próximo mês',};
+  'Next month': 'Próximo mês'
+};

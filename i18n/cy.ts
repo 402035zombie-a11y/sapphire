@@ -306,10 +306,11 @@ export const cyDict: Record<string, string> = {
   'No books match your search': "Dim llyfrau yn cyfateb i'r chwilfa",
 
   'Welcome': 'Croeso',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Croeso, diolch am lawrlwytho app i mi. Yn yma gallwch ddarllen a chyfieithu yn yr un amser, meddwl geirfa a greu cyfieithu eich o geirfa o dgeirfa ryd chi\'n gwybod neu eisiau dysgu. Y ap cefnwr 43 iaith ac cyfieithu ohonynt. lwc!',
+  'WelcomeBody': 'Croeso, diolch am lawrlwytho app i mi. Yn yma gallwch ddarllen a chyfieithu yn yr un amser, meddwl geirfa a greu cyfieithu eich o geirfa o dgeirfa ryd chi\'n gwybod neu eisiau dysgu. Y ap cefnwr 43 iaith ac cyfieithu ohonynt. lwc!',
   'Calendar': 'Calendar',
   'No reading yet': 'Heb ddarllen eto',
   'Total': 'Cyfanswm',
   'sessions': 'sesiynau',
   'Previous month': 'Mlwydd flaenor',
-  'Next month': 'I\'r mlwydd nesaf',};
+  'Next month': 'I\'r mlwydd nesaf'
+};

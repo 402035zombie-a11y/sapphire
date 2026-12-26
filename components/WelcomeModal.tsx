@@ -25,10 +25,10 @@ export default function WelcomeModal({ visible, onClose }: { visible: boolean; o
         <TouchableOpacity
           style={[surface(theme, 'primary', { size: a.fab() }), { marginTop: a.gap * 2, paddingHorizontal: a.pad * 2, paddingVertical: a.pad, borderRadius: a.radius, alignItems: 'center' }]}
           onPress={onClose}
-          accessibilityLabel={t('Close')}
+          accessibilityLabel={t('OK')}
           accessibilityRole="button"
         >
-          <Text style={{ color: theme.onPrimary, fontSize: a.body, fontFamily: 'bold' }}>{t('Close')}</Text>
+          <Text style={{ color: theme.onPrimary, fontSize: a.body, fontFamily: 'bold' }}>{t('OK')}</Text>
         </TouchableOpacity>
       </View>
     </ModalSheet>

@@ -305,10 +305,11 @@ export const afDict: Record<string, string> = {
 
   'No books match your search': 'Geen boeke wat die soektree voldoen',
   'Welcome': 'Welkom',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welkom, dankie dat jy my app herlaai het. Hier kan jy lees en teelf, woord oefen en jou eien woordboek maak van woorde wat jy ken of wil leer. App ondersteun 43 tale en vertaling daarvan. Sukses!',
+  'WelcomeBody': 'Welkom, dankie dat jy my app herlaai het. Hier kan jy lees en teelf, woord oefen en jou eien woordboek maak van woorde wat jy ken of wil leer. App ondersteun 43 tale en vertaling daarvan. Sukses!',
   'Calendar': 'Kalender',
   'No reading yet': 'Nog niets gelees',
   'Total': 'Totaal',
   'sessions': 'sessies',
   'Previous month': 'Vorige maand',
-  'Next month': 'Volgende maand',};
+  'Next month': 'Volgende maand'
+};

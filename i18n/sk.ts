@@ -305,10 +305,11 @@ export const skDict: Record<string, string> = {
 
   'No books match your search': 'Žiadna kniha nezodpovedá hľadaniu',
   'Welcome': 'Vitajte',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Vitajte, ďakujeme za staženie mojej aplikácie. Tu môžete čítať a zároveň prekladať, cvičiť slová a vytvoriť si vlastný slovník slov, ktoré znáte alebo chcete naučiť. Aplikácia podporuje 43 jazyky a preklad z nich. Veľa úspechov!',
+  'WelcomeBody': 'Vitajte, ďakujeme za staženie mojej aplikácie. Tu môžete čítať a zároveň prekladať, cvičiť slová a vytvoriť si vlastný slovník slov, ktoré znáte alebo chcete naučiť. Aplikácia podporuje 43 jazyky a preklad z nich. Veľa úspechov!',
   'Calendar': 'Kalendár',
   'No reading yet': 'Zatiaľ nič neprečítané',
   'Total': 'Spolu',
   'sessions': 'sedien',
   'Previous month': 'Predchádzajúci mesiac',
-  'Next month': 'Nasledujúci mesiac',};
+  'Next month': 'Nasledujúci mesiac'
+};

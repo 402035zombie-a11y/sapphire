@@ -305,10 +305,11 @@ export const swDict: Record<string, string> = {
 
   'No books match your search': 'Hakuna kitabu kinacholingana na utafutaji',
   'Welcome': 'Karibu',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Karibu, asante kupakua app yangu. Hapa unaweza kusoma na tafsiri wakati mmoja, mazoea maswala na kuunda fahirisha yako ya maneno ya kujua au kufanya kujifunza. App inaendelea 43 lugha na tafsiri kutozi. Heri!',
+  'WelcomeBody': 'Karibu, asante kupakua app yangu. Hapa unaweza kusoma na tafsiri wakati mmoja, mazoea maswala na kuunda fahirisha yako ya maneno ya kujua au kufanya kujifunza. App inaendelea 43 lugha na tafsiri kutozi. Heri!',
   'Calendar': 'Msimu',
   'No reading yet': 'Bado hakuna kitu kilichosoma',
   'Total': 'Jumla',
   'sessions': 'vipizi',
   'Previous month': 'Mwezi wa awali',
-  'Next month': 'Mwezi wa jana',};
+  'Next month': 'Mwezi wa jana'
+};

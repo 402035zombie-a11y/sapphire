@@ -305,10 +305,11 @@ export const hiDict: Record<string, string> = {
 
   'No books match your search': 'खोज से मिलती कोई किताब नहीं',
   'Welcome': 'स्वागत है',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'स्वागत है, मेरा ऐप डाउनलोड करने के लिए धन्यवाद। यहाँ आप पढ़ सकते हैं और एक साथ अनुवाद कर सकते हैं, शब्द अभ्यास कर सकते हैं और अपना शब्दकोश बना सकते हैं जो आप जानते हैं या सीखना चाहते हैं। ऐप 43 भाषाओं और उनसे अनुवाद का समर्थन करता है। सफलता की कामना!',
+  'WelcomeBody': 'स्वागत है, मेरा ऐप डाउनलोड करने के लिए धन्यवाद। यहाँ आप पढ़ सकते हैं और एक साथ अनुवाद कर सकते हैं, शब्द अभ्यास कर सकते हैं और अपना शब्दकोश बना सकते हैं जो आप जानते हैं या सीखना चाहते हैं। ऐप 43 भाषाओं और उनसे अनुवाद का समर्थन करता है। सफलता की कामना!',
   'Calendar': 'कैलेंडर',
   'No reading yet': 'अभी कुछ भी नहीं पढ़ा',
   'Total': 'कुल',
   'sessions': 'सत्र',
   'Previous month': 'पिछला महीना',
-  'Next month': 'अगला महीना',};
+  'Next month': 'अगला महीना'
+};

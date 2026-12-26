@@ -305,10 +305,11 @@ export const idDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'Selamat datang',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Selamat datang, terima kasih telah mengunduh aplikasi saya. Di sini Anda bisa membaca dan menerjemahkan sekaligus, berlatih kata, dan membuat kamus Anda sendiri dari kata yang Anda ketahui atau ingin belajar. Aplikasi ini mendukung 43 bahasa dan menerjemahkan darinya. Semoga sukses!',
+  'WelcomeBody': 'Selamat datang, terima kasih telah mengunduh aplikasi saya. Di sini Anda bisa membaca dan menerjemahkan sekaligus, berlatih kata, dan membuat kamus Anda sendiri dari kata yang Anda ketahui atau ingin belajar. Aplikasi ini mendukung 43 bahasa dan menerjemahkan darinya. Semoga sukses!',
   'Calendar': 'Kalender',
   'No reading yet': 'Belum ada yang dibaca',
   'Total': 'Total',
   'sessions': 'sesi',
   'Previous month': 'Bulan lalu',
-  'Next month': 'Bulan depan',};
+  'Next month': 'Bulan depan'
+};

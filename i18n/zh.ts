@@ -309,10 +309,11 @@ export const zhDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': '欢迎',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': '欢迎，感谢下载我的应用。你可以在这里同时阅读和翻译，练习单词，并用你知道或想学习的单词创建自己的词典。应用支持43种语言并可从它们翻译。祝你好运！',
+  'WelcomeBody': '欢迎，感谢下载我的应用。你可以在这里同时阅读和翻译，练习单词，并用你知道或想学习的单词创建自己的词典。应用支持43种语言并可从它们翻译。祝你好运！',
   'Calendar': '日历',
   'No reading yet': '还没有阅读',
   'Total': '总计',
   'sessions': '次',
   'Previous month': '上个月',
-  'Next month': '下个月',};
+  'Next month': '下个月'
+};
