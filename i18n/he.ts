@@ -305,7 +305,7 @@ export const heDict: Record<string, string> = {
 
   'No books match your search': 'אין ספרים המתאימים לחיפוש',
   'Welcome': 'ברוכים הבאים',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'ברוכים הבאים, תודה שהורדת את האפליקציה שלי. כאן ניתן לקרוא ולתרגם בו זמנית, לתרגל מילים וליצור מילון שלך של מילים שאתה יודע או שרוצה ללמוד. האפליקציה תומכת ב-43 שפות ובתרגום מהן. בהצלחה!',
   'Calendar': 'לוח זמנים',
   'No reading yet': 'עוד לא קראת דבר',
   'Total': 'סה״כ',

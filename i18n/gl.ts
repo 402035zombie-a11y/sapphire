@@ -305,7 +305,7 @@ export const glDict: Record<string, string> = {
 
   'No books match your search': 'Non hai libros que coincidan coa busca',
   'Welcome': 'Benvidós',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Benvidós, gracias por descargar a miña aplicación. Aquí podes leer e traducir ao mesmo tempo, practicar palabras e criar o teu diccionario de palabras que coñeces ou queres aprender. A aplicación respinta 43 idiomas e tradución deles. Sort!',
   'Calendar': 'Calendario',
   'No reading yet': 'Aínda non leaches nada',
   'Total': 'Total',

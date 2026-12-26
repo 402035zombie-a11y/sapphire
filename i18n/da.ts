@@ -305,7 +305,7 @@ export const daDict: Record<string, string> = {
 
   'No books match your search': 'Ingen bøger matcher søgningen',
   'Welcome': 'Velkommen',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Velkommen, tak for at du downloaded min app. Her kan du læse og oversige samtidigt, øve ord og lave din egen ordbog af ord du kender eller vil lære. Appen understøtter 43 sprog og oversættelse fra dem. God bedring!',
   'Calendar': 'Kalender',
   'No reading yet': 'Intet læst endnu',
   'Total': 'I alt',

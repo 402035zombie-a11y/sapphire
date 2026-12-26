@@ -305,7 +305,7 @@ export const fiDict: Record<string, string> = {
 
   'No books match your search': 'Ei kirjoja vastaa hakua',
   'Welcome': 'Tervetuloa',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Tervetuloa, kiitos kun ladatasin minun sovellukseni. Täältä voit lukea ja samalla kääntää, harjoitella sanoja ja luoda oman sanakokeesi sanoista, jotka tunnet tai haluat oppia. Sovellus tukee 43 kieltä ja kääntämistä niistä. Onnea!',
   'Calendar': 'Kalenteri',
   'No reading yet': 'Ei vielä luettu',
   'Total': 'Yhteensä',

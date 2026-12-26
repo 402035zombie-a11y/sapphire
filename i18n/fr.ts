@@ -306,7 +306,7 @@ export const frDict: Record<string, string> = {
 
   'No books match your search': 'Aucun livre ne correspond à votre recherche',
   'Welcome': 'Bienvenue',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Bienvenue, merci d\'avoir téléchargé mon application. Ici, vous pouvez lire et traduire en même temps, pratiquer des mots et créer votre propre dictionnaire de mots que vous connaissez ou souhaitez apprendre. L\'application prend en charge 43 langues et la traduction à partir d\'elles. Bonne chance !',
   'Calendar': 'Calendrier',
   'No reading yet': 'Pas encore de lecture',
   'Total': 'Total',

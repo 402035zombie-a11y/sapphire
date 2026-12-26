@@ -305,7 +305,7 @@ export const esDict: Record<string, string> = {
 
   'No books match your search': 'No hay libros que coincidan con su búsqueda',
   'Welcome': 'Bienvenido',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Bienvenido, gracias por descargar mi aplicación. Aquí puedes leer y traducir al mismo tiempo, practicar palabras y crear tu propio diccionario de palabras que conoces o quieres aprender. La aplicación admite 43 idiomas y traducción desde ellos. ¡Suerte!',
   'Calendar': 'Calendario',
   'No reading yet': 'Aún no has leído nada',
   'Total': 'Total',

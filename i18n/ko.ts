@@ -309,7 +309,7 @@ export const koDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': '환영합니다',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': '환영합니다, 제 앱을 다운로드해 주셔서 감사합니다. 여기서는 읽기와 동시에 번역, 단어 연습, 그리고 아는 또는 배우고자 하는 단어로 나만의 사전을 만들 수 있습니다. 앱은 43개 언어와 그 언어로부터의 번역을 지원합니다. 행운을!',
   'Calendar': '달력',
   'No reading yet': '아직 읽은 책이 없습니다',
   'Total': '합계',

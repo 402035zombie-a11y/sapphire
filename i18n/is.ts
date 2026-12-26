@@ -305,7 +305,7 @@ export const isDict: Record<string, string> = {
 
   'No books match your search': 'Engin bók passist við leitina',
   'Welcome': 'Sætillögum',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Sætillögum, þakka fyrir að hlaða niðri appi mitt. Hér geturðu læst og þýtt samaðan, æfðat orð og birtir eigi orðalista af orðum þú þekkir eða vilt læra. Appin styður 43 mál og þýðing úr þeim. Gala!',
   'Calendar': 'Dagatal',
   'No reading yet': 'Ekkert séð enn',
   'Total': 'Samtals',

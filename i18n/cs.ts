@@ -305,7 +305,7 @@ export const csDict: Record<string, string> = {
 
   'No books match your search': 'Žádná kniha neodpovídá hledání',
   'Welcome': 'Vítejte',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Vítejte, díky za stažení mí aplikace. Tady můžete číst a zároveň překládat, cvičit slova a vytvořit si vlastní slovník slov, která znáte nebo chcete naučit. Aplikace podporuje 43 jazyky a překlad z nich. Přeji úspěch!',
   'Calendar': 'Kalendář',
   'No reading yet': 'Zatím nic nepřečteno',
   'Total': 'Celkem',

@@ -305,7 +305,7 @@ export const svDict: Record<string, string> = {
 
   'No books match your search': 'Inga böcker matchar sökningen',
   'Welcome': 'Välkommen',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Välkommen, tack för att du laddade ner min app. Här kan du läsa och översätta samtidigt, öva ord och skapa ditt eget ordlista av ord du känner eller vill lära dig. Appen stöder 43 språk och översättning från dem. Lycka till!',
   'Calendar': 'Kalender',
   'No reading yet': 'Inget läst än',
   'Total': 'Totalt',

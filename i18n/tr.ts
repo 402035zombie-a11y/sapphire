@@ -309,7 +309,7 @@ export const trDict: Record<string, string> = {
 
   'No books match your search': 'Aramaınızla eşleşen kitap yok',
   'Welcome': 'Hoş geldiniz',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Hoş geldiniz, uygulamamı indirdiğiniz için teşekkürler. Burada aynı anda okuyup çevirebilir, kelimeler çalışabilirsiniz ve bildiğiniz ya da öğrenmek istediğiniz kelimelerden kendi sözlüğünüzü oluşturabilirsiniz. Uygulama 43 dili ve bu dillerden çeviriyi destekler. İyi şanslar!',
   'Calendar': 'Takvim',
   'No reading yet': 'Henüz okunmuş bir şey yok',
   'Total': 'Toplam',

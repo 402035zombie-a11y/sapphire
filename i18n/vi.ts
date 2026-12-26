@@ -305,7 +305,7 @@ export const viDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'Chào mừng',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Chào mừng, cảm ơn bạn đã tải ứng dụng của tôi. Ở đây bạn có thể đọc và dịch cùng lúc, luyện từ vựng và tạo từ điển riêng của mình từ những từ bạn biết hoặc muốn học. Ứng dụng hỗ trợ 43 ngôn ngữ và dịch từ chúng. Chúc may mắn!',
   'Calendar': 'Lịch',
   'No reading yet': 'Chưa đọc gì',
   'Total': 'Tổng',

@@ -305,7 +305,7 @@ export const noDict: Record<string, string> = {
 
   'No books match your search': 'Ingen bøker matcher søket',
   'Welcome': 'Velkommen',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Velkommen, takk for at du lastet ned appen min. Her kan du lese og oversette samtidig, øve ord og lage ditt eget ordliste av ord du kjenner eller vil lære. Appen støtter 43 språk og oversettelse fra dem. Lykke til!',
   'Calendar': 'Kalender',
   'No reading yet': 'Ingen lest enn',
   'Total': 'Totalt',

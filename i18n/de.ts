@@ -315,7 +315,7 @@ export const deDict: Record<string, string> = {
 
   'No books match your search': 'Keine Bücher finden Ihren Suche',
   'Welcome': 'Willkommen',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Willkommen, danke für das Herunterladen meiner App. Hier können Sie lesen und gleichzeitig übersetzen, Wörter üben und ein eigenes Wörterbuch von Wörtern erstellen, die Sie kennen oder lernen möchten. Die App unterstützt 43 Sprachen und Übersetzungen daraus. Viel Erfolg!',
   'Calendar': 'Kalender',
   'No reading yet': 'Noch nichts gelesen',
   'Total': 'Gesamt',

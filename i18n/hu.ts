@@ -305,7 +305,7 @@ export const huDict: Record<string, string> = {
 
   'No books match your search': 'Nincs olyan könyv, amely a keresésnek megfelel',
   'Welcome': 'Üdvözlünk',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Üdvözlünk, köszönjük, hogy letöltötték az appomat. Itt olvashat és egyben fordíthat, gyakorolhat szavakat és saját szótárat hozhat létre azokból a szóból, amiket ismert vagy meg akar tanulni. Az app 43 nyelvet támogat és fordít ezekből. Sok sikert!',
   'Calendar': 'Naptár',
   'No reading yet': 'Még nincs semmi olvasva',
   'Total': 'Összesen',

@@ -305,7 +305,7 @@ export const msDict: Record<string, string> = {
 
   'No books match your search': 'No books match your search',
   'Welcome': 'Selamat datang',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Selamat datang, terima kasih telah memuat turun aplikasi saya. Di sini anda boleh baca dan menterjemah serentak, latihan kata, dan buat kamus anda sendiri daripada kata yang anda tahu atau ingin belajar. Aplikasi ini menyokong 43 bahasa dan menterjemah darinya. Semoga berjaya!',
   'Calendar': 'Kalendar',
   'No reading yet': 'Belum ada bacaan',
   'Total': 'Jumlah',

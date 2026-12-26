@@ -305,7 +305,7 @@ export const itDict: Record<string, string> = {
 
   'No books match your search': 'Nessun libro corrisponde alla tua ricerca',
   'Welcome': 'Benvenuto',
-  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!',
+  'Welcome, thanks for downloading my app. Here you can read and translate at the same time, practice words, and create your own dictionary of words you know or want to learn. The app supports 43 languages and translation from them. Good luck!': 'Benvenuto, grazie per aver scaricato la mia app. Qui puoi leggere e tradurre contemporaneamente, esercitare le parole e creare il tuo dizionario di parole che conosci o vuoi imparare. L\'app supporta 43 lingue e la traduzione da esse. Buona fortuna!',
   'Calendar': 'Calendario',
   'No reading yet': 'Non hai letto nulla ancora',
   'Total': 'Totale',
