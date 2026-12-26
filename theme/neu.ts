@@ -18,6 +18,12 @@ import { ThemePalette } from './themes';
 // ГЛОБАЛЬНЫЙ КОЭФФИЦИЕНТ ВНЕШНЕЙ (падающей) ТЕНИ.
 // 1 = исходно (сильно размытая, большой разлёт). Юзер (24.08): зовнішні тіні ПОВЕРНУТИ,
 // але маленькі — великі виглядали ореолом, нуль = плоско. 0.35 = компактний об'єм.
+// ВАЖЛИО (параметри теней): будь-яка зміна нижче змінює вигляд теней/об'єму —
+// після зміни перевір day/night/blackout (особливо round-trip day→blackout→day,
+// бо стабільний паливовий ref у ThemeProvider може «застигнути» стилі — див. ThemeContext).
+// НЕ робіть flat=true для day/night (blackout — єдиний flat). Зміна OUTER_SHADOW /
+// neuScale.depth|spread|lightCut / gradient-ів / backgroundImage на Android може
+// зняти тінь (Android не рендерить CSS-gradient → elevation/бордер дають об'єм).
 const OUTER_SHADOW = 0.35;
 
 // затемнить/осветлить hex-цвет на долю amt (-1..1)
