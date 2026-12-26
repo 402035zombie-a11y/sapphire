@@ -5,7 +5,8 @@
   "scripts": {
     "start": "expo start --dev-client",
     "version:check": "node scripts/check-version.js",
-    "android": "expo run:android"
+    "android": "expo run:android",
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@expo/metro-config": "~54.0.14",
