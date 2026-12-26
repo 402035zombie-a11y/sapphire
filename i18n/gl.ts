@@ -302,4 +302,5 @@ export const glDict: Record<string, string> = {
   'Newest': 'Má recent',
   'Remove this book and its progress?': 'Retirar este libro e o seu proximento?',
   'Remove this word from the dictionary?': 'Retirar esta palabra do diccionario?',
-};
+
+  'No books match your search': 'Non hai libros que coincidan coa busca',};

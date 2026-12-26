@@ -302,4 +302,5 @@ export const svDict: Record<string, string> = {
   'Newest': 'Nyast',
   'Remove this book and its progress?': 'Ta bort den här boken och framstegen?',
   'Remove this word from the dictionary?': 'Ta bort det här ordet från ordboken?',
-};
+
+  'No books match your search': 'Inga böcker matchar sökningen',};

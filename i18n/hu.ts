@@ -302,4 +302,5 @@ export const huDict: Record<string, string> = {
   'Newest': 'Legújabb',
   'Remove this book and its progress?': 'Ezt a könyvet és az előrehaladását eltávolítja?',
   'Remove this word from the dictionary?': 'Ezt a szót el kell távolítani a szótárból?',
-};
+
+  'No books match your search': 'Nincs olyan könyv, amely a keresésnek megfelel',};

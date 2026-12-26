@@ -302,4 +302,5 @@ export const lvDict: Record<string, string> = {
   'Newest': 'Jaunākie',
   'Remove this book and its progress?': 'Noņemt šo grāmatu un tās progresu?',
   'Remove this word from the dictionary?': 'Noņemt šo vārdu no vārdnīcas?',
-};
+
+  'No books match your search': 'No books match your search',};

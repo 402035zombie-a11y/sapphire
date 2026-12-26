@@ -306,4 +306,5 @@ export const zhDict: Record<string, string> = {
   'Newest': '最新',
   'Remove this book and its progress?': '删除这本书及其进度？',
   'Remove this word from the dictionary?': '从词典中删除这个词？',
-};
+
+  'No books match your search': 'No books match your search',};

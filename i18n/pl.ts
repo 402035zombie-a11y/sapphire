@@ -302,4 +302,5 @@ export const plDict: Record<string, string> = {
   'Newest': 'Najnowsze',
   'Remove this book and its progress?': 'Usunąć tę książkę i jej postęp?',
   'Remove this word from the dictionary?': 'Usunąć to słowo ze słownika?',
-};
+
+  'No books match your search': 'Brak książek pasujących do wyszukiwania',};

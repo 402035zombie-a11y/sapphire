@@ -302,4 +302,5 @@ export const fiDict: Record<string, string> = {
   'Newest': 'Uusin',
   'Remove this book and its progress?': 'Poista tämä kirja ja sen edistymä?',
   'Remove this word from the dictionary?': 'Poista tämä sanakirjasta?',
-};
+
+  'No books match your search': 'Ei kirjoja vastaa hakua',};

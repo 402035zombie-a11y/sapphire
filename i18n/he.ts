@@ -302,4 +302,5 @@ export const heDict: Record<string, string> = {
   'Newest': 'החדש ביותר',
   'Remove this book and its progress?': 'להסיר את הספר וההתקדמות שלו?',
   'Remove this word from the dictionary?': 'להסיר את המילה מהמילון?',
-};
+
+  'No books match your search': 'אין ספרים המתאימים לחיפוש',};

@@ -306,4 +306,5 @@ export const trDict: Record<string, string> = {
   'Newest': 'En yeni',
   'Remove this book and its progress?': 'Bu kitabı ve ilerlemesini kaldırır mısın?',
   'Remove this word from the dictionary?': 'Bu kelimeyi sözlükten kaldırır mısın?',
-};
+
+  'No books match your search': 'Aramaınızla eşleşen kitap yok',};

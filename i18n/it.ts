@@ -302,4 +302,5 @@ export const itDict: Record<string, string> = {
   'Newest': 'Più recente',
   'Remove this book and its progress?': 'Rimuovere questo libro e i suoi progressi?',
   'Remove this word from the dictionary?': 'Rimuovere questa parola dal dizionario?',
-};
+
+  'No books match your search': 'Nessun libro corrisponde alla tua ricerca',};

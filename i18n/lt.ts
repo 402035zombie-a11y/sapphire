@@ -302,4 +302,5 @@ export const ltDict: Record<string, string> = {
   'Newest': 'Naujausi',
   'Remove this book and its progress?': 'Pašalinti šią knygą ir jos pažangą?',
   'Remove this word from the dictionary?': 'Pašalinti šį žodį žodyną?',
-};
+
+  'No books match your search': 'No books match your search',};

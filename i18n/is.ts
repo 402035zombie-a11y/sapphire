@@ -302,4 +302,5 @@ export const isDict: Record<string, string> = {
   'Newest': 'Nýjasti',
   'Remove this book and its progress?': 'Fjarlægð þessa bók og framhald?',
   'Remove this word from the dictionary?': 'Fjarlægð þessi orð í ORðabók?',
-};
+
+  'No books match your search': 'Engin bók passist við leitina',};

@@ -302,4 +302,5 @@ export const csDict: Record<string, string> = {
   'Newest': 'Nejnovější',
   'Remove this book and its progress?': 'Odstranit tuto knihu a jej pokrok?',
   'Remove this word from the dictionary?': 'Odstranit toto slovo ze slovníku?',
-};
+
+  'No books match your search': 'Žádná kniha neodpovídá hledání',};

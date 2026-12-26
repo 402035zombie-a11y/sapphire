@@ -302,4 +302,5 @@ export const idDict: Record<string, string> = {
   'Newest': 'Terbaru',
   'Remove this book and its progress?': 'Hapkan buku ini dan kemajuannya?',
   'Remove this word from the dictionary?': 'Buang kata ini dari kamus?',
-};
+
+  'No books match your search': 'No books match your search',};

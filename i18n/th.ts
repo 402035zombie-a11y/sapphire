@@ -306,4 +306,5 @@ export const thDict: Record<string, string> = {
   'Newest': 'ใหม่ที่สุด',
   'Remove this book and its progress?': 'ลบหนังสือและความคืบหน้านี้หรือไม่?',
   'Remove this word from the dictionary?': 'ลบคำนี้จากพจนานุกรมหรือไม่?',
-};
+
+  'No books match your search': 'No books match your search',};

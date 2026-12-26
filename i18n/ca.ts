@@ -302,4 +302,5 @@ export const caDict: Record<string, string> = {
   'Newest': 'Més recent',
   'Remove this book and its progress?': 'Eliminar aquest llibre i el seu progrés?',
   'Remove this word from the dictionary?': 'Eliminar aquesta paraula del diccionari?',
-};
+
+  'No books match your search': 'No hi ha llibres que coincideixin amb la cerca',};

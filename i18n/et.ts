@@ -302,4 +302,5 @@ export const etDict: Record<string, string> = {
   'Newest': 'Uusim',
   'Remove this book and its progress?': 'Kas kustutada see raamat ja selle edasi?',
   'Remove this word from the dictionary?': 'Kas eemaldada see sõn sõnastikust?',
-};
+
+  'No books match your search': 'No books match your search',};

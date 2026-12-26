@@ -302,4 +302,5 @@ export const noDict: Record<string, string> = {
   'Newest': 'Nyeste',
   'Remove this book and its progress?': 'Fjern denne boken og fremgangen?',
   'Remove this word from the dictionary?': 'Fjern dette ordet fra ordboken?',
-};
+
+  'No books match your search': 'Ingen bøker matcher søket',};

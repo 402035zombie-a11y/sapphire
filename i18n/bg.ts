@@ -302,4 +302,5 @@ export const bgDict: Record<string, string> = {
   'Newest': 'Най-нови',
   'Remove this book and its progress?': 'Премахване на тази книга и прогреса ѝ?',
   'Remove this word from the dictionary?': 'Премахване на това слово от речника?',
-};
+
+  'No books match your search': 'Няма книги, които съответстват на търсенето',};

@@ -1,6 +1,6 @@
 // screens/LibraryScreen.tsx
 import React, { useState, useLayoutEffect, useMemo, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, TextInput } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Icon from '../components/Icon';
 import ModalSheet from '../components/ModalSheet';
@@ -97,6 +97,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   const [pickerVisible, setPickerVisible] = useState(false);
   const [targetPickerVisible, setTargetPickerVisible] = useState(false);
   const [sortBy, setSortBy] = useState<'recent' | 'title'>('recent');
+  const [searchQuery, setSearchQuery] = useState('');
   const [modeBookId, setModeBookId] = useState<string | null>(null);
   const [speedVariantBookId, setSpeedVariantBookId] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -456,13 +457,21 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   };
 
   const visibleBooks = useMemo(() => {
-    let list = books;
-    list = [...list].sort((a, b) => {
-      if (sortBy === 'title') return a.title.localeCompare(b.title);
-      return (b.createdAt || 0) - (a.createdAt || 0);
-    });
-    return list;
-  }, [books, sortBy]);
+      let list = books;
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        list = list.filter(
+          (b) =>
+            (b.title || '').toLowerCase().includes(q) ||
+            (b.author || '').toLowerCase().includes(q),
+        );
+      }
+      list = [...list].sort((a, b) => {
+        if (sortBy === 'title') return a.title.localeCompare(b.title);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+      return list;
+    }, [books, sortBy, searchQuery]);
 
   return (
     <Screen contentStyle={{ padding: 0 }}>
@@ -565,8 +574,29 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         </View>
       )}
 
-      <BookList
-        books={visibleBooks}
+      {books.length > 0 && (
+              <View style={[surface(theme, 'inset', { radius: a.radius }), { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginHorizontal: a.pad, marginBottom: a.gap }]}>
+                <Icon name="search" size={16} color={theme.secondaryText} />
+                <TextInput
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  placeholder={t('Search library')}
+                  placeholderTextColor={theme.secondaryText}
+                  style={{ color: theme.primaryText, fontSize: a.body, flex: 1, marginLeft: 8 }}
+                  returnKeyType="search"
+                  autoCorrect={false}
+                  accessibilityLabel={t('Search library')}
+                />
+              </View>
+            )}
+            {books.length > 0 && visibleBooks.length === 0 && (
+              <View style={{ padding: a.pad, alignItems: 'center' }}>
+                <Text style={{ color: theme.secondaryText, fontSize: a.body }}>{t('No books match your search')}</Text>
+              </View>
+            )}
+
+            <BookList
+              books={visibleBooks}
         onOpen={openReader}
         onRemove={(id) => Alert.alert(t("Delete book?"), t("Remove this book and its progress?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeBook(id) }])}
         onRetry={(id) => {

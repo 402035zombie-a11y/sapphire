@@ -302,4 +302,5 @@ export const roDict: Record<string, string> = {
   'Newest': 'Cel mai nou',
   'Remove this book and its progress?': 'Elimină cartea aceasta și progresul ei?',
   'Remove this word from the dictionary?': 'Elimină acest cuvânt din dicționar?',
-};
+
+  'No books match your search': 'Nu există cărți care să corespundă căutării',};

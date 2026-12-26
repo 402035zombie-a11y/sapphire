@@ -312,4 +312,5 @@ export const deDict: Record<string, string> = {
   'Newest': 'Neueste',
   'Remove this book and its progress?': 'Dieses Buch und seinen Fortschritt entfernen?',
   'Remove this word from the dictionary?': 'Dieses Wort aus dem Wörterbuch entfernen?',
-};
+
+  'No books match your search': 'Keine Bücher finden Ihren Suche',};

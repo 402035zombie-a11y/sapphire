@@ -302,4 +302,5 @@ export const srDict: Record<string, string> = {
   'Newest': 'Новије',
   'Remove this book and its progress?': 'Обриши ову књигу и јен прогрес?',
   'Remove this word from the dictionary?': 'Обриши ову реч из речника?',
-};
+
+  'No books match your search': 'Нема књига које одговарају претрази',};

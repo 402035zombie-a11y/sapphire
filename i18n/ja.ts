@@ -306,4 +306,5 @@ export const jaDict: Record<string, string> = {
   'Newest': '新しい順',
   'Remove this book and its progress?': 'この本と進捗を削除しますか？',
   'Remove this word from the dictionary?': 'この単語を辞書から削除しますか？',
-};
+
+  'No books match your search': 'No books match your search',};

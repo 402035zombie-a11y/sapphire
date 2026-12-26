@@ -302,4 +302,5 @@ export const swDict: Record<string, string> = {
   'Newest': 'Mpya zaidi',
   'Remove this book and its progress?': 'Ondo kitabu hii na maendeleo yake?',
   'Remove this word from the dictionary?': 'Onda hii neno kwenye kamusi?',
-};
+
+  'No books match your search': 'Hakuna kitabu kinacholingana na utafutaji',};

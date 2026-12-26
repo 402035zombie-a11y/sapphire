@@ -302,4 +302,5 @@ export const hiDict: Record<string, string> = {
   'Newest': 'सबसे नया',
   'Remove this book and its progress?': 'इस किताब और उसकी प्रगति हटा दें?',
   'Remove this word from the dictionary?': 'इस शब्द को शब्दकोश से हटा दें?',
-};
+
+  'No books match your search': 'खोज से मिलती कोई किताब नहीं',};

@@ -302,4 +302,5 @@ export const slDict: Record<string, string> = {
   'Newest': 'Najnovejšie',
   'Remove this book and its progress?': 'Odstrani to knjigo in napredek?',
   'Remove this word from the dictionary?': 'Odstrani to besedo iz slovarja?',
-};
+
+  'No books match your search': 'Nobena knjiga ne ustreza iskanju',};

@@ -303,4 +303,5 @@ export const frDict: Record<string, string> = {
   'Newest': 'Plus récent',
   'Remove this book and its progress?': 'Supprimer ce livre et sa progression ?',
   'Remove this word from the dictionary?': 'Supprimer ce mot du dictionnaire ?',
-};
+
+  'No books match your search': 'Aucun livre ne correspond à votre recherche',};

@@ -302,4 +302,5 @@ export const esDict: Record<string, string> = {
   'Newest': 'Más nuevo',
   'Remove this book and its progress?': '¿Quitar este libro y su progreso?',
   'Remove this word from the dictionary?': '¿Quitar esta palabra del diccionario?',
-};
+
+  'No books match your search': 'No hay libros que coincidan con su búsqueda',};

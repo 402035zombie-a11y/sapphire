@@ -302,4 +302,5 @@ export const daDict: Record<string, string> = {
   'Newest': 'Nyeste',
   'Remove this book and its progress?': 'Fjern denne bog og dens fremgang?',
   'Remove this word from the dictionary?': 'Fjern dette ord fra ordbogen?',
-};
+
+  'No books match your search': 'Ingen bøger matcher søgningen',};

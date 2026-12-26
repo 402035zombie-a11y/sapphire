@@ -302,4 +302,5 @@ export const nlDict: Record<string, string> = {
   'Newest': 'Nieuwste',
   'Remove this book and its progress?': 'Dit boek en de voortgang ervan verwijderen?',
   'Remove this word from the dictionary?': 'Dit woord uit de woordenlijst verwijderen?',
-};
+
+  'No books match your search': 'Geen boeken gevonden voor deze zoekopdracht',};

@@ -302,4 +302,6 @@ export const cyDict: Record<string, string> = {
   'Newest': 'Niwyddaf',
   'Remove this book and its progress?': "Tynnu llyfr hon a'u cynnydd?",
   'Remove this word from the dictionary?': "Tynnu'r gair hon o'r geiriadur?",
+
+  'No books match your search': "Dim llyfrau yn cyfateb i'r chwilfa",
 };

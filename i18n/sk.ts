@@ -302,4 +302,5 @@ export const skDict: Record<string, string> = {
   'Newest': 'Najnovšie',
   'Remove this book and its progress?': 'Odstrániť tú knihu a jej pokrok?',
   'Remove this word from the dictionary?': 'Odstrániť toto slovo zo slovníka?',
-};
+
+  'No books match your search': 'Žiadna kniha nezodpovedá hľadaniu',};

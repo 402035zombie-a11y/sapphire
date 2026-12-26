@@ -302,4 +302,5 @@ export const msDict: Record<string, string> = {
   'Newest': 'Terbaru',
   'Remove this book and its progress?': 'Buang buku ini dan kemajuannya?',
   'Remove this word from the dictionary?': 'Buang perkataan ini dari kamus?',
-};
+
+  'No books match your search': 'No books match your search',};

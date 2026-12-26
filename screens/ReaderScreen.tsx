@@ -232,6 +232,7 @@ export default function ReaderScreen({ route }: { route: any }) {
   // R3: відстеження префетчу перекладу по чанках (щоб не перекладати двічі).
   const prefetchedChunks = useRef<Set<number>>(new Set());
   const prefetchInFlight = useRef<Set<number>>(new Set());
+  const prefetchLatencyRef = useRef<number>(0);
 
   // Переклади речень тепер у books.db (SQLite), НЕ в libraryStore JSON.
   // Локальний кеш на сесію → renderItem читає з пам'яті, запис іде точково в БД.
@@ -328,54 +329,65 @@ export default function ReaderScreen({ route }: { route: any }) {
    * Результати зберігаємо через updateParagraphsTranslations (той самий шлях, що й E4).
    */
   const prefetchAhead = useCallback(
-    (currentParagraphIndex: number) => {
-      const b = bookRef.current;
-      if (!b || mode === 'read') return;
-      if (chunks.length === 0) return;
-      const from = b.language === 'auto' ? 'auto' : b.language;
-      const nextIdx = nextChunkIndices(chunks, currentParagraphIndex, 5);
-      const chapterByIndex = new Map(chaptersRef.current.map((c) => [c.index, c] as const));
-      for (const ci of nextIdx) {
-        if (prefetchedChunks.current.has(ci) || prefetchInFlight.current.has(ci)) continue;
-        const chunk = chunks[ci];
-        if (!chunk) continue;
-        // зібрати речення чанка без перекладу
-        const st = translationsRef.current;
-        const items: { id: string; text: string }[] = [];
-        for (const sIdx of chunk.paragraphIndices) {
-          const p = chapterByIndex.get(sIdx);
-          if (!p) continue;
-          // використовуємо вже розбиті сегменти з кеша — не ріжемо повторно (PERF).
-          const segs = segmentsRef.current[p.index] ?? [p.original];
-          for (let si = 0; si < segs.length; si++) {
-            const key = `${p.index * 1000 + si}`;
-            if (!st[key]) items.push({ id: key, text: segs[si] });
+      (currentParagraphIndex: number) => {
+        const b = bookRef.current;
+        if (!b || mode === 'read') return;
+        if (chunks.length === 0) return;
+        const from = b.language === 'auto' ? 'auto' : b.language;
+        // Адаптивний lookahead: більше чанків заздалегідь при швидкій мережі,
+        // менше при повільній/нерівній (щоб не спасти мережу/дані), але завжди достатньо,
+        // щоб не було «дочитав — переклад не двантажився».
+        const lat = prefetchLatencyRef.current;
+        const lookahead = lat > 1500 ? 3 : lat > 700 ? 4 : 6;
+        const nextIdx = nextChunkIndices(chunks, currentParagraphIndex, lookahead);
+        const chapterByIndex = new Map(chaptersRef.current.map((c) => [c.index, c] as const));
+        for (const ci of nextIdx) {
+          if (prefetchedChunks.current.has(ci) || prefetchInFlight.current.has(ci)) continue;
+          const chunk = chunks[ci];
+          if (!chunk) continue;
+          // зібрати речення чанка без перекладу
+          const st = translationsRef.current;
+          const items: { id: string; text: string }[] = [];
+          for (const sIdx of chunk.paragraphIndices) {
+            const p = chapterByIndex.get(sIdx);
+            if (!p) continue;
+            // використовуємо вже розбиті сегменти з кеша — не ріжемо повторно (PERF).
+            const segs = segmentsRef.current[p.index] ?? [p.original];
+            for (let si = 0; si < segs.length; si++) {
+              const key = `${p.index * 1000 + si}`;
+              if (!st[key]) items.push({ id: key, text: segs[si] });
+            }
           }
-        }
-        if (items.length === 0) {
-          prefetchedChunks.current.add(ci);
-          continue;
-        }
-        prefetchInFlight.current.add(ci);
-        translateBatchV2(items, from, targetLang)
-          .then((map) => {
-            const entries: { key: string; translation: string }[] = [];
-            map.forEach((res, id) => {
-              if (res && res.text) entries.push({ key: id as string, translation: res.text });
-            });
-            if (entries.length) persistTranslations(entries);
-          })
-          .catch(() => {
-            /* ігноруємо — переклад відновиться при наступному показі/скролі */
-          })
-          .finally(() => {
+          if (items.length === 0) {
             prefetchedChunks.current.add(ci);
-            prefetchInFlight.current.delete(ci);
-          });
-      }
-    },
-    [chunks, mode, targetLang, persistTranslations],
-  );
+            continue;
+          }
+          prefetchInFlight.current.add(ci);
+          const pStart = Date.now();
+          translateBatchV2(items, from, targetLang)
+            .then((map) => {
+              const entries: { key: string; translation: string }[] = [];
+              map.forEach((res, id) => {
+                if (res && res.text) entries.push({ key: id as string, translation: res.text });
+              });
+              if (entries.length) persistTranslations(entries);
+              // EMA латенсі → адаптивний lookahead
+              const dt = Date.now() - pStart;
+              prefetchLatencyRef.current = prefetchLatencyRef.current
+                ? prefetchLatencyRef.current * 0.8 + dt * 0.2
+                : dt;
+            })
+            .catch(() => {
+              /* ігноруємо — переклад відновиться при наступному показі/скролі */
+            })
+            .finally(() => {
+              prefetchedChunks.current.add(ci);
+              prefetchInFlight.current.delete(ci);
+            });
+        }
+      },
+      [chunks, mode, targetLang, persistTranslations],
+    );
 
 
   const onViewableItemsChanged = useCallback(

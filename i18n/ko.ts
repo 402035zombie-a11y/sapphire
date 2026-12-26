@@ -306,4 +306,5 @@ export const koDict: Record<string, string> = {
   'Newest': '최신순',
   'Remove this book and its progress?': '이 책과 진행 상황을 삭제할까요?',
   'Remove this word from the dictionary?': '이 단어를 사전에서 삭제할까요?',
-};
+
+  'No books match your search': 'No books match your search',};

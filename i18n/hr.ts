@@ -302,4 +302,5 @@ export const hrDict: Record<string, string> = {
   'Newest': 'Najnovije',
   'Remove this book and its progress?': 'Makni ovu knjigu i njezin napredak?',
   'Remove this word from the dictionary?': 'Makni ovu riječ iz rječnika?',
-};
+
+  'No books match your search': 'Nema knjiga koje odgovaraju pretrazi',};

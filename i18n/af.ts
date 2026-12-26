@@ -302,4 +302,5 @@ export const afDict: Record<string, string> = {
   'Newest': 'Nuusk',
   'Remove this book and its progress?': 'Wil jy hierdie boek en die voortgang daarvan verwyder?',
   'Remove this word from the dictionary?': 'Verwyder hierdie woord uit die woordeboek?',
-};
+
+  'No books match your search': 'Geen boeke wat die soektree voldoen',};

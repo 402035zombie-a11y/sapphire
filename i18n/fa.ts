@@ -302,4 +302,5 @@ export const faDict: Record<string, string> = {
   'Newest': 'جدیدترین',
   'Remove this book and its progress?': 'حذف این کتاب و پیشرفت آن؟',
   'Remove this word from the dictionary?': 'حذف این کلمه از دیکشنری؟',
-};
+
+  'No books match your search': 'کشی کتابی با جستجو مطابقت ندارد',};

@@ -302,4 +302,5 @@ export const viDict: Record<string, string> = {
   'Newest': 'Mới nhất',
   'Remove this book and its progress?': 'Xóa cuốn sách này và tiến độ của nó?',
   'Remove this word from the dictionary?': 'Xóa từ này từ từ điển?',
-};
+
+  'No books match your search': 'No books match your search',};

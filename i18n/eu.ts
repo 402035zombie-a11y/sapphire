@@ -302,4 +302,5 @@ export const euDict: Record<string, string> = {
   'Newest': 'Berriena',
   'Remove this book and its progress?': 'Kendu liburu hau eta aurrerapena?',
   'Remove this word from the dictionary?': 'Kendu hitz hau hiztegian?',
-};
+
+  'No books match your search': 'Ez dori liburu batzuk bilaketarekiko',};

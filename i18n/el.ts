@@ -302,4 +302,5 @@ export const elDict: Record<string, string> = {
   'Newest': 'Νεότερα',
   'Remove this book and its progress?': 'Αφαίρεση αυτού του βιβλίου και της πρόοδού του;',
   'Remove this word from the dictionary?': 'Αφαίρεση αυτής της λέξης από το λεξικό;',
-};
+
+  'No books match your search': 'Δεν βρέθηκαν βιβλία που ταιριάζουν στην αναζήτηση',};

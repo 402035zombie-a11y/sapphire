@@ -310,4 +310,5 @@ export const ukDict: Record<string, string> = {
 
   // i18n gap fill (missing keys / systemic untranslated strings)
   'Could not extract text from this FB2-file.': 'Не вдалося видобути текст із цього FB2.',
-};
+
+  'No books match your search': 'Немає книг, що відповідають пошуку',};

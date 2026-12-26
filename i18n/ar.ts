@@ -302,4 +302,5 @@ export const arDict: Record<string, string> = {
   'Newest': 'الأحدث',
   'Remove this book and its progress?': 'إزالة هذا الكتاب وتقدمه؟',
   'Remove this word from the dictionary?': 'إزالة هذه الكلمة من القاموس؟',
-};
+
+  'No books match your search': 'لا توجد كتب تطابق البحث',};
