@@ -476,15 +476,15 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   return (
     <Screen contentStyle={{ padding: 0 }}>
       <View style={styles.container}>
-      <View style={styles.libHead}>
-        {!onSelectBook && (
-          <IconButton icon="settings" onPress={() => setSettingsOpen(true)} accessibilityLabel={t('Settings')} variant="circle" size={a.fab()} hitSlop={8} />
-        )}
-        <TouchableOpacity onPress={() => setSortBy(sortBy === 'title' ? 'recent' : 'title')} style={[surface(theme, 'inset', { radius: a.radius }), { paddingHorizontal: 10, paddingVertical: 6 }]} hitSlop={8}>
-          <Text style={{ color: theme.primaryText, fontSize: a.small_fs, fontFamily: FONTS.bold }}>{sortBy === 'title' ? 'A–Z' : t('Newest')}</Text>
-        </TouchableOpacity>
-        <SupportButton size={a.fab()} iconSize={Math.round(a.fab()*0.5)} />
-      </View>
+      <View style={[styles.libHead]}>
+              <TouchableOpacity onPress={() => setSortBy(sortBy === 'title' ? 'recent' : 'title')} style={[surface(theme, 'inset', { radius: a.radius }), { paddingHorizontal: 10, paddingVertical: 6 }]} hitSlop={8}>
+                <Text style={{ color: theme.primaryText, fontSize: a.small_fs, fontFamily: FONTS.bold }}>{sortBy === 'title' ? 'A–Z' : t('Newest')}</Text>
+              </TouchableOpacity>
+              {!onSelectBook && (
+                <IconButton icon="settings" onPress={() => setSettingsOpen(true)} accessibilityLabel={t('Settings')} variant="circle" size={a.fab()} hitSlop={8} />
+              )}
+              <SupportButton size={a.fab()} iconSize={Math.round(a.fab()*0.5)} />
+            </View>
       {loading && (
         <View style={[styles.progressCard, surface(theme, 'raised', { radius: a.radius, strength: 0.6 })]}>
           <Text style={[styles.progressText, { color: theme.secondaryText }]}>{t('Reading file…')} {Math.round(progress * 100)}%</Text>
@@ -575,7 +575,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
       )}
 
       {books.length > 0 && (
-              <View style={[surface(theme, 'inset', { radius: a.radius }), { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginHorizontal: a.pad, marginBottom: a.gap }]}>
+              <View style={[surface(theme, 'inset', { radius: a.radius }), { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginHorizontal: a.pad, marginTop: a.gap, marginBottom: a.gap }]}>
                 <Icon name="search" size={16} color={theme.secondaryText} />
                 <TextInput
                   value={searchQuery}
@@ -660,7 +660,7 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
   const cover = { w: a.dim(0.065, 34, 54), h: a.dim(0.087, 46, 72) };
   return StyleSheet.create({
     container: { flex: 1, paddingTop: 0, paddingBottom: 0, width: '100%', maxWidth: a.gridMaxW, alignSelf: 'center' },
-    libHead: { position: 'absolute', top: a.insetTop + a.pad, right: a.pad, zIndex: 100, flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 10 },
+    libHead: { paddingHorizontal: a.pad, paddingTop: a.insetTop + a.pad, flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 10 },
     progressCard: { borderRadius: a.radius, padding: a.pad, marginHorizontal: a.pad, marginBottom: a.gap },
     progressText: { marginBottom: 8, fontSize: a.small_fs },
     draftCard: { width: '100%', maxWidth: 420, borderRadius: a.radius, padding: a.pad },
