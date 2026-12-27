@@ -9,6 +9,8 @@ import { useTheme } from '../theme/ThemeContext';
 import { useAdaptive } from '../theme/useAdaptive';
 import { surface } from '../theme/neu';
 import { useLibraryStore } from '../store/libraryStore';
+import { useNavigation } from '@react-navigation/native';
+import Icon from '../components/Icon';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTHS_UA = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
@@ -26,6 +28,7 @@ export default function CalendarScreen() {
   const [year, setYear] = useState(() => new Date().getFullYear());
   const [month, setMonth] = useState(() => new Date().getMonth());
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const navigation = useNavigation<any>();
 
   const weeks = useMemo(() => {
     const first = new Date(year, month, 1);
@@ -51,16 +54,21 @@ export default function CalendarScreen() {
 
   return (
     <Screen contentStyle={{ padding: a.pad }}>
-      <View style={[surface(theme, 'raised', { radius: a.radius + 6 }), { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: a.pad, marginBottom: a.gap }]}>
-        <TouchableOpacity onPress={() => shift(-1)} hitSlop={12} accessibilityLabel={t('Previous month')} accessibilityRole="button">
-          <Text style={{ fontSize: a.h2, color: theme.primaryText }}>‹</Text>
+      <View style={[surface(theme, 'raised', { radius: a.radius + 6 }), { flexDirection: 'row', alignItems: 'center', padding: a.pad, marginBottom: a.gap }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel={t('Back')} accessibilityRole="button" style={{ marginRight: a.gap }}>
+          <Icon name="arrow-back" size={a.h2} color={theme.primaryText} />
         </TouchableOpacity>
-        <Text style={{ fontSize: a.fs(18), fontFamily: 'bold', color: theme.primaryText }}>
-          {MONTHS_UA[month]} {year}
-        </Text>
-        <TouchableOpacity onPress={() => shift(1)} hitSlop={12} accessibilityLabel={t('Next month')} accessibilityRole="button">
-          <Text style={{ fontSize: a.h2, color: theme.primaryText }}>›</Text>
-        </TouchableOpacity>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: a.gap }}>
+          <TouchableOpacity onPress={() => shift(-1)} hitSlop={12} accessibilityLabel={t('Previous month')} accessibilityRole="button">
+            <Text style={{ fontSize: a.h2, color: theme.primaryText }}>‹</Text>
+          </TouchableOpacity>
+          <Text style={{ fontSize: a.fs(18), fontFamily: 'bold', color: theme.primaryText }}>
+            {MONTHS_UA[month]} {year}
+          </Text>
+          <TouchableOpacity onPress={() => shift(1)} hitSlop={12} accessibilityLabel={t('Next month')} accessibilityRole="button">
+            <Text style={{ fontSize: a.h2, color: theme.primaryText }}>›</Text>
+          </TouchableOpacity>
+        </View>
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={{ flexDirection: 'row', marginBottom: 4 }}>
