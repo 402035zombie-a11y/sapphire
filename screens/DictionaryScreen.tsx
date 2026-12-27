@@ -108,51 +108,55 @@ function WordCard({ item, theme, a, styles, progress, editing, setEditing, updat
   }, [item.id, item.translation, ensureTranslation]);
 
   return (
-    <Card radius={a.radius} style={styles.row}>
-      <TouchableOpacity style={styles.speakInline} onPress={() => speakWord(item.word, item.lang)} hitSlop={10} accessibilityLabel={`Play '${item.word}'`}>
-        <Text style={styles.speakInlineIcon}>▶</Text>
-      </TouchableOpacity>
-      <View style={{ flex: 1, marginLeft: a.gap }}>
-        <View style={styles.wordLine}>
-          <TouchableOpacity onPress={() => onWordPress(item)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`${item.word} — ${t('Word stats')}`}>
-            <Text style={[styles.word, { color: theme.primaryText }]}>
-              {item.surfaceForm} <Text style={[styles.lang, { color: theme.secondaryText }]}>{langName(item.lang)}</Text>
-            </Text>
+      <View>
+        <View style={styles.deleteRow}>
+          <TouchableOpacity style={[styles.deleteBtn, surface(theme, 'deleteBtn', { size: a.dim(0.045, 26, 34) }), { padding: 0 }]} onPress={() => Alert.alert(t("Delete word?"), t("Remove this word from the dictionary?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeEntry(item.id) }])} hitSlop={10} accessibilityRole="button" accessibilityLabel={`${t('Delete')}: ${item.word}`}>
+            <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
           </TouchableOpacity>
-          {(c > 0 || w > 0) && (
-            <View style={[styles.badge, badgeStyle]}>
-              <Text style={[styles.badgeBox, { color: theme.primary }]}>{t('Lvl')} {box}</Text>
-              <Text style={{ color: theme.success }}>✓{c}</Text>
-              <Text style={{ color: theme.danger }}>✗{w}</Text>
-            </View>
-          )}
-          {item.frequency && item.frequency > 1 && (
-            <View style={[styles.freqBadge, freqBadgeStyle]}>
-              <Text style={[styles.freqText, { color: theme.secondaryText }]}>×{item.frequency}</Text>
-            </View>
-          )}
         </View>
-        {isEditing ? (
-          <TextField
-            radius={8}
-            style={[styles.editInput, { borderWidth: 0, color: theme.primaryText }]}
-            value={editing?.value}
-            autoFocus
-            onChangeText={(t2) => setEditing({ id: item.id, value: t2 })}
-            onSubmitEditing={() => { updateEntry(item.id, { translation: editing!.value.trim() }); setEditing(null); }}
-            onBlur={() => { updateEntry(item.id, { translation: editing!.value.trim() }); setEditing(null); }}
-          />
-        ) : (
-          <TouchableOpacity onPress={() => { ensureTranslation(item); setEditing({ id: item.id, value: item.translation }); }} accessibilityRole="button">
-                      <Text style={[styles.translation, { color: theme.secondaryText }]}>{item.translation}</Text>
-                    </TouchableOpacity>
-        )}
-      </View>
-      <TouchableOpacity style={[styles.deleteBtn, surface(theme, 'deleteBtn', { size: a.dim(0.045, 26, 34) }), { padding: 0 }]} onPress={() => Alert.alert(t("Delete word?"), t("Remove this word from the dictionary?"), [{ text: t("Cancel"), style: "cancel" }, { text: t("Delete"), style: "destructive", onPress: () => removeEntry(item.id) }])} hitSlop={10} accessibilityRole="button" accessibilityLabel={`${t('Delete')}: ${item.word}`}>
-              <Icon name="close" size={a.dim(0.025, 14, 18)} color={theme.danger} />
+        <TouchableOpacity style={styles.cardTap} onPress={() => onWordPress(item)} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={`${item.word} — ${t('Word stats')}`}>
+          <Card radius={a.radius} style={styles.row}>
+            <TouchableOpacity style={styles.speakInline} onPress={() => speakWord(item.word, item.lang)} hitSlop={10} accessibilityLabel={`Play '${item.word}'`}>
+              <Text style={styles.speakInlineIcon}>▶</Text>
             </TouchableOpacity>
-    </Card>
-  );
+            <View style={{ flex: 1, marginLeft: a.gap }}>
+              <View style={styles.wordLine}>
+                <Text style={[styles.word, { color: theme.primaryText }]}>
+                  {item.surfaceForm} <Text style={[styles.lang, { color: theme.secondaryText }]}>{langName(item.lang)}</Text>
+                </Text>
+                {(c > 0 || w > 0) && (
+                  <View style={[styles.badge, badgeStyle]}>
+                    <Text style={[styles.badgeBox, { color: theme.primary }]}>{t('Lvl')} {box}</Text>
+                    <Text style={{ color: theme.success }}>✓{c}</Text>
+                    <Text style={{ color: theme.danger }}>✗{w}</Text>
+                  </View>
+                )}
+                {item.frequency && item.frequency > 1 && (
+                  <View style={[styles.freqBadge, freqBadgeStyle]}>
+                    <Text style={[styles.freqText, { color: theme.secondaryText }]}>×{item.frequency}</Text>
+                  </View>
+                )}
+              </View>
+              {isEditing ? (
+                <TextField
+                  radius={8}
+                  style={[styles.editInput, { borderWidth: 0, color: theme.primaryText }]}
+                  value={editing?.value}
+                  autoFocus
+                  onChangeText={(t2) => setEditing({ id: item.id, value: t2 })}
+                  onSubmitEditing={() => { updateEntry(item.id, { translation: editing!.value.trim() }); setEditing(null); }}
+                  onBlur={() => { updateEntry(item.id, { translation: editing!.value.trim() }); setEditing(null); }}
+                />
+              ) : (
+                <TouchableOpacity onPress={() => { ensureTranslation(item); setEditing({ id: item.id, value: item.translation }); }} accessibilityRole="button">
+                  <Text style={[styles.translation, { color: theme.secondaryText }]}>{item.translation}</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </Card>
+        </TouchableOpacity>
+      </View>
+    );
 }
 
 export default function DictionaryScreen() {
@@ -1068,5 +1072,7 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
     context: { fontSize: a.small_fs, marginTop: 6, fontStyle: 'italic' },
     editInput: { ...surface(theme, 'inset', { radius: 8 }), borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, fontSize: a.body, marginTop: 4 },
     deleteBtn: { ...surface(theme, 'circleInset', { size: a.dim(0.05, 28, 38) }), alignItems: 'center', justifyContent: 'center' },
+    deleteRow: { flexDirection: 'row', justifyContent: 'flex-end', marginBottom: 4 },
+    cardTap: { borderRadius: a.radius, overflow: 'hidden' },
   });
 }
