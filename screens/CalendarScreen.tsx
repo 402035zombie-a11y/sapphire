@@ -14,7 +14,7 @@ import Icon from '../components/Icon';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTHS_UA = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
-const DOW = ['S','M','T','W','T','F','S'];
+const DOW = ['Пн','Вт','Ср','Чт','Пт','Сб','Нд']; // Mon-Sun (grid starts Monday)
 
 function dateKey(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -84,7 +84,10 @@ export default function CalendarScreen() {
         {weeks.map((wk, wi) => (
           <View key={wi} style={{ flexDirection: 'row', marginBottom: 4 }}>
             {wk.map((d, di) => {
-              if (!d) return <View key={`e${di}`} style={{ flex: 1, aspectRatio: 1 }} />;
+              // Усі клітинки (день + порожня) мають ОДНИЙ розмір/радіус/бордюр/відступ —
+              // інакше виділений день (borderWidth 2) або порожня клітинка «розтягується» і ламає сітку.
+              const cellBase = { flex: 1, aspectRatio: 1, margin: 2, borderRadius: a.radius - 4, borderWidth: 1, borderColor: theme.border };
+              if (!d) return <View key={`e${di}`} style={cellBase} />;
               const k = dateKey(d);
               const act = readingLog[k] || 0;
               const intensity = Math.min(1, act / maxActivity);
@@ -96,7 +99,7 @@ export default function CalendarScreen() {
               return (
                 <TouchableOpacity
                   key={k}
-                  style={[bg, { flex: 1, aspectRatio: 1, margin: 2, alignItems: 'center', justifyContent: 'center', borderRadius: a.radius - 4, borderWidth: isSelected ? 2 : 1, borderColor: isSelected ? theme.danger : theme.border }]}
+                  style={[bg, { ...cellBase, borderColor: isSelected ? theme.danger : theme.border }]}
                   onPress={() => setSelectedDay(k)}
                   accessibilityLabel={`${d.getDate()} ${MONTHS[month]}: ${act} ${t('sessions')}${isSelected ? ' (selected)' : ''}`}
                   accessibilityRole="button"
