@@ -476,7 +476,22 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
   return (
     <Screen contentStyle={{ padding: 0 }}>
       <View style={styles.container}>
-      <View style={[styles.libHead]}>
+            {books.length > 0 && (
+              <View style={[surface(theme, 'inset', { radius: a.radius }), { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginHorizontal: a.pad, marginTop: a.insetTop + a.pad, marginBottom: a.gap }]}>
+                <Icon name="search" size={16} color={theme.secondaryText} />
+                <TextInput
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  placeholder={t('Search library')}
+                  placeholderTextColor={theme.secondaryText}
+                  style={{ color: theme.primaryText, fontSize: a.body, flex: 1, marginLeft: 8 }}
+                  returnKeyType="search"
+                  autoCorrect={false}
+                  accessibilityLabel={t('Search library')}
+                />
+              </View>
+            )}
+            <View style={[styles.libHead, { paddingTop: books.length > 0 ? 0 : a.insetTop + a.pad }]}>
               <TouchableOpacity onPress={() => setSortBy(sortBy === 'title' ? 'recent' : 'title')} style={[surface(theme, 'inset', { radius: a.radius }), { paddingHorizontal: 10, paddingVertical: 6 }]} hitSlop={8}>
                 <Text style={{ color: theme.primaryText, fontSize: a.small_fs, fontFamily: FONTS.bold }}>{sortBy === 'title' ? 'A–Z' : t('Newest')}</Text>
               </TouchableOpacity>
@@ -574,21 +589,7 @@ export default function LibraryScreen({ onSelectBook }: { onSelectBook?: (bookId
         </View>
       )}
 
-      {books.length > 0 && (
-              <View style={[surface(theme, 'inset', { radius: a.radius }), { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, marginHorizontal: a.pad, marginTop: a.gap, marginBottom: a.gap }]}>
-                <Icon name="search" size={16} color={theme.secondaryText} />
-                <TextInput
-                  value={searchQuery}
-                  onChangeText={setSearchQuery}
-                  placeholder={t('Search library')}
-                  placeholderTextColor={theme.secondaryText}
-                  style={{ color: theme.primaryText, fontSize: a.body, flex: 1, marginLeft: 8 }}
-                  returnKeyType="search"
-                  autoCorrect={false}
-                  accessibilityLabel={t('Search library')}
-                />
-              </View>
-            )}
+
             {books.length > 0 && visibleBooks.length === 0 && (
               <View style={{ padding: a.pad, alignItems: 'center' }}>
                 <Text style={{ color: theme.secondaryText, fontSize: a.body }}>{t('No books match your search')}</Text>
