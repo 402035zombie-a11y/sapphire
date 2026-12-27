@@ -312,4 +312,5 @@ export const csDict: Record<string, string> = {
   'Previous month': 'Předchozí měsíc',
   'Next month': 'Další měsíc',
   'Change translation': 'Změnit překlad',
+  'In book': 'V knize',
 };

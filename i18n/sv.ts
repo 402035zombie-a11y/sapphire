@@ -312,4 +312,5 @@ export const svDict: Record<string, string> = {
   'Previous month': 'Förra månaden',
   'Next month': 'Nästa månad',
   'Change translation': 'Ändra översättning',
+  'In book': 'I boken',
 };

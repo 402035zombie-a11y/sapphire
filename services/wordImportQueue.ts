@@ -78,13 +78,13 @@ async function runJob(job: ImportJob) {
   active += 1;
   setJob(job.bookId, { status: 'running', progress: 0 });
   try {
-    const list = await buildBookDictionary(job.paragraphs, job.lang, job.targetLang, {
-      bookId: job.bookId,
-      onProgress: (p: number) => setJob(job.bookId, { progress: p }),
-    });
-    // Заливаємо в словник (існуюча API, з дедупом по word|lang).
-    useDictionaryStore.getState().importEntries(list);
-    setJob(job.bookId, { status: 'done', progress: 1 });
+    await buildBookDictionary(job.paragraphs, job.lang, job.targetLang, {
+          bookId: job.bookId,
+          onProgress: (p: number) => setJob(job.bookId, { progress: p }),
+          // progressive (D5): чанк → інкрементально у словник (live-додавання, без фризу)
+          onEntries: (chunk) => useDictionaryStore.getState().importEntriesIncremental(chunk),
+        });
+        setJob(job.bookId, { status: 'done', progress: 1 });
   } catch (e: any) {
     setJob(job.bookId, { status: 'error', error: e?.message ?? String(e) });
   } finally {

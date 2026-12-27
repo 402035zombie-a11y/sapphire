@@ -312,4 +312,5 @@ export const ltDict: Record<string, string> = {
   'Previous month': 'Ankstesnis mėnuo',
   'Next month': 'Kitas mėnuo',
   'Change translation': 'Pakeisti vertimą',
+  'In book': 'Knygoje',
 };

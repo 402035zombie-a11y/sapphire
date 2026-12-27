@@ -312,4 +312,5 @@ export const daDict: Record<string, string> = {
   'Previous month': 'Foregående måned',
   'Next month': 'Næste måned',
   'Change translation': 'Skift oversættelse',
+  'In book': 'I bogen',
 };

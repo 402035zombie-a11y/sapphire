@@ -313,4 +313,5 @@ export const frDict: Record<string, string> = {
   'Previous month': 'Mois précédent',
   'Next month': 'Mois suivant',
   'Change translation': 'Changer la traduction',
+  'In book': 'Dans le livre',
 };

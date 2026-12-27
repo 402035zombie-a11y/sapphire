@@ -312,4 +312,5 @@ export const lvDict: Record<string, string> = {
   'Previous month': 'Iepriekšējais mēnes',
   'Next month': 'Nākamais mēnes',
   'Change translation': 'Mainīt tulkojumu',
+  'In book': 'Grāmatā',
 };

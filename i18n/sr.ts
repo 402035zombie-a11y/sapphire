@@ -312,4 +312,5 @@ export const srDict: Record<string, string> = {
   'Previous month': 'Претходни месец',
   'Next month': 'Следећи месец',
   'Change translation': 'Change translation',
+  'In book': 'In book',
 };

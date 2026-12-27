@@ -147,7 +147,7 @@ export function insertEntry(e: {
   context?: string;
   bookId?: string;
   frequency?: number;
-}): { id: number; merged: boolean } {
+}): { id: number; merged: boolean; frequency: number } {
   const db = getBooksDb();
   const w = e.word.trim().toLowerCase();
   const now = Date.now();
@@ -158,7 +158,7 @@ export function insertEntry(e: {
   if (existing) {
     const inc = Math.max(1, e.frequency ?? 1);
     db.runSync(`UPDATE dict_entries SET frequency = frequency + ? WHERE id = ?`, [inc, existing.id]);
-    return { id: existing.id, merged: true };
+    return { id: existing.id, merged: true, frequency: existing.frequency + inc };
   }
   db.runSync(
     `INSERT INTO dict_entries (word, lang, surface_form, translation, context, book_id, frequency, created_at)
@@ -166,7 +166,23 @@ export function insertEntry(e: {
     [w, e.lang, e.surfaceForm ?? e.word, e.translation ?? '', e.context ?? '', e.bookId ?? null, e.frequency ?? 1, now]
   );
   const row = db.getFirstSync(`SELECT last_insert_rowid() AS id`) as { id: number };
-  return { id: row.id, merged: false };
+  return { id: row.id, merged: false, frequency: e.frequency ?? 1 };
+}
+
+/** Імпорт чанка з поверненням id+результируючої частоти по кожному слову (для incremental-оновлення знімка). */
+export function importEntriesTracked(list: {
+  word: string;
+  lang: string;
+  surfaceForm?: string;
+  translation?: string;
+  context?: string;
+  bookId?: string;
+  frequency?: number;
+}[]): { word: string; lang: string; id: number; frequency: number; merged: boolean }[] {
+  return list.map((e) => {
+    const r = insertEntry(e);
+    return { word: e.word, lang: e.lang, id: r.id, frequency: r.frequency, merged: r.merged };
+  });
 }
 
 /** Масовий імпорт однією транзакцією (200к слів ≈ кілька секунд). */

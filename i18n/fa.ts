@@ -312,4 +312,5 @@ export const faDict: Record<string, string> = {
   'Previous month': 'ماه قبل',
   'Next month': 'ماه بعد',
   'Change translation': 'تغییر ترجمه',
+  'In book': 'در کتاب',
 };

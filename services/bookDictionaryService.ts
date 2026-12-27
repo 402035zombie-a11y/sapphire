@@ -28,8 +28,8 @@ export async function buildBookDictionary(
   paragraphs: { original: string }[],
   lang: string,
   targetLang: string,
-  opts: { limit?: number; bookId?: string; onProgress?: (p: number) => void } = {},
-): Promise<Omit<DictionaryEntry, 'id' | 'createdAt'>[]> {
+  opts: { limit?: number; bookId?: string; onProgress?: (p: number) => void; onEntries?: (chunk: Omit<DictionaryEntry, 'id' | 'createdAt'>[]) => void } = {},
+  ): Promise<Omit<DictionaryEntry, 'id' | 'createdAt'>[]> {
   const from = effectiveLang(lang);
   const words = await extractBookWordsAsync(paragraphs);
   if (words.length === 0) return [];
@@ -44,56 +44,37 @@ export async function buildBookDictionary(
 
   const out: Omit<DictionaryEntry, 'id' | 'createdAt'>[] = [];
   for (let i = 0; i < words.length; i += CHUNK) {
-    const chunk = words.slice(i, i + CHUNK);
-    const joined = chunk.map((w) => w.word).join(SEP);
-    try {
-      const res = await translate(joined, from, targetLang);
-      const parts = res.text.split(SEP).map((s) => s.trim());
-      if (parts.length !== chunk.length) {
-        // Число строк відповіді не збігається з числом слів (порча/розбивка) —
-        // НЕ підставляємо джерело (це було ехом/поганим перекладом). Кладемо порожній
-        // переклад (слово відфільтрується в buildQueue) і предупреждаємо.
-        console.warn('[bookDictionaryService] line count mismatch', parts.length, '!=', chunk.length);
-        chunk.forEach((c) => {
-          out.push({
-            word: c.word,
-            surfaceForm: c.word,
-            translation: '',
-            context: findContext(paragraphs, c.word),
-            lang: from,
-            bookId: opts.bookId,
-            frequency: c.frequency,
-          });
-        });
-      } else {
-        chunk.forEach((c, idx) => {
-          out.push({
-            word: c.word,
-            surfaceForm: c.word,
-            translation: parts[idx],
-            context: findContext(paragraphs, c.word),
-            lang: from,
-            bookId: opts.bookId,
-            frequency: c.frequency,
-          });
-        });
-      }
-    } catch {
-      // при ошибке перевода чанка — всё равно кладём слово с пустым переводом
-      chunk.forEach((c) => {
-        out.push({
+      const chunk = words.slice(i, i + CHUNK);
+      const joined = chunk.map((w) => w.word).join(SEP);
+      const chunkEntries: Omit<DictionaryEntry, 'id' | 'createdAt'>[] = [];
+      const push = (c: { word: string; frequency: number }, translation: string) => {
+        const e: Omit<DictionaryEntry, 'id' | 'createdAt'> = {
           word: c.word,
           surfaceForm: c.word,
-          translation: '',
+          translation,
           context: findContext(paragraphs, c.word),
           lang: from,
           bookId: opts.bookId,
           frequency: c.frequency,
-        });
-      });
+        };
+        chunkEntries.push(e);
+        out.push(e);
+      };
+      try {
+        const res = await translate(joined, from, targetLang);
+        const parts = res.text.split(SEP).map((s) => s.trim());
+        if (parts.length !== chunk.length) {
+          console.warn('[bookDictionaryService] line count mismatch', parts.length, '!=', chunk.length);
+          chunk.forEach((c) => push(c, ''));
+        } else {
+          chunk.forEach((c, idx) => push(c, parts[idx]));
+        }
+      } catch {
+        chunk.forEach((c) => push(c, ''));
+      }
+      opts.onEntries?.(chunkEntries);
+      opts.onProgress?.(Math.min(1, (i + CHUNK) / words.length));
+      if (i + CHUNK < words.length) await sleep(PAUSE_MS);
     }
-    opts.onProgress?.(Math.min(1, (i + CHUNK) / words.length));
-    if (i + CHUNK < words.length) await sleep(PAUSE_MS);
+    return out;
   }
-  return out;
-}

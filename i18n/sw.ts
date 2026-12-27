@@ -312,4 +312,5 @@ export const swDict: Record<string, string> = {
   'Previous month': 'Mwezi wa awali',
   'Next month': 'Mwezi wa jana',
   'Change translation': 'Badilisha tafsiri',
+  'In book': 'Katanga',
 };

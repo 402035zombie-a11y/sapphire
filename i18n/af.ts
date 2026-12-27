@@ -312,4 +312,5 @@ export const afDict: Record<string, string> = {
   'Previous month': 'Vorige maand',
   'Next month': 'Volgende maand',
   'Change translation': 'Verander vertaling',
+  'In book': 'In boek',
 };

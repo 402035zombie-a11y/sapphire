@@ -312,4 +312,5 @@ export const msDict: Record<string, string> = {
   'Previous month': 'Bulan lepas',
   'Next month': 'Bulan depan',
   'Change translation': 'Tukar terjemahan',
+  'In book': 'Dalam buku',
 };

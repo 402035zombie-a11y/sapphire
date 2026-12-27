@@ -316,4 +316,5 @@ export const jaDict: Record<string, string> = {
   'Previous month': '前の月',
   'Next month': '次の月',
   'Change translation': '翻訳を変更',
+  'In book': '本で',
 };

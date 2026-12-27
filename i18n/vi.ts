@@ -312,4 +312,5 @@ export const viDict: Record<string, string> = {
   'Previous month': 'Tháng trước',
   'Next month': 'Tháng sau',
   'Change translation': 'Điều chỉnh dịch',
+  'In book': 'Trong cuốn sách',
 };

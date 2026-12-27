@@ -312,4 +312,5 @@ export const arDict: Record<string, string> = {
   'Previous month': 'الشهر السابق',
   'Next month': 'الشهر القادم',
   'Change translation': 'تغيير الترجمة',
+  'In book': 'في الكتاب',
 };

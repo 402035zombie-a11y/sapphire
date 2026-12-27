@@ -998,6 +998,7 @@ const importAnkiApkg = async () => {
                 <Text style={[styles.pickText, { color: theme.danger }]}>✗ {t('Wrong')}: {tp?.wrongCount ?? 0}</Text>
                 <Text style={[styles.pickText, { color: theme.primaryText }]}>↻ {t('Repeats')}: {tp?.repetitions ?? 0}</Text>
               </View>
+              <Text style={[styles.pickText, { color: theme.primaryText }]}>📖 {t('In book')}: {wordStat.frequency ?? 0}</Text>
               {editingThis ? (
                 <View style={{ marginTop: a.gap, gap: 8 }}>
                   <TextField

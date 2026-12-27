@@ -312,4 +312,5 @@ export const nlDict: Record<string, string> = {
   'Previous month': 'Vorige maand',
   'Next month': 'Volgende maand',
   'Change translation': 'Vertaling wijzigen',
+  'In book': 'In het boek',
 };

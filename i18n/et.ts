@@ -312,4 +312,5 @@ export const etDict: Record<string, string> = {
   'Previous month': 'Eelmine kuu',
   'Next month': 'Järgmine kuu',
   'Change translation': 'Muuda tõlke',
+  'In book': 'Raamatus',
 };

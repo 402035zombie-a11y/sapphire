@@ -312,4 +312,5 @@ export const caDict: Record<string, string> = {
   'Previous month': 'Mes anterior',
   'Next month': 'Següent mes',
   'Change translation': 'Canvia traducció',
+  'In book': 'Al llibre',
 };

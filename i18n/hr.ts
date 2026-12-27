@@ -312,4 +312,5 @@ export const hrDict: Record<string, string> = {
   'Previous month': 'Prethodni mjesec',
   'Next month': 'Sljedeći mjesec',
   'Change translation': 'Promijeni prijevod',
+  'In book': 'U knjizi',
 };

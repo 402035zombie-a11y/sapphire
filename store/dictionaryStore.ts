@@ -39,7 +39,8 @@ interface DictionaryState {
   removeEntry: (id: string) => void;
   updateEntry: (id: string, patch: Partial<Pick<DictionaryEntry, 'translation' | 'context'>>) => void;
   importEntries: (list: Omit<DictionaryEntry, 'id' | 'createdAt'>[]) => void;
-  hasWord: (word: string) => boolean;
+    importEntriesIncremental: (list: Omit<DictionaryEntry, 'id' | 'createdAt'>[]) => void;
+    hasWord: (word: string) => boolean;
   clearAll: () => void;
   clearByBook: (bookId: string) => void;
 }
@@ -98,11 +99,43 @@ export const useDictionaryStore = persist<DictionaryState>(
         return { entries: s.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)) };
       }),
     importEntries: (list) =>
-          set(() => {
-            // Батч-INSERT однією транзакцією; знімок перечитується повністю
-            // (при десятках тисяч слів дешевше одного reload-пасу все одно).
-            dictDb.importEntriesBatch(list);
-            return { entries: dictDb.getAllEntries().map(rowToEntry) };
+              set(() => {
+                // Батч-INSERT однією транзакцією; знімок перечитується повністю
+                // (при десятках тисяч слів дешевше одного reload-пасу все одно).
+                dictDb.importEntriesBatch(list);
+                return { entries: dictDb.getAllEntries().map(rowToEntry) };
+              }),
+        // Progressive (D5): інкрементально додає чанк у БД (з дедупом по word|lang) й
+        // оновлює ЗНІМОК без повного reload — щоб словник оновлювався в реальному часі
+        // і не фрізив на 300k слів (O(chunk) на чанк, не O(всього)).
+        importEntriesIncremental: (list) =>
+          set((s) => {
+            const tracked = dictDb.importEntriesTracked(list);
+            const listByKey = new Map(list.map((e) => [keyOf(e.word, e.lang), e]));
+            const next = s.entries.slice();
+            const idxByKey = new Map(next.map((e, i) => [keyOf(e.word, e.lang), i] as const));
+            for (const t of tracked) {
+              const k = keyOf(t.word, t.lang);
+              const idx = idxByKey.get(k);
+              if (idx !== undefined) {
+                next[idx] = { ...next[idx], frequency: t.frequency };
+              } else {
+                const src = listByKey.get(k)!;
+                next.unshift({
+                  id: String(t.id),
+                  word: src.word,
+                  surfaceForm: src.surfaceForm ?? src.word,
+                  translation: src.translation ?? '',
+                  context: src.context ?? '',
+                  lang: src.lang,
+                  bookId: src.bookId,
+                  frequency: t.frequency,
+                  createdAt: Date.now(),
+                });
+                idxByKey.set(k, next.length - 1);
+              }
+            }
+            return { entries: next };
           }),
     hasWord: (word) => dictDb.hasEntry(word),
     clearAll: () =>

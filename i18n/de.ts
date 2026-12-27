@@ -322,4 +322,5 @@ export const deDict: Record<string, string> = {
   'Previous month': 'Vorheriger Monat',
   'Next month': 'Nächster Monat',
   'Change translation': 'Übersetzung ändern',
+  'In book': 'Im Buch',
 };

@@ -312,4 +312,5 @@ export const elDict: Record<string, string> = {
   'Previous month': 'Προηγούμενος μήνας',
   'Next month': 'Επόμενος μήνας',
   'Change translation': 'Άλλαξε τη μετάφραση',
+  'In book': 'Σοιβός',
 };

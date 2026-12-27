@@ -316,4 +316,5 @@ export const koDict: Record<string, string> = {
   'Previous month': '이전 달',
   'Next month': '다음 달',
   'Change translation': '번역 변경',
+  'In book': '책에서',
 };

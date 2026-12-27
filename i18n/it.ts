@@ -312,4 +312,5 @@ export const itDict: Record<string, string> = {
   'Previous month': 'Mese precedente',
   'Next month': 'Mese successivo',
   'Change translation': 'Cambia traduzione',
+  'In book': 'Nel libro',
 };

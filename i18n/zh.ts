@@ -316,4 +316,5 @@ export const zhDict: Record<string, string> = {
   'Previous month': '上个月',
   'Next month': '下个月',
   'Change translation': '修改翻译',
+  'In book': '在书中',
 };

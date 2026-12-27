@@ -312,4 +312,5 @@ export const huDict: Record<string, string> = {
   'Previous month': 'Előző hónap',
   'Next month': 'Következő hónap',
   'Change translation': 'Fordítás módosítása',
+  'In book': 'Könyvben',
 };

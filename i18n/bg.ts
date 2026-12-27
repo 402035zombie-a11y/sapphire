@@ -312,4 +312,5 @@ export const bgDict: Record<string, string> = {
   'Previous month': 'Предем месец',
   'Next month': 'Следващият месец',
   'Change translation': 'Промени превод',
+  'In book': 'В книгата',
 };

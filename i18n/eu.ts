@@ -312,4 +312,5 @@ export const euDict: Record<string, string> = {
   'Previous month': 'Hil aurretik',
   'Next month': 'Hurrengo hil',
   'Change translation': 'Aldatu itzulera',
+  'In book': 'Libroan',
 };

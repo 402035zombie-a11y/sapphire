@@ -312,4 +312,5 @@ export const skDict: Record<string, string> = {
   'Previous month': 'Predchádzajúci mesiac',
   'Next month': 'Nasledujúci mesiac',
   'Change translation': 'Zmeniť preklad',
+  'In book': 'V knihe',
 };

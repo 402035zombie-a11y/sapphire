@@ -312,4 +312,5 @@ export const roDict: Record<string, string> = {
   'Previous month': 'Lună anterioară',
   'Next month': 'Lună următoare',
   'Change translation': 'Schimbă traducerea',
+  'In book': 'În carte',
 };
