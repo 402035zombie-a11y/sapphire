@@ -2,7 +2,7 @@
 // Календар читання: місячна сітка, клітинки відображають активність (кількість сесій/день),
 // тап по дню показує прогрес дня. Компактний, без bloat.
 import React, { useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Pressable } from 'react-native';
 import Screen from '../components/Screen';
 import { useT } from '../i18n';
 import { useTheme } from '../theme/ThemeContext';
@@ -58,16 +58,19 @@ export default function CalendarScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={12} accessibilityLabel={t('Back')} accessibilityRole="button" style={{ marginRight: a.gap }}>
           <Icon name="arrow-back" size={a.h2} color={theme.primaryText} />
         </TouchableOpacity>
+        {/* Month-switch: round ВДАВЛЕНИ (recessed, circleInset) neomorphic + pressed scale.
+         На raised-контейнері рецесівні кнопки НЕ накладають тіні на батька (inward-тіні).
+         ВАРТОВИЙ: НЕ робіть їх raised/convex — тоді їх зовнішні тіні стекнуться з батьківською. */}
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: a.gap }}>
-          <TouchableOpacity onPress={() => shift(-1)} hitSlop={12} accessibilityLabel={t('Previous month')} accessibilityRole="button">
+          <Pressable onPress={() => shift(-1)} hitSlop={12} accessibilityLabel={t('Previous month')} accessibilityRole="button" style={({ pressed }) => [surface(theme, 'circleInset', { size: a.icon(40) }), { transform: [{ scale: pressed ? 0.94 : 1 }] }]}>
             <Text style={{ fontSize: a.h2, color: theme.primaryText }}>‹</Text>
-          </TouchableOpacity>
+          </Pressable>
           <Text style={{ fontSize: a.fs(18), fontFamily: 'bold', color: theme.primaryText }}>
             {MONTHS_UA[month]} {year}
           </Text>
-          <TouchableOpacity onPress={() => shift(1)} hitSlop={12} accessibilityLabel={t('Next month')} accessibilityRole="button">
+          <Pressable onPress={() => shift(1)} hitSlop={12} accessibilityLabel={t('Next month')} accessibilityRole="button" style={({ pressed }) => [surface(theme, 'circleInset', { size: a.icon(40) }), { transform: [{ scale: pressed ? 0.94 : 1 }] }]}>
             <Text style={{ fontSize: a.h2, color: theme.primaryText }}>›</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
