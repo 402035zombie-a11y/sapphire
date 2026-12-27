@@ -311,4 +311,5 @@ export const slDict: Record<string, string> = {
   'sessions': 'sevancev',
   'Previous month': 'Prejšnji mesec',
   'Next month': 'Naslednji mesec',
+  'Change translation': 'Spremeni prevod',
 };

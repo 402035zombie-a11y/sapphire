@@ -311,4 +311,5 @@ export const noDict: Record<string, string> = {
   'sessions': 'økter',
   'Previous month': 'Forrige måned',
   'Next month': 'Neste måned',
+  'Change translation': 'Change translation',
 };

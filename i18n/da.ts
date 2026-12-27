@@ -311,4 +311,5 @@ export const daDict: Record<string, string> = {
   'sessions': 'sessioner',
   'Previous month': 'Foregående måned',
   'Next month': 'Næste måned',
+  'Change translation': 'Skift oversættelse',
 };

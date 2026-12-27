@@ -311,4 +311,5 @@ export const arDict: Record<string, string> = {
   'sessions': 'جلسات',
   'Previous month': 'الشهر السابق',
   'Next month': 'الشهر القادم',
+  'Change translation': 'تغيير الترجمة',
 };

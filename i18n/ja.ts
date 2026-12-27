@@ -315,4 +315,5 @@ export const jaDict: Record<string, string> = {
   'sessions': '回',
   'Previous month': '前の月',
   'Next month': '次の月',
+  'Change translation': '翻訳を変更',
 };

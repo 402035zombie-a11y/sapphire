@@ -315,4 +315,5 @@ export const thDict: Record<string, string> = {
   'sessions': 'ครั้ง',
   'Previous month': 'เดือนก่อน',
   'Next month': 'เดือนถัดไป',
+  'Change translation': 'เปลี่ยนคำแปล',
 };

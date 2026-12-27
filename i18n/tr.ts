@@ -315,4 +315,5 @@ export const trDict: Record<string, string> = {
   'sessions': 'oturum',
   'Previous month': 'Önceki ay',
   'Next month': 'Gelecek ay',
+  'Change translation': 'Çeviriyi değiştir',
 };

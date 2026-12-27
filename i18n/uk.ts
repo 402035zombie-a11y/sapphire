@@ -319,4 +319,5 @@ export const ukDict: Record<string, string> = {
   'sessions': 'сесій',
   'Previous month': 'Попередній місяць',
   'Next month': 'Наступний місяць',
+  'Change translation': 'Змінити переклад',
 };

@@ -321,4 +321,5 @@ export const deDict: Record<string, string> = {
   'sessions': 'Sitzungen',
   'Previous month': 'Vorheriger Monat',
   'Next month': 'Nächster Monat',
+  'Change translation': 'Übersetzung ändern',
 };

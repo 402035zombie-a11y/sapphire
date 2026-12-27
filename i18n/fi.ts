@@ -311,4 +311,5 @@ export const fiDict: Record<string, string> = {
   'sessions': 'sessioita',
   'Previous month': 'Edellinen kuukausi',
   'Next month': 'Seuraava kuukausi',
+  'Change translation': 'Muuta käännös',
 };

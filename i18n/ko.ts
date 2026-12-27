@@ -315,4 +315,5 @@ export const koDict: Record<string, string> = {
   'sessions': '회',
   'Previous month': '이전 달',
   'Next month': '다음 달',
+  'Change translation': '번역 변경',
 };

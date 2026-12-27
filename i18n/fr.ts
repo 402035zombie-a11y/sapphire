@@ -312,4 +312,5 @@ export const frDict: Record<string, string> = {
   'sessions': 'séances',
   'Previous month': 'Mois précédent',
   'Next month': 'Mois suivant',
+  'Change translation': 'Changer la traduction',
 };

@@ -311,4 +311,5 @@ export const skDict: Record<string, string> = {
   'sessions': 'sedien',
   'Previous month': 'Predchádzajúci mesiac',
   'Next month': 'Nasledujúci mesiac',
+  'Change translation': 'Zmeniť preklad',
 };

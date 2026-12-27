@@ -311,4 +311,5 @@ export const hiDict: Record<string, string> = {
   'sessions': 'सत्र',
   'Previous month': 'पिछला महीना',
   'Next month': 'अगला महीना',
+  'Change translation': 'अनुवाद बदलें',
 };

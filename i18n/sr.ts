@@ -311,4 +311,5 @@ export const srDict: Record<string, string> = {
   'sessions': 'сесија',
   'Previous month': 'Претходни месец',
   'Next month': 'Следећи месец',
+  'Change translation': 'Change translation',
 };

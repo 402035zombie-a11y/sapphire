@@ -311,4 +311,5 @@ export const caDict: Record<string, string> = {
   'sessions': 'sessions',
   'Previous month': 'Mes anterior',
   'Next month': 'Següent mes',
+  'Change translation': 'Canvia traducció',
 };

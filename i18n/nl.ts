@@ -311,4 +311,5 @@ export const nlDict: Record<string, string> = {
   'sessions': 'sessies',
   'Previous month': 'Vorige maand',
   'Next month': 'Volgende maand',
+  'Change translation': 'Vertaling wijzigen',
 };

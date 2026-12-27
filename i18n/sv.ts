@@ -311,4 +311,5 @@ export const svDict: Record<string, string> = {
   'sessions': 'sessioner',
   'Previous month': 'Förra månaden',
   'Next month': 'Nästa månad',
+  'Change translation': 'Ändra översättning',
 };

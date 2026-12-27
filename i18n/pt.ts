@@ -315,4 +315,5 @@ export const ptDict: Record<string, string> = {
   'sessions': 'sessões',
   'Previous month': 'Mês anterior',
   'Next month': 'Próximo mês',
+  'Change translation': 'Mudar tradução',
 };

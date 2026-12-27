@@ -311,4 +311,5 @@ export const elDict: Record<string, string> = {
   'sessions': 'σέσιοι',
   'Previous month': 'Προηγούμενος μήνας',
   'Next month': 'Επόμενος μήνας',
+  'Change translation': 'Άλλαξε τη μετάφραση',
 };

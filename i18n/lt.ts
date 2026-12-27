@@ -311,4 +311,5 @@ export const ltDict: Record<string, string> = {
   'sessions': 'sesijos',
   'Previous month': 'Ankstesnis mėnuo',
   'Next month': 'Kitas mėnuo',
+  'Change translation': 'Pakeisti vertimą',
 };

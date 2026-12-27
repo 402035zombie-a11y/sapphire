@@ -311,4 +311,5 @@ export const glDict: Record<string, string> = {
   'sessions': 'series',
   'Previous month': 'Mes anterior',
   'Next month': 'Mes siguiente',
+  'Change translation': 'Cambiar tradución',
 };

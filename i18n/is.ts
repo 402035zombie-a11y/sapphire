@@ -311,4 +311,5 @@ export const isDict: Record<string, string> = {
   'sessions': 'sigur',
   'Previous month': 'Fyrri mánuður',
   'Next month': 'Næsta mánuður',
+  'Change translation': 'Change translation',
 };

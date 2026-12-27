@@ -311,4 +311,5 @@ export const heDict: Record<string, string> = {
   'sessions': 'הילוכים',
   'Previous month': 'החודש הקודם',
   'Next month': 'החודש הבא',
+  'Change translation': 'שנה תרגום',
 };

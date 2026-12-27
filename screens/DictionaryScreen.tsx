@@ -265,6 +265,7 @@ export default function DictionaryScreen() {
 
   const [supportOpen, setSupportOpen] = useState(false);
   const [wordStat, setWordStat] = useState<DictionaryEntry | null>(null);
+  const [popupEdit, setPopupEdit] = useState<{ id: string; value: string } | null>(null);
   // Support-модалка в словнику НЕ показується автоматично (найвищий interruption cost).
   // Лише ручна кнопка серця в тулбарі.
 
@@ -980,9 +981,14 @@ const importAnkiApkg = async () => {
         </View>
       </ModalSheet>
       <BulkImportSheet visible={bulkImportOpen} onClose={() => setBulkImportOpen(false)} />
-      <ModalSheet visible={!!wordStat} onClose={() => setWordStat(null)} backdropLabel={t('Close')}>
+      <ModalSheet visible={!!wordStat} onClose={() => { setWordStat(null); setPopupEdit(null); }} backdropLabel={t('Close')}>
         {wordStat && (() => {
           const tp = progress[`${wordStat.word}|${wordStat.lang}`];
+          const editingThis = popupEdit?.id === wordStat.id;
+          const saveTrans = () => {
+            updateEntry(wordStat.id, { translation: (popupEdit?.value ?? '').trim() });
+            setWordStat(null); setPopupEdit(null);
+          };
           return (
             <View style={styles.pickCard}>
               <Text style={[styles.pickTitle, { color: theme.primaryText }]}>{wordStat.word}</Text>
@@ -992,6 +998,30 @@ const importAnkiApkg = async () => {
                 <Text style={[styles.pickText, { color: theme.danger }]}>✗ {t('Wrong')}: {tp?.wrongCount ?? 0}</Text>
                 <Text style={[styles.pickText, { color: theme.primaryText }]}>↻ {t('Repeats')}: {tp?.repetitions ?? 0}</Text>
               </View>
+              {editingThis ? (
+                <View style={{ marginTop: a.gap, gap: 8 }}>
+                  <TextField
+                    radius={8}
+                    style={[styles.editInput, { borderWidth: 0, color: theme.primaryText }]}
+                    value={popupEdit?.value}
+                    autoFocus
+                    onChangeText={(v) => setPopupEdit({ id: wordStat.id, value: v })}
+                    onSubmitEditing={saveTrans}
+                  />
+                  <View style={{ flexDirection: 'row', gap: 8 }}>
+                    <TouchableOpacity style={[styles.modalBtn, { flex: 1, backgroundColor: theme.primary }]} onPress={saveTrans}>
+                      <Text style={{ color: theme.onPrimary, fontFamily: FONTS.bold }}>{t('Save')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={[styles.modalBtn, { flex: 1 }]} onPress={() => setPopupEdit(null)}>
+                      <Text style={[styles.modalBtnText, { color: theme.primaryText }]}>{t('Cancel')}</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              ) : (
+                <TouchableOpacity style={[styles.modalBtn, styles.changeTransBtn, { marginTop: a.gap }]} onPress={() => setPopupEdit({ id: wordStat.id, value: wordStat.translation })}>
+                  <Text style={[styles.modalBtnText, { color: theme.primaryText }]}>{t('Change translation')}</Text>
+                </TouchableOpacity>
+              )}
             </View>
           );
         })()}
@@ -1074,5 +1104,8 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
     deleteBtn: { ...surface(theme, 'circleInset', { size: a.dim(0.05, 28, 38) }), alignItems: 'center', justifyContent: 'center' },
     deleteRow: { flexDirection: 'row', justifyContent: 'flex-end', marginBottom: 4 },
     cardTap: { borderRadius: a.radius, overflow: 'hidden' },
+    modalBtn: { paddingVertical: a.tiny ? 8 : 11, paddingHorizontal: a.pad, borderRadius: a.radius, alignItems: 'center', justifyContent: 'center', ...surface(theme, 'inset', { radius: a.radius }) },
+    modalBtnText: { fontSize: a.body, fontFamily: FONTS.bold },
+    changeTransBtn: { borderWidth: 1.5, borderColor: theme.primary },
   });
 }

@@ -312,4 +312,5 @@ export const cyDict: Record<string, string> = {
   'sessions': 'sesiynau',
   'Previous month': 'Mlwydd flaenor',
   'Next month': 'I\'r mlwydd nesaf',
+  'Change translation': 'Change translation',
 };

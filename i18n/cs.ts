@@ -311,4 +311,5 @@ export const csDict: Record<string, string> = {
   'sessions': 'sezení',
   'Previous month': 'Předchozí měsíc',
   'Next month': 'Další měsíc',
+  'Change translation': 'Změnit překlad',
 };

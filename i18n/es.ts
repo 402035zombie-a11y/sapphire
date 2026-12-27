@@ -311,4 +311,5 @@ export const esDict: Record<string, string> = {
   'sessions': 'sesiones',
   'Previous month': 'Mes anterior',
   'Next month': 'Mes siguiente',
+  'Change translation': 'Cambiar la traducción',
 };

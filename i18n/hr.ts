@@ -311,4 +311,5 @@ export const hrDict: Record<string, string> = {
   'sessions': 'sjemenki',
   'Previous month': 'Prethodni mjesec',
   'Next month': 'Sljedeći mjesec',
+  'Change translation': 'Promijeni prijevod',
 };

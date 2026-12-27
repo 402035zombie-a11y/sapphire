@@ -311,4 +311,5 @@ export const idDict: Record<string, string> = {
   'sessions': 'sesi',
   'Previous month': 'Bulan lalu',
   'Next month': 'Bulan depan',
+  'Change translation': 'Ubah terjemahan',
 };

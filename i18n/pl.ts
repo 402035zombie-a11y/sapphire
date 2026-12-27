@@ -311,4 +311,5 @@ export const plDict: Record<string, string> = {
   'sessions': 'sesji',
   'Previous month': 'Poprzedni miesiąc',
   'Next month': 'Następny miesiąc',
+  'Change translation': 'Zmień tłumaczenie',
 };

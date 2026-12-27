@@ -311,4 +311,5 @@ export const etDict: Record<string, string> = {
   'sessions': 'seansid',
   'Previous month': 'Eelmine kuu',
   'Next month': 'Järgmine kuu',
+  'Change translation': 'Muuda tõlke',
 };

@@ -311,4 +311,5 @@ export const euDict: Record<string, string> = {
   'sessions': 'sessioak',
   'Previous month': 'Hil aurretik',
   'Next month': 'Hurrengo hil',
+  'Change translation': 'Aldatu itzulera',
 };
