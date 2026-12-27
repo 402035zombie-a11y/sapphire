@@ -1060,7 +1060,7 @@ function makeStyles(a: ReturnType<typeof useAdaptive>, theme: ReturnType<typeof 
       minWidth: 0,
     },
     wordLine: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-    word: { fontSize: a.body, fontFamily: FONTS.bold, flexShrink: 1, maxWidth: '70%', wordBreak: 'break-word', overflow: 'hidden' } as any,
+    word: { fontSize: a.body + 2, fontFamily: FONTS.bold, flexShrink: 1, maxWidth: '70%', wordBreak: 'break-word', overflow: 'hidden' } as any,
     speakInline: { ...surface(theme, 'circle', { size: a.dim(0.05, 28, 34) }), alignItems: 'center', justifyContent: 'center' },
     speakInlineIcon: { fontSize: a.fs(14), color: theme.primaryText },
     lang: { fontSize: a.fs(12), fontFamily: FONTS.regular },
